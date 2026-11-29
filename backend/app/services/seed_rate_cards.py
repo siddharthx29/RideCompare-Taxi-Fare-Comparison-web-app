@@ -287,8 +287,8 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 14.0, "per_min": 2.0, "booking_fee": 15.0, "min_fare": 75.0, "free_km": 0.0,
-        "long_distance_threshold": 15.0, "long_distance_rate": 18.0,
+        "base_fare": 50.0, "per_km": 13.5, "per_min": 1.5, "booking_fee": 8.0, "min_fare": 70.0, "free_km": 1.5,
+        "long_distance_threshold": 15.0, "long_distance_rate": 17.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -296,7 +296,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber Premier", "vehicle_category": "Sedan",
-        "base_fare": 70.0, "per_km": 18.0, "per_min": 2.5, "booking_fee": 20.0, "min_fare": 100.0, "free_km": 0.0,
+        "base_fare": 68.0, "per_km": 17.5, "per_min": 2.0, "booking_fee": 10.0, "min_fare": 95.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -304,7 +304,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 10.0, "per_min": 1.5, "booking_fee": 10.0, "min_fare": 40.0, "free_km": 0.0,
+        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -312,7 +312,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
-        "base_fare": 15.0, "per_km": 7.0, "per_min": 1.0, "booking_fee": 5.0, "min_fare": 25.0, "free_km": 0.0,
+        "base_fare": 15.0, "per_km": 6.5, "per_min": 0.8, "booking_fee": 3.0, "min_fare": 25.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -320,7 +320,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 10.0, "per_min": 1.5, "booking_fee": 10.0, "min_fare": 40.0, "free_km": 0.0,
+        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -328,7 +328,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
-        "base_fare": 48.0, "per_km": 14.5, "per_min": 2.2, "booking_fee": 15.0, "min_fare": 75.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 14.0, "per_min": 1.6, "booking_fee": 8.0, "min_fare": 70.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-12", "is_verified": False
@@ -336,7 +336,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 45.0, "per_km": 13.5, "per_min": 1.5, "booking_fee": 10.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.2, "booking_fee": 5.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -344,7 +344,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab Sedan", "vehicle_category": "Cab",
-        "base_fare": 60.0, "per_km": 16.0, "per_min": 2.0, "booking_fee": 15.0, "min_fare": 90.0, "free_km": 0.0,
+        "base_fare": 60.0, "per_km": 15.5, "per_min": 1.5, "booking_fee": 8.0, "min_fare": 85.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -352,7 +352,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "inDrive", "ride_type": "inDrive Cab", "vehicle_category": "Cab",
-        "base_fare": 40.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 65.0, "free_km": 0.0,
+        "base_fare": 40.0, "per_km": 12.5, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 60.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://indrive.com",
         "last_verified_date": "2026-01-25", "is_verified": False
@@ -360,7 +360,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber XL", "vehicle_category": "Cab",
-        "base_fare": 90.0, "per_km": 22.0, "per_min": 3.0, "booking_fee": 25.0, "min_fare": 140.0, "free_km": 0.0,
+        "base_fare": 85.0, "per_km": 21.0, "per_min": 2.2, "booking_fee": 12.0, "min_fare": 125.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -368,7 +368,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Ola", "ride_type": "Ola Prime Sedan", "vehicle_category": "Cab",
-        "base_fare": 65.0, "per_km": 17.5, "per_min": 2.2, "booking_fee": 18.0, "min_fare": 95.0, "free_km": 0.0,
+        "base_fare": 62.0, "per_km": 17.0, "per_min": 1.8, "booking_fee": 10.0, "min_fare": 90.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-12", "is_verified": False
@@ -394,7 +394,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 13.5, "per_min": 1.8, "booking_fee": 15.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 13.5, "per_min": 1.4, "booking_fee": 8.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/cities/kochi/",
         "last_verified_date": "2026-01-20", "is_verified": False
@@ -402,7 +402,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 11.0, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 35.0, "free_km": 0.0,
+        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-20", "is_verified": False
@@ -410,7 +410,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.5, "booking_fee": 10.0, "min_fare": 65.0, "free_km": 0.0,
+        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.2, "booking_fee": 5.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -418,7 +418,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "inDrive", "ride_type": "inDrive Cab", "vehicle_category": "Cab",
-        "base_fare": 42.0, "per_km": 12.5, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 60.0, "free_km": 0.0,
+        "base_fare": 42.0, "per_km": 12.5, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 60.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://indrive.com",
         "last_verified_date": "2026-01-25", "is_verified": False
@@ -426,7 +426,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
-        "base_fare": 18.0, "per_km": 6.5, "per_min": 0.8, "booking_fee": 5.0, "min_fare": 25.0, "free_km": 0.0,
+        "base_fare": 16.0, "per_km": 6.5, "per_min": 0.8, "booking_fee": 3.0, "min_fare": 25.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -442,7 +442,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
-        "base_fare": 48.0, "per_km": 13.8, "per_min": 1.8, "booking_fee": 15.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 13.8, "per_min": 1.4, "booking_fee": 8.0, "min_fare": 68.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-12", "is_verified": False
@@ -468,7 +468,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
-        "base_fare": 55.0, "per_km": 15.0, "per_min": 2.2, "booking_fee": 18.0, "min_fare": 80.0, "free_km": 0.0,
+        "base_fare": 52.0, "per_km": 14.5, "per_min": 1.6, "booking_fee": 8.0, "min_fare": 72.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/cities/mumbai/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -476,7 +476,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
-        "base_fare": 52.0, "per_km": 15.2, "per_min": 2.2, "booking_fee": 18.0, "min_fare": 80.0, "free_km": 0.0,
+        "base_fare": 50.0, "per_km": 14.8, "per_min": 1.6, "booking_fee": 8.0, "min_fare": 72.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -484,7 +484,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Ola", "ride_type": "Ola Prime Sedan", "vehicle_category": "Cab",
-        "base_fare": 70.0, "per_km": 18.0, "per_min": 2.5, "booking_fee": 20.0, "min_fare": 105.0, "free_km": 0.0,
+        "base_fare": 68.0, "per_km": 17.5, "per_min": 2.0, "booking_fee": 10.0, "min_fare": 95.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -492,7 +492,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Uber", "ride_type": "Uber Premier", "vehicle_category": "Cab",
-        "base_fare": 75.0, "per_km": 18.5, "per_min": 2.5, "booking_fee": 22.0, "min_fare": 110.0, "free_km": 0.0,
+        "base_fare": 72.0, "per_km": 18.0, "per_min": 2.0, "booking_fee": 10.0, "min_fare": 100.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/cities/mumbai/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -500,7 +500,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 14.5, "per_min": 1.8, "booking_fee": 12.0, "min_fare": 75.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 14.0, "per_min": 1.4, "booking_fee": 5.0, "min_fare": 68.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -508,7 +508,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 23.0, "per_km": 11.5, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 35.0, "free_km": 0.0,
+        "base_fare": 23.0, "per_km": 15.0, "per_min": 1.0, "booking_fee": 3.0, "min_fare": 28.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -516,7 +516,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
-        "base_fare": 18.0, "per_km": 7.5, "per_min": 0.8, "booking_fee": 5.0, "min_fare": 25.0, "free_km": 0.0,
+        "base_fare": 16.0, "per_km": 7.0, "per_min": 0.8, "booking_fee": 3.0, "min_fare": 25.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -524,7 +524,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "inDrive", "ride_type": "inDrive Cab", "vehicle_category": "Cab",
-        "base_fare": 45.0, "per_km": 13.5, "per_min": 1.2, "booking_fee": 0.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 44.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://indrive.com",
         "last_verified_date": "2026-01-25", "is_verified": False
@@ -542,7 +542,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 13.5, "per_min": 1.8, "booking_fee": 15.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 13.0, "per_min": 1.4, "booking_fee": 8.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/cities/delhi/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -550,7 +550,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Uber", "ride_type": "Uber Premier", "vehicle_category": "Cab",
-        "base_fare": 70.0, "per_km": 17.0, "per_min": 2.2, "booking_fee": 20.0, "min_fare": 95.0, "free_km": 0.0,
+        "base_fare": 65.0, "per_km": 16.5, "per_min": 1.8, "booking_fee": 10.0, "min_fare": 90.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/cities/delhi/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -558,7 +558,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.5, "booking_fee": 10.0, "min_fare": 65.0, "free_km": 0.0,
+        "base_fare": 45.0, "per_km": 12.5, "per_min": 1.2, "booking_fee": 5.0, "min_fare": 60.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -566,7 +566,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 25.0, "per_km": 9.5, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 35.0, "free_km": 0.0,
+        "base_fare": 25.0, "per_km": 11.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 30.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -574,7 +574,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "inDrive", "ride_type": "inDrive Cab", "vehicle_category": "Cab",
-        "base_fare": 40.0, "per_km": 12.0, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 60.0, "free_km": 0.0,
+        "base_fare": 40.0, "per_km": 12.0, "per_min": 1.0, "booking_fee": 0.0, "min_fare": 58.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://indrive.com",
         "last_verified_date": "2026-01-25", "is_verified": False
@@ -582,7 +582,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
-        "base_fare": 48.0, "per_km": 13.5, "per_min": 2.0, "booking_fee": 15.0, "min_fare": 70.0, "free_km": 0.0,
+        "base_fare": 48.0, "per_km": 13.0, "per_min": 1.5, "booking_fee": 8.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -590,7 +590,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Ola", "ride_type": "Ola Prime Sedan", "vehicle_category": "Cab",
-        "base_fare": 65.0, "per_km": 16.5, "per_min": 2.2, "booking_fee": 18.0, "min_fare": 90.0, "free_km": 0.0,
+        "base_fare": 62.0, "per_km": 16.0, "per_min": 1.8, "booking_fee": 10.0, "min_fare": 85.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -598,7 +598,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Delhi", "state": "Delhi NCR", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
-        "base_fare": 15.0, "per_km": 6.5, "per_min": 0.8, "booking_fee": 5.0, "min_fare": 25.0, "free_km": 0.0,
+        "base_fare": 15.0, "per_km": 6.0, "per_min": 0.7, "booking_fee": 3.0, "min_fare": 22.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -725,6 +725,10 @@ def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
             rc = RateCard(**card)
             db.add(rc)
             cards_added += 1
+        else:
+            for field in ("base_fare", "per_km", "per_min", "booking_fee", "min_fare", "free_km", "night_multiplier", "tax_pct"):
+                if field in card and getattr(existing, field) != card[field]:
+                    setattr(existing, field, card[field])
 
     db.commit()
     logger.info("Seeding complete: %d regions, %d service statuses, %d rate cards.", regions_added, statuses_added, cards_added)
