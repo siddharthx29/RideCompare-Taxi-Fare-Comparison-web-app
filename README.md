@@ -6,6 +6,12 @@
 
 ---
 
+## 📸 Preview
+
+![RideCompare Web Application](docs/screenshots/ridecompare-ui.jpg)
+
+---
+
 ## 🏛️ Core Principles & Hard Rules
 
 1. **Zero Scraping**: No scraping of Uber/Ola/Rapido or any other ride app. No unofficial or reverse-engineered APIs. All prices come from internal statutory rate cards and verified routing algorithms.
