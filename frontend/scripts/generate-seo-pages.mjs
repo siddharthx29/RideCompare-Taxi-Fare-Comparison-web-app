@@ -270,6 +270,8 @@ function renderShell({ title, description, canonicalPath, jsonLd, bodyHtml }) {
       gtag('config', 'G-8ELP550YGK');
     </script>
     <meta name="google-adsense-account" content="ca-pub-3585674846945171">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3585674846945171"
+      crossorigin="anonymous"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/logo.png" />
