@@ -7,7 +7,7 @@ import { About } from './components/About';
 import { AppleCarBackdrop } from './components/AppleCarBackdrop';
 import { PrivacyPolicyPage, TermsPage, ContactPage } from './components/LegalPages';
 import { RoutesIndexPage, RouteDetailPage, BlogIndexPage, BlogPostPage, ProgrammaticLandingPage } from './components/SeoPages';
-import { findProgrammaticPage } from './data/seoData';
+import { findProgrammaticPage, findRouteBySlug, findPostBySlug, SEO_ROUTES, SEO_POSTS } from './data/seoData';
 import type { MapSelectionMode } from './components/MapView';
 import { Download, X, Search, BarChart3, Home, Lock } from 'lucide-react';
 import type { ComparisonResult, LocationInfo, RouteGeometry, RideProviderDetails } from './types/ride';
@@ -213,6 +213,95 @@ function App() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [currentPath, comparison, showAbout, showAdmin, showFareIntelligence, showSurgeTracker]);
+
+  // Real-time SEO title, meta description, Open Graph & canonical updater
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const siteUrl = 'https://ridecompare.world';
+    let title = 'RideCompare — Compare Uber, Ola, Rapido, Namma Yatri & Local Taxi Fares';
+    let description = 'Compare real-time cab, auto, and bike fare estimates, ETAs, and surge caps across Uber, Ola, Rapido, Namma Yatri, inDrive, Bolt, and Grab in India and worldwide.';
+    let canonicalPath = currentPath === '/' ? '/' : currentPath;
+
+    if (currentPath === '/privacy-policy') {
+      title = 'Privacy Policy | RideCompare';
+      description = 'Learn how RideCompare handles location lookups, analytics, and advertising cookies.';
+    } else if (currentPath === '/terms') {
+      title = 'Terms of Service | RideCompare';
+      description = 'Terms of Service and independent fare comparison disclaimer for RideCompare.';
+    } else if (currentPath === '/contact') {
+      title = 'Contact Us | RideCompare';
+      description = 'Get in touch with the RideCompare team for fare corrections, partnerships, or support.';
+    } else if (currentPath === '/routes') {
+      title = 'Popular Taxi & Airport Route Fares Across India & Worldwide | RideCompare';
+      description = 'Browse estimated cab, auto, and airport transfer fare ranges for popular corridors in Bengaluru, Kochi, Mumbai, Delhi, London, Singapore, and Dubai.';
+    } else if (currentPath.startsWith('/routes/')) {
+      const route = findRouteBySlug(currentPath.replace('/routes/', ''));
+      if (route) {
+        title = route.title;
+        description = route.metaDescription;
+      }
+    } else if (currentPath === '/blog') {
+      title = 'RideCompare Fare Guides — Surge Pricing, Airport Cabs & Commute Tips';
+      description = 'In-depth guides on taxi fare calculation, surge pricing caps, airport pickup tips, and comparing Uber, Ola, Rapido, and Namma Yatri.';
+    } else if (currentPath.startsWith('/blog/')) {
+      const post = findPostBySlug(currentPath.replace('/blog/', ''));
+      if (post) {
+        title = `${post.title} | RideCompare`;
+        description = post.excerpt;
+      }
+    } else {
+      const prog = findProgrammaticPage(currentPath);
+      if (prog) {
+        title = prog.title;
+        description = prog.metaDescription;
+      } else if (showAbout) {
+        title = 'About RideCompare — Transparent Ride Fare Comparison';
+        description = 'Discover how RideCompare estimates cab and auto fares using statutory rate cards, OSRM routing, and legal surge caps without scraping.';
+      } else if (showFareIntelligence) {
+        title = 'Fare Intelligence & Price Trends | RideCompare';
+        description = 'Analyze historical cab fare trends, peak surge windows, and demand pressure across major cities.';
+      } else if (showSurgeTracker) {
+        title = 'Live Surge Tracker & Demand Map | RideCompare';
+        description = 'Track real-time surge pricing windows and demand pressure across urban ride-hailing corridors.';
+      } else if (comparison && sourceLoc && destLoc) {
+        const fromName = sourceLoc.label.split(',')[0].trim();
+        const toName = destLoc.label.split(',')[0].trim();
+        const best = comparison.providers?.[0];
+        const sym = comparison.currencySymbol || '₹';
+        const bestSnippet = best ? ` Cheapest: ${best.provider} (${sym}${best.low ?? best.estimatedFare}).` : '';
+        title = `${fromName} to ${toName} Cab & Auto Fares (${comparison.distanceKm} km) | RideCompare`;
+        description = `Live fare estimates from ${fromName} to ${toName} (${comparison.distanceKm} km, ~${Math.round(comparison.durationMins)} min) in ${comparison.detectedCity || 'your city'}.${bestSnippet}`;
+      } else if (selectedCity && selectedCity !== 'Near Me') {
+        title = `${selectedCity} Cab, Auto & Bike Fare Comparison | RideCompare`;
+        description = `Compare estimated Uber, Ola, Rapido, Namma Yatri, and local metered taxi fares in ${selectedCity} with live route distance and surge caps.`;
+      }
+    }
+
+    document.title = title;
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
+    };
+    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', `${siteUrl}${canonicalPath}`);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+
+    let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', `${siteUrl}${canonicalPath}`);
+  }, [currentPath, showAbout, showFareIntelligence, showSurgeTracker, selectedCity, sourceLoc, destLoc, comparison]);
 
   const handleMapLocationSelect = useCallback(async (
     mode: Exclude<MapSelectionMode, null>,
@@ -931,6 +1020,77 @@ function App() {
               </div>
             )}
           </div>
+        )}
+
+        {currentPath === '/' && !showAbout && !showFareIntelligence && !showSurgeTracker && !showAdmin && (
+          <section className="mt-8 pt-8 border-t border-[var(--border-color)] space-y-6 animate-fade-in" aria-label="Fare Comparison Guides and City Coverage">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <article className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-5 space-y-2">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">Transparent Statutory Rate Cards</h2>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  RideCompare estimates cab, auto-rickshaw, and bike-taxi fares using verified base tariffs, per-kilometer slabs, OSRM road distances, and state-mandated surge caps across India and major global hubs.
+                </p>
+              </article>
+              <article className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-5 space-y-2">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">Zero-Commission vs Aggregator Apps</h2>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Compare open-network and government-tariff services like Namma Yatri, Kerala Savari, and metered taxis side by side with Uber, Ola, Rapido, inDrive, Bolt, Grab, and Careem before booking.
+                </p>
+              </article>
+              <article className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-5 space-y-2">
+                <h2 className="text-sm font-bold text-[var(--text-primary)]">Airport &amp; Peak Hour Planning</h2>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Check off-peak vs morning and evening rush-hour fare ranges in Bengaluru, Kochi, Mumbai, Delhi, Goa, London, Singapore, and Dubai to pick the best departure window.
+                </p>
+              </article>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-bold text-[var(--text-primary)]">Popular Route Fare Guides</h2>
+                  <a href="/routes" onClick={(e) => { e.preventDefault(); navigateTo('/routes'); }} className="text-xs font-semibold text-[var(--accent-color)] hover:underline">
+                    View all routes →
+                  </a>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {SEO_ROUTES.slice(0, 6).map((route) => (
+                    <a
+                      key={route.slug}
+                      href={`/routes/${route.slug}`}
+                      onClick={(e) => { e.preventDefault(); navigateTo(`/routes/${route.slug}`); }}
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-color)]/50 text-xs transition-colors"
+                    >
+                      <span className="font-medium text-[var(--text-primary)] truncate">{route.origin} → {route.destination}</span>
+                      <span className="font-bold text-emerald-500 shrink-0">{route.cheapestRange}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-bold text-[var(--text-primary)]">Commuter &amp; Surge Pricing Guides</h2>
+                  <a href="/blog" onClick={(e) => { e.preventDefault(); navigateTo('/blog'); }} className="text-xs font-semibold text-[var(--accent-color)] hover:underline">
+                    Read all guides →
+                  </a>
+                </div>
+                <div className="space-y-2">
+                  {SEO_POSTS.slice(0, 4).map((post) => (
+                    <a
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      onClick={(e) => { e.preventDefault(); navigateTo(`/blog/${post.slug}`); }}
+                      className="block px-3 py-2 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-color)]/50 transition-colors"
+                    >
+                      <p className="text-xs font-semibold text-[var(--text-primary)] truncate">{post.title}</p>
+                      <p className="text-[11px] text-[var(--text-secondary)] truncate">{post.excerpt}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
         )}
       </main>
 
