@@ -668,12 +668,81 @@ for (const post of posts) {
   writePage(path.join('blog', post.slug, 'index.html'), html);
 }
 
-// 5. Generate sitemap.xml in both dist/ and public/
+// 5. Generate AdSense-required static legal & contact pages
+const staticLegalPages = [
+  {
+    slug: 'privacy-policy',
+    title: 'Privacy Policy — RideCompare.world',
+    description: 'How RideCompare.world handles location inputs, analytics, and advertising cookies.',
+    bodyHtml: `
+      <span class="badge">Privacy Policy</span>
+      <h1>RideCompare.world Privacy Policy</h1>
+      <p>Last updated: November 30, 2026</p>
+      <div class="card">
+        <h2>1. Information We Process</h2>
+        <p>RideCompare.world processes pickup and destination addresses or coordinates solely to calculate route distances, durations, and estimated fares across supported mobility services.</p>
+        <h2>2. Location &amp; Browser Storage</h2>
+        <p>Browser GPS permissions are used only to pre-fill your pickup area. Recent searches, favourites, and theme preferences remain in your browser localStorage.</p>
+        <h2>3. Analytics &amp; Advertising Cookies</h2>
+        <p>We use Google Analytics (G-8ELP550YGK) to measure aggregate site usage. Third-party vendors, including Google, may use cookies to serve ads based on prior visits. You can manage ad personalization in Google Ads Settings.</p>
+        <h2>4. Contact</h2>
+        <p>Questions? Email <a href="mailto:support@ridecompare.world">support@ridecompare.world</a>.</p>
+      </div>
+    `
+  },
+  {
+    slug: 'terms',
+    title: 'Terms of Service — RideCompare.world',
+    description: 'Terms of Service and fare estimation disclaimer for RideCompare.world.',
+    bodyHtml: `
+      <span class="badge">Terms of Service</span>
+      <h1>Terms of Service &amp; Fare Disclaimer</h1>
+      <p>Last updated: November 30, 2026</p>
+      <div class="card">
+        <h2>1. Independent Fare Comparison</h2>
+        <p>RideCompare.world is an independent comparison utility and is not affiliated with Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, Bolt, Lyft, Grab, or Careem.</p>
+        <h2>2. Estimates vs. Final Billing</h2>
+        <p>Displayed fare bands reflect published rate cards and statutory meter tariffs. Final trip prices are set by the provider app and may vary due to surge, tolls, or waiting charges.</p>
+      </div>
+    `
+  },
+  {
+    slug: 'contact',
+    title: 'Contact Us — RideCompare.world',
+    description: 'Contact RideCompare.world for tariff updates, coverage requests, or support.',
+    bodyHtml: `
+      <span class="badge">Contact</span>
+      <h1>Contact RideCompare.world</h1>
+      <div class="card">
+        <p>For tariff corrections, city coverage requests, or privacy inquiries, contact us at <a href="mailto:support@ridecompare.world">support@ridecompare.world</a>.</p>
+        <p><a class="cta" href="/">Open RideCompare Fare Tool</a></p>
+      </div>
+    `
+  }
+];
+
+for (const page of staticLegalPages) {
+  writePage(
+    path.join(page.slug, 'index.html'),
+    renderShell({
+      title: page.title,
+      description: page.description,
+      canonicalPath: `/${page.slug}`,
+      jsonLd: [],
+      bodyHtml: page.bodyHtml
+    })
+  );
+}
+
+// 6. Generate sitemap.xml in both dist/ and public/
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: `${siteUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
   { loc: `${siteUrl}/routes`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
   { loc: `${siteUrl}/blog`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  { loc: `${siteUrl}/privacy-policy`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+  { loc: `${siteUrl}/terms`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
+  { loc: `${siteUrl}/contact`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
   ...programmaticPages.map((p) => ({
     loc: `${siteUrl}${p.path}`,
     lastmod: today,

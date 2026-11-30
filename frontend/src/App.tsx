@@ -5,6 +5,7 @@ import { MapView } from './components/MapView';
 import { RideComparison } from './components/RideComparison';
 import { About } from './components/About';
 import { AppleCarBackdrop } from './components/AppleCarBackdrop';
+import { PrivacyPolicyPage, TermsPage, ContactPage } from './components/LegalPages';
 import { RoutesIndexPage, RouteDetailPage, BlogIndexPage, BlogPostPage, ProgrammaticLandingPage } from './components/SeoPages';
 import { findProgrammaticPage } from './data/seoData';
 import type { MapSelectionMode } from './components/MapView';
@@ -554,7 +555,13 @@ function App() {
           </div>
         )}
 
-        {currentPath === '/routes' ? (
+        {currentPath === '/privacy-policy' ? (
+          <PrivacyPolicyPage onNavigate={navigateTo} />
+        ) : currentPath === '/terms' ? (
+          <TermsPage onNavigate={navigateTo} />
+        ) : currentPath === '/contact' ? (
+          <ContactPage onNavigate={navigateTo} />
+        ) : currentPath === '/routes' ? (
           <RoutesIndexPage onNavigate={navigateTo} />
         ) : currentPath.startsWith('/routes/') ? (
           <RouteDetailPage slug={currentPath.replace('/routes/', '')} onNavigate={navigateTo} />
@@ -695,15 +702,16 @@ function App() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start py-2 md:py-8 animate-fade-in">
                 <div className="md:col-span-6 space-y-6">
                   <div className="space-y-4">
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-wide bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-color)]">
-                      Ride comparison
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-color)]">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      {selectedCity === 'Near Me' ? 'Live Fare Check' : `${selectedCity} · Live Fare Check`}
                     </span>
-                    <h2 className="text-4xl md:text-6xl font-bold tracking-[-0.05em] text-[var(--text-primary)] leading-[1.05]">
-                      Compare Rides.<br />
-                      <span className="text-[var(--text-secondary)]">Save time and money.</span>
+                    <h2 className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.04]">
+                      See the real fare<br />
+                      <span className="text-[var(--accent-color)]">before you book.</span>
                     </h2>
-                    <p className="text-sm font-medium text-[var(--text-secondary)] leading-relaxed max-w-[480px]">
-                      Compare route-aware fare estimates, ETAs, and configured local ride services in one place.
+                    <p className="text-sm font-medium text-[var(--text-secondary)] leading-relaxed max-w-[460px]">
+                      Check Uber, Ola, Rapido, Namma Yatri, and local metered autos side by side—tuned to your city’s actual tariff rules.
                     </p>
                   </div>
 
@@ -746,90 +754,77 @@ function App() {
                 </div>
               </div>
 
-              {/* Scroll-Driven Highlights & Popular Routes (RLabz / Apple-style reveal) */}
-              <section className="scroll-reveal pt-10 md:pt-16 space-y-6">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent-color)]">
-                      Smart Urban Mobility
-                    </span>
-                    <h3 className="mt-1 text-2xl md:text-3xl font-bold text-[var(--text-primary)]">
-                      Built for transparent everyday rides.
-                    </h3>
+              {/* Editorial Bento Section (Human-crafted layout, no template 01/02/03 cards) */}
+              <section className="scroll-reveal pt-10 md:pt-14 space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                  <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+                    <div className="space-y-2.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-color)]">
+                        Built for everyday commuters
+                      </span>
+                      <h3 className="text-2xl md:text-3xl font-bold text-[var(--text-primary)] leading-tight">
+                        App surge shouldn’t be a guessing game.
+                      </h3>
+                      <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)] max-w-xl">
+                        We pair local government meter tariffs with app rate cards so you can spot when an auto or state-backed cab beats surge pricing—and open the ride app with your route ready.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('/compare-cab-fares/')}
+                        className="rounded-xl bg-[var(--accent-color)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 transition-opacity cursor-pointer"
+                      >
+                        Browse City Tariffs
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('/routes')}
+                        className="rounded-xl border border-[var(--glass-border)] bg-[var(--bg-primary)]/60 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-color)] transition-colors cursor-pointer"
+                      >
+                        Popular Airport Routes →
+                      </button>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('/compare-cab-fares/')}
-                    className="rounded-full border border-[var(--glass-border)] bg-[var(--bg-secondary)] px-4 py-2 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-color)] cursor-pointer"
-                  >
-                    Explore All Cities →
-                  </button>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="glass-panel rounded-2xl p-5 space-y-2 transition-transform duration-300 hover:-translate-y-1">
-                    <span className="text-xs font-bold text-[var(--accent-color)]">01 · ZERO SCRAPING</span>
-                    <h4 className="text-base font-bold text-[var(--text-primary)]">Statutory Rate Cards</h4>
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      Every fare range is calculated from verified regional base rates, per-km tariffs, and legal surge caps.
-                    </p>
+                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <a
+                      href="/routes/kochi-airport-to-alappuzha-taxi-fare"
+                      onClick={(e) => { e.preventDefault(); navigateTo('/routes/kochi-airport-to-alappuzha-taxi-fare'); }}
+                      className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all flex items-center justify-between gap-3"
+                    >
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-[var(--accent-color)]">Kerala Corridor</span>
+                        <p className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">Kochi Airport → Alappuzha</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">83 km · Est. ₹1,850 – ₹2,850</p>
+                      </div>
+                      <span className="text-xs font-bold text-[var(--text-secondary)]">→</span>
+                    </a>
+                    <a
+                      href="/cab-fare/bangalore/"
+                      onClick={(e) => { e.preventDefault(); navigateTo('/cab-fare/bangalore/'); }}
+                      className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all flex items-center justify-between gap-3"
+                    >
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-emerald-400">Bengaluru</span>
+                        <p className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">Namma Yatri vs Uber &amp; Ola</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">Short-trip auto &amp; cab bands</p>
+                      </div>
+                      <span className="text-xs font-bold text-[var(--text-secondary)]">→</span>
+                    </a>
+                    <a
+                      href="/blog/uber-vs-ola-vs-rapido-in-kerala"
+                      onClick={(e) => { e.preventDefault(); navigateTo('/blog/uber-vs-ola-vs-rapido-in-kerala'); }}
+                      className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all flex items-center justify-between gap-3 sm:col-span-2 lg:col-span-1"
+                    >
+                      <div>
+                        <span className="text-[10px] font-bold uppercase text-[var(--accent-blue)]">Field Guide</span>
+                        <p className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">Uber vs Ola vs Rapido in Kerala</p>
+                        <p className="text-[11px] text-[var(--text-secondary)]">Real pickup rules &amp; airport tips</p>
+                      </div>
+                      <span className="text-xs font-bold text-[var(--text-secondary)]">→</span>
+                    </a>
                   </div>
-                  <div className="glass-panel rounded-2xl p-5 space-y-2 transition-transform duration-300 hover:-translate-y-1">
-                    <span className="text-xs font-bold text-emerald-400">02 · SAVE ON SURGE</span>
-                    <h4 className="text-base font-bold text-[var(--text-primary)]">Zero-Surge Alternatives</h4>
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      Compare Uber, Ola, and Rapido side by side with Namma Yatri, Kerala Savari, GoaMiles, and Yatri Sathi.
-                    </p>
-                  </div>
-                  <div className="glass-panel rounded-2xl p-5 space-y-2 transition-transform duration-300 hover:-translate-y-1">
-                    <span className="text-xs font-bold text-[var(--accent-blue)]">03 · ONE-TAP LAUNCH</span>
-                    <h4 className="text-base font-bold text-[var(--text-primary)]">Prefilled App Deep Links</h4>
-                    <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      Jump straight into supported ride apps with your pickup and destination coordinates already filled in.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section className="scroll-reveal pt-6 pb-4 space-y-4">
-                <h3 className="text-lg font-bold text-[var(--text-primary)]">Popular Fare Guides</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <a
-                    href="/routes/kochi-airport-to-alappuzha-taxi-fare"
-                    onClick={(e) => { e.preventDefault(); navigateTo('/routes/kochi-airport-to-alappuzha-taxi-fare'); }}
-                    className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all hover:-translate-y-0.5"
-                  >
-                    <span className="text-[10px] font-bold uppercase text-[var(--accent-color)]">Kerala Route</span>
-                    <p className="mt-1 text-xs font-bold text-[var(--text-primary)]">Kochi Airport → Alappuzha</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">83 km · Est. ₹1,850 – ₹2,850</p>
-                  </a>
-                  <a
-                    href="/cab-fare/bangalore/"
-                    onClick={(e) => { e.preventDefault(); navigateTo('/cab-fare/bangalore/'); }}
-                    className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all hover:-translate-y-0.5"
-                  >
-                    <span className="text-[10px] font-bold uppercase text-[var(--accent-color)]">Bangalore</span>
-                    <p className="mt-1 text-xs font-bold text-[var(--text-primary)]">Bangalore Cab &amp; Auto Fares</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Namma Yatri, Uber, Ola, KSTDC</p>
-                  </a>
-                  <a
-                    href="/cab-fare/goa/"
-                    onClick={(e) => { e.preventDefault(); navigateTo('/cab-fare/goa/'); }}
-                    className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all hover:-translate-y-0.5"
-                  >
-                    <span className="text-[10px] font-bold uppercase text-[var(--accent-color)]">Goa</span>
-                    <p className="mt-1 text-xs font-bold text-[var(--text-primary)]">GoaMiles &amp; Tourist Taxis</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Dabolim (GOI) &amp; Mopa (GOX)</p>
-                  </a>
-                  <a
-                    href="/blog/uber-vs-ola-vs-rapido-in-kerala"
-                    onClick={(e) => { e.preventDefault(); navigateTo('/blog/uber-vs-ola-vs-rapido-in-kerala'); }}
-                    className="glass-panel rounded-2xl p-4 hover:border-[var(--accent-color)] transition-all hover:-translate-y-0.5"
-                  >
-                    <span className="text-[10px] font-bold uppercase text-[var(--accent-color)]">Guide</span>
-                    <p className="mt-1 text-xs font-bold text-[var(--text-primary)]">Uber vs Ola vs Rapido in Kerala</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Price &amp; airport pickup rules</p>
-                  </a>
                 </div>
               </section>
               </div>
@@ -988,6 +983,15 @@ function App() {
             </a>
             <a href="/blog/how-surge-pricing-works" onClick={(e) => { e.preventDefault(); navigateTo('/blog/how-surge-pricing-works'); }} className="hover:text-[var(--accent-color)]">
               How Surge Pricing Works
+            </a>
+            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); navigateTo('/privacy-policy'); }} className="hover:text-[var(--accent-color)]">
+              Privacy Policy
+            </a>
+            <a href="/terms" onClick={(e) => { e.preventDefault(); navigateTo('/terms'); }} className="hover:text-[var(--accent-color)]">
+              Terms of Service
+            </a>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('/contact'); }} className="hover:text-[var(--accent-color)]">
+              Contact Us
             </a>
           </div>
           <p className="text-[11px] font-semibold text-[var(--text-primary)] flex items-center justify-center gap-1.5">
