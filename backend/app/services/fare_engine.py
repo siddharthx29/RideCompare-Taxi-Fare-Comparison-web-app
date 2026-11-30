@@ -143,27 +143,27 @@ def calculate_surge_window_with_realtime(
     if 8 <= hour <= 11:
         period = "Morning Peak"
         base_low = 1.0
-        base_high = 1.5 if not is_weekend else 1.2
+        base_high = 1.35 if not is_weekend else 1.2
         # Dynamic curve peaking around 9:15–9:45 AM
-        peak_factor = 0.85 if hour in (9, 10) else 0.55
+        peak_factor = 0.75 if hour in (9, 10) else 0.50
         current = 1.0 + (base_high - 1.0) * peak_factor
     elif 17 <= hour <= 21:
         period = "Evening Peak"
         base_low = 1.0
-        base_high = 1.6 if not is_weekend else 1.4
+        base_high = 1.4 if not is_weekend else 1.25
         # Dynamic curve peaking around 6:30–8:00 PM
-        peak_factor = 0.90 if hour in (18, 19) else 0.60
+        peak_factor = 0.80 if hour in (18, 19) else 0.55
         current = 1.0 + (base_high - 1.0) * peak_factor
     elif hour >= 23 or hour < 5:
         period = "Night"
         base_low = 1.0
-        base_high = 1.3
-        current = 1.15
+        base_high = 1.25
+        current = 1.12
     else:
         period = "Off-Peak"
         base_low = 1.0
-        base_high = 1.2
-        current = 1.05
+        base_high = 1.15
+        current = 1.04
 
     if has_rain_signal:
         base_high += 0.3
@@ -286,6 +286,21 @@ def generate_deep_link(
     elif "grab" in s:
         deep = f"grab://open?screenType=TAXI&pickup_latitude={pickup_lat}&pickup_longitude={pickup_lng}&dropoff_latitude={drop_lat}&dropoff_longitude={drop_lng}"
         web = "https://grab.com"
+    elif "indrive" in s:
+        deep = f"indrive://ride?pickup_lat={pickup_lat}&pickup_lng={pickup_lng}&drop_lat={drop_lat}&drop_lng={drop_lng}"
+        web = "https://indrive.com"
+    elif "gojek" in s:
+        deep = f"gojek://ride?pickup_lat={pickup_lat}&pickup_lng={pickup_lng}&drop_lat={drop_lat}&drop_lng={drop_lng}"
+        web = "https://www.gojek.com"
+    elif "careem" in s:
+        deep = f"careem://ride?pickup_lat={pickup_lat}&pickup_lng={pickup_lng}&drop_lat={drop_lat}&drop_lng={drop_lng}"
+        web = "https://www.careem.com"
+    elif "kerala" in s:
+        deep = "https://keralasavari.in"
+        web = "https://keralasavari.in"
+    elif "goamiles" in s:
+        deep = "https://www.goamiles.com"
+        web = "https://www.goamiles.com"
     else:
         deep = ""
         web = ""
@@ -332,9 +347,28 @@ def get_service_estimates(
     results: List[Dict[str, Any]] = []
 
     for card in cards:
-        fare_low = compute_fare_from_rate_card(card, distance_km, duration_min, surge_low, is_night)
-        fare_high = compute_fare_from_rate_card(card, distance_km, duration_min, surge_high, is_night)
-        fare_current = compute_fare_from_rate_card(card, distance_km, duration_min, surge_current, is_night)
+        svc_lower = (card.service or "").lower()
+        rt_lower = (card.ride_type or "").lower()
+        # Metered / government-tariff services do not surge like dynamic aggregators
+        if svc_lower in ("localtaxi", "kerala savari", "goamiles") or "hala taxi" in rt_lower:
+            eff_low = 1.0
+            eff_high = 1.08
+            eff_current = 1.0
+            eff_period = "Metered Tariff"
+        elif "namma yatri" in svc_lower:
+            eff_low = surge_low
+            eff_high = round(min(surge_high, 1.2), 2)
+            eff_current = round(min(surge_current, 1.12), 2)
+            eff_period = period_name
+        else:
+            eff_low = surge_low
+            eff_high = surge_high
+            eff_current = surge_current
+            eff_period = period_name
+
+        fare_low = compute_fare_from_rate_card(card, distance_km, duration_min, eff_low, is_night)
+        fare_high = compute_fare_from_rate_card(card, distance_km, duration_min, eff_high, is_night)
+        fare_current = compute_fare_from_rate_card(card, distance_km, duration_min, eff_current, is_night)
 
         # Guarantee high is at least equal to low and current sits within [low, high]
         if fare_high < fare_low:
@@ -355,7 +389,7 @@ def get_service_estimates(
             "low": round(fare_low),
             "high": round(fare_high),
             "realtime_rate": round(fare_current),
-            "current_surge": surge_current,
+            "current_surge": eff_current,
             "currency": card.currency,
             "currency_symbol": card.currency_symbol or "₹",
             "deeplink": deep_link,
@@ -363,9 +397,9 @@ def get_service_estimates(
             "rate_card_verified_at": card.last_verified_date or "2026-01-01",
             "is_verified": bool(card.is_verified),
             "source_url": card.source_url or "",
-            "surge_period": period_name,
-            "surge_low": surge_low,
-            "surge_high": surge_high,
+            "surge_period": eff_period,
+            "surge_low": eff_low,
+            "surge_high": eff_high,
             "legal_surge_cap": legal_cap,
             "eta_minutes": eta,
             "is_cheapest": False,

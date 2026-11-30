@@ -279,7 +279,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Namma Yatri", "ride_type": "Namma Yatri Cab", "vehicle_category": "Cab",
-        "base_fare": 60.0, "per_km": 16.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 60.0, "free_km": 2.0,
+        "base_fare": 50.0, "per_km": 14.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 50.0, "free_km": 2.0,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://nammayatri.in/open-tariffs",
         "last_verified_date": "2026-02-15", "is_verified": True
@@ -287,8 +287,8 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 13.5, "per_min": 1.5, "booking_fee": 8.0, "min_fare": 70.0, "free_km": 1.5,
-        "long_distance_threshold": 15.0, "long_distance_rate": 17.5,
+        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.5, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
+        "long_distance_threshold": 15.0, "long_distance_rate": 17.0,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -328,7 +328,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
-        "base_fare": 48.0, "per_km": 14.0, "per_min": 1.6, "booking_fee": 8.0, "min_fare": 70.0, "free_km": 1.5,
+        "base_fare": 45.0, "per_km": 13.5, "per_min": 1.5, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.olacabs.com",
         "last_verified_date": "2026-01-12", "is_verified": False
@@ -336,7 +336,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 45.0, "per_km": 13.0, "per_min": 1.2, "booking_fee": 5.0, "min_fare": 65.0, "free_km": 1.5,
+        "base_fare": 42.0, "per_km": 12.5, "per_min": 1.2, "booking_fee": 5.0, "min_fare": 60.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -386,7 +386,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Kerala Savari", "ride_type": "Kerala Savari Cab", "vehicle_category": "Cab",
-        "base_fare": 80.0, "per_km": 16.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 80.0, "free_km": 3.0,
+        "base_fare": 75.0, "per_km": 14.5, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 75.0, "free_km": 3.0,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://mvd.kerala.gov.in/en/fare-revision",
         "last_verified_date": "2026-02-01", "is_verified": True
@@ -402,7 +402,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
+        "base_fare": 28.0, "per_km": 14.0, "per_min": 0.5, "booking_fee": 2.0, "min_fare": 30.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-20", "is_verified": False
@@ -659,6 +659,14 @@ RATE_CARDS_DATA = [
         "source_url": "https://www.grab.com/sg/transport/grabcar/",
         "last_verified_date": "2026-01-10", "is_verified": False
     },
+    {
+        "city": "Singapore", "state": "Singapore", "country": "SG",
+        "service": "Gojek", "ride_type": "GoCar", "vehicle_category": "Cab",
+        "base_fare": 3.40, "per_km": 0.55, "per_min": 0.16, "booking_fee": 0.60, "min_fare": 5.50, "free_km": 0.0,
+        "night_multiplier": 1.25, "currency": "SGD", "currency_symbol": "S$", "tax_pct": 0.09,
+        "source_url": "https://www.gojek.com/sg",
+        "last_verified_date": "2026-01-10", "is_verified": False
+    },
 
     # --- Dubai ---
     {
@@ -668,6 +676,22 @@ RATE_CARDS_DATA = [
         "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
         "source_url": "https://www.careem.com/en-ae/hala-taxi/",
         "last_verified_date": "2026-01-12", "is_verified": True
+    },
+    {
+        "city": "Dubai", "state": "Dubai", "country": "AE",
+        "service": "Careem", "ride_type": "Careem Comfort", "vehicle_category": "Cab",
+        "base_fare": 13.5, "per_km": 2.45, "per_min": 0.55, "booking_fee": 3.00, "min_fare": 16.00, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
+        "source_url": "https://www.careem.com/en-ae/",
+        "last_verified_date": "2026-01-12", "is_verified": False
+    },
+    {
+        "city": "Dubai", "state": "Dubai", "country": "AE",
+        "service": "Uber", "ride_type": "UberX", "vehicle_category": "Cab",
+        "base_fare": 13.0, "per_km": 2.40, "per_min": 0.55, "booking_fee": 3.00, "min_fare": 16.00, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/ae/en/cities/dubai/",
+        "last_verified_date": "2026-01-12", "is_verified": False
     }
 ]
 
