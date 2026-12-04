@@ -1,27 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) - Production only & developer-traffic excluded -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ELP550YGK"></script>
     <script>
-      (function () {
-        try {
-          var params = new URLSearchParams(window.location.search);
-          if (params.get('internal_dev') === 'true') {
-            window.localStorage.setItem('rc_internal_dev', '1');
-          }
-          var isProd = window.location.hostname === 'ridecompare.world';
-          var isDev = window.localStorage.getItem('rc_internal_dev') === '1' || window.navigator.webdriver === true;
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function () { window.dataLayer.push(arguments); };
-          if (!isProd || isDev) return;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ELP550YGK';
-          document.head.appendChild(s);
-          window.gtag('js', new Date());
-          window.gtag('config', 'G-8ELP550YGK');
-        } catch (e) {}
-      })();
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-8ELP550YGK');
     </script>
     <meta name="google-adsense-account" content="ca-pub-3585674846945171">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3585674846945171"

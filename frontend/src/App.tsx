@@ -9,16 +9,10 @@ import { PrivacyPolicyPage, TermsPage, ContactPage } from './components/LegalPag
 import { RoutesIndexPage, RouteDetailPage, BlogIndexPage, BlogPostPage, ProgrammaticLandingPage } from './components/SeoPages';
 import { findProgrammaticPage, findRouteBySlug, findPostBySlug, SEO_ROUTES, SEO_POSTS } from './data/seoData';
 import type { MapSelectionMode } from './components/MapView';
-import { Download, X, Search, BarChart3, Home, Lock, Map as MapIcon } from 'lucide-react';
+import { Download, X, Search, BarChart3, Home, Lock } from 'lucide-react';
 import type { ComparisonResult, LocationInfo, RouteGeometry, RideProviderDetails } from './types/ride';
 import { apiFetch } from './utils/api';
-import { reverseGeocodeLocation, detectIpLocation, suggestLocations } from './utils/locationService';
-import {
-  trackPickupSelected,
-  trackDropSelected,
-  trackFareSearchSubmitted,
-  type SearchSourceType,
-} from './utils/analytics';
+import { reverseGeocodeLocation, detectIpLocation } from './utils/locationService';
 
 const PlatformAnalyticsDashboard = lazy(() =>
   import('./components/PlatformAnalyticsDashboard').then((m) => ({ default: m.PlatformAnalyticsDashboard }))
@@ -54,110 +48,6 @@ const SUPPORTED_CITIES: { name: string; coords: [number, number] }[] = [
   { name: 'Tokyo', coords: [35.6762, 139.6503] },
 ];
 
-interface QuickRouteChip {
-  label: string;
-  pickup: LocationInfo;
-  drop: LocationInfo;
-  city: string;
-}
-
-const POPULAR_CITY_ROUTES: Record<string, QuickRouteChip[]> = {
-  Bangalore: [
-    {
-      label: 'Indiranagar → Koramangala',
-      city: 'Bangalore',
-      pickup: { label: 'Indiranagar, Bengaluru', lat: 12.9784, lng: 77.6408 },
-      drop: { label: 'Koramangala, Bengaluru', lat: 12.9352, lng: 77.6245 },
-    },
-    {
-      label: 'BLR Airport → Whitefield',
-      city: 'Bangalore',
-      pickup: { label: 'Kempegowda International Airport (BLR)', lat: 13.1986, lng: 77.7066 },
-      drop: { label: 'Whitefield (ITPL), Bengaluru', lat: 12.9850, lng: 77.7366 },
-    },
-    {
-      label: 'MG Road → Electronic City',
-      city: 'Bangalore',
-      pickup: { label: 'MG Road, Bengaluru', lat: 12.9756, lng: 77.6066 },
-      drop: { label: 'Electronic City, Bengaluru', lat: 12.8452, lng: 77.6602 },
-    },
-  ],
-  Kochi: [
-    {
-      label: 'Ernakulam Jn → Edappally',
-      city: 'Kochi',
-      pickup: { label: 'Ernakulam Junction Railway Station', lat: 9.9685, lng: 76.2908 },
-      drop: { label: 'Edappally, Kochi', lat: 10.0261, lng: 76.3088 },
-    },
-    {
-      label: 'COK Airport → Fort Kochi',
-      city: 'Kochi',
-      pickup: { label: 'Cochin International Airport (COK)', lat: 10.1520, lng: 76.4019 },
-      drop: { label: 'Fort Kochi', lat: 9.9658, lng: 76.2421 },
-    },
-    {
-      label: 'Ernakulam → Kakkanad Infopark',
-      city: 'Kochi',
-      pickup: { label: 'Ernakulam South, Kochi', lat: 9.9685, lng: 76.2908 },
-      drop: { label: 'Infopark Kakkanad, Kochi', lat: 10.0102, lng: 76.3627 },
-    },
-  ],
-  Mumbai: [
-    {
-      label: 'Bandra → Andheri West',
-      city: 'Mumbai',
-      pickup: { label: 'Bandra West, Mumbai', lat: 19.0596, lng: 72.8295 },
-      drop: { label: 'Andheri West, Mumbai', lat: 19.1136, lng: 72.8697 },
-    },
-    {
-      label: 'CSMIA T2 → BKC',
-      city: 'Mumbai',
-      pickup: { label: 'Mumbai Airport T2 (CSMIA)', lat: 19.0896, lng: 72.8656 },
-      drop: { label: 'Bandra Kurla Complex (BKC)', lat: 19.0653, lng: 72.8682 },
-    },
-    {
-      label: 'Dadar → Lower Parel',
-      city: 'Mumbai',
-      pickup: { label: 'Dadar, Mumbai', lat: 19.0178, lng: 72.8478 },
-      drop: { label: 'Lower Parel, Mumbai', lat: 18.9977, lng: 72.8295 },
-    },
-  ],
-  Goa: [
-    {
-      label: 'Mopa Airport → Calangute',
-      city: 'Goa',
-      pickup: { label: 'Mopa Airport (GOX), North Goa', lat: 15.7380, lng: 73.8685 },
-      drop: { label: 'Calangute Beach, Goa', lat: 15.5439, lng: 73.7553 },
-    },
-    {
-      label: 'Dabolim Airport → Baga',
-      city: 'Goa',
-      pickup: { label: 'Dabolim Airport (GOI), Goa', lat: 15.3808, lng: 73.8314 },
-      drop: { label: 'Baga Beach, North Goa', lat: 15.5553, lng: 73.7517 },
-    },
-    {
-      label: 'Panaji → Margao',
-      city: 'Goa',
-      pickup: { label: 'Panaji, Goa', lat: 15.4909, lng: 73.8278 },
-      drop: { label: 'Margao, South Goa', lat: 15.2832, lng: 73.9862 },
-    },
-  ],
-  Kolkata: [
-    {
-      label: 'CCU Airport → Park Street',
-      city: 'Kolkata',
-      pickup: { label: 'Kolkata Airport (CCU)', lat: 22.6547, lng: 88.4467 },
-      drop: { label: 'Park Street, Kolkata', lat: 22.5535, lng: 88.3507 },
-    },
-    {
-      label: 'Howrah → Salt Lake Sec V',
-      city: 'Kolkata',
-      pickup: { label: 'Howrah Junction, Kolkata', lat: 22.5839, lng: 88.3426 },
-      drop: { label: 'Salt Lake Sector V, Kolkata', lat: 22.5735, lng: 88.4331 },
-    },
-  ],
-};
-
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
 }
@@ -189,31 +79,16 @@ function App() {
   });
   const [showFareIntelligence, setShowFareIntelligence] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
-  const [showMobileMap, setShowMobileMap] = useState(false);
   const [currentPath, setCurrentPath] = useState(() =>
     typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/+$/, '') || '/'
   );
 
-  const [pendingQueryHydration, setPendingQueryHydration] = useState<string>(() =>
-    typeof window === 'undefined' ? '' : window.location.search
-  );
-
   const navigateTo = useCallback((path: string) => {
-    if (typeof window !== 'undefined') {
-      const parsed = new URL(path, window.location.origin);
-      const normalized = parsed.pathname.replace(/\/+$/, '') || '/';
-      const fullTarget = `${normalized}${parsed.search}`;
-      if (`${window.location.pathname.replace(/\/+$/, '') || '/'}${window.location.search}` !== fullTarget) {
-        window.history.pushState({}, '', fullTarget);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      setCurrentPath(normalized);
-      if (parsed.search) {
-        setPendingQueryHydration(parsed.search);
-      }
-      return;
+    const normalized = path.replace(/\/+$/, '') || '/';
+    if (typeof window !== 'undefined' && window.location.pathname !== normalized) {
+      window.history.pushState({}, '', normalized);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    const normalized = path.split('?')[0].replace(/\/+$/, '') || '/';
     setCurrentPath(normalized);
   }, []);
 
@@ -293,6 +168,28 @@ function App() {
       { enableHighAccuracy: true, timeout: 6000 }
     );
   }, [applyDetectedLocation]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const flat = Number(params.get('flat'));
+      const flng = Number(params.get('flng'));
+      const from = params.get('from');
+      if (Number.isFinite(flat) && Number.isFinite(flng) && from) {
+        const src: LocationInfo = { label: from, lat: flat, lng: flng };
+        setSourceLoc(src);
+        setMapCenter([flat, flng]);
+        const tlat = Number(params.get('tlat'));
+        const tlng = Number(params.get('tlng'));
+        const to = params.get('to');
+        if (Number.isFinite(tlat) && Number.isFinite(tlng) && to) {
+          setDestLoc({ label: to, lat: tlat, lng: tlng });
+        }
+        return;
+      }
+    }
+    detectCurrentLocation();
+  }, [detectCurrentLocation]);
   const [routeGeometry, setRouteGeometry] = useState<RouteGeometry | null>(null);
   const [comparison, setComparison] = useState<ComparisonResult | null>(null);
   const [searchPanelKey, setSearchPanelKey] = useState(0);
@@ -357,7 +254,7 @@ function App() {
       if (prog) {
         title = prog.title;
         description = prog.metaDescription;
-      } else if (currentPath === '/about' || showAbout) {
+      } else if (showAbout) {
         title = 'About RideCompare — Transparent Ride Fare Comparison';
         description = 'Discover how RideCompare estimates cab and auto fares using statutory rate cards, OSRM routing, and legal surge caps without scraping.';
       } else if (showFareIntelligence) {
@@ -476,12 +373,7 @@ function App() {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
-  const handleSearch = useCallback(async (
-    source: LocationInfo,
-    dest: LocationInfo,
-    departAt?: string,
-    sourceType: SearchSourceType = 'manual'
-  ) => {
+  const handleSearch = useCallback(async (source: LocationInfo, dest: LocationInfo, departAt?: string) => {
     lastSearchedRoute.current = `${source.lat},${source.lng}->${dest.lat},${dest.lng}`;
     const straightLineKm = haversineKm(source.lat, source.lng, dest.lat, dest.lng);
     if (straightLineKm > MAX_STRAIGHT_LINE_KM) {
@@ -626,26 +518,6 @@ function App() {
 
       setComparison(compResult);
 
-      // Sync shareable deep-link query params without cluttering history
-      if (typeof window !== 'undefined' && currentPath === '/') {
-        const nextParams = new URLSearchParams();
-        nextParams.set('pickup', source.label.split(',')[0].trim());
-        nextParams.set('drop', dest.label.split(',')[0].trim());
-        const cityVal = data.region_name || data.region || selectedCity;
-        if (cityVal && cityVal !== 'Near Me') {
-          nextParams.set('city', String(cityVal).toLowerCase());
-        }
-        window.history.replaceState({}, '', `/?${nextParams.toString()}`);
-      }
-
-      trackFareSearchSubmitted(
-        data.region_name || data.region || selectedCity || 'Unknown',
-        source.label,
-        dest.label,
-        Number(data.distance_km || 0),
-        sourceType
-      );
-
       // 2. Fetch turn-by-turn geometry for the map
       try {
         const routeRes = await apiFetch(`/api/route?start=${source.lng},${source.lat}&end=${dest.lng},${dest.lat}`);
@@ -678,81 +550,6 @@ function App() {
       setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const searchStr = pendingQueryHydration || window.location.search;
-    const params = new URLSearchParams(searchStr);
-
-    const flat = Number(params.get('flat'));
-    const flng = Number(params.get('flng'));
-    const from = params.get('from');
-    if (Number.isFinite(flat) && Number.isFinite(flng) && from) {
-      const src: LocationInfo = { label: from, lat: flat, lng: flng };
-      setSourceLoc(src);
-      setMapCenter([flat, flng]);
-      const tlat = Number(params.get('tlat'));
-      const tlng = Number(params.get('tlng'));
-      const to = params.get('to');
-      if (Number.isFinite(tlat) && Number.isFinite(tlng) && to) {
-        const dst: LocationInfo = { label: to, lat: tlat, lng: tlng };
-        setDestLoc(dst);
-        void handleSearch(src, dst, undefined, 'deep_link');
-      }
-      return;
-    }
-
-    const pickupQuery = params.get('pickup')?.trim();
-    const dropQuery = params.get('drop')?.trim();
-    const cityParam = params.get('city')?.trim();
-
-    if (cityParam) {
-      const normalizedCity = cityParam.toLowerCase() === 'bengaluru' || cityParam.toLowerCase() === 'karnataka'
-        ? 'Bangalore'
-        : cityParam.toLowerCase() === 'kerala'
-          ? 'Kochi'
-          : cityParam.toLowerCase() === 'maharashtra'
-            ? 'Mumbai'
-            : cityParam.toLowerCase() === 'west bengal'
-              ? 'Kolkata'
-              : cityParam;
-      const matched = SUPPORTED_CITIES.find(
-        (c) => c.name.toLowerCase() === normalizedCity.toLowerCase()
-      );
-      if (matched) {
-        setSelectedCity(matched.name);
-        setMapCenter(matched.coords);
-      }
-    }
-
-    if (pickupQuery && dropQuery) {
-      let cancelled = false;
-      (async () => {
-        try {
-          const cityBias = cityParam ? `, ${cityParam}` : '';
-          const [pList, dList] = await Promise.all([
-            suggestLocations(pickupQuery.includes(',') ? pickupQuery : `${pickupQuery}${cityBias}`),
-            suggestLocations(dropQuery.includes(',') ? dropQuery : `${dropQuery}${cityBias}`),
-          ]);
-          const src = pList[0] || (await suggestLocations(pickupQuery))[0];
-          const dst = dList[0] || (await suggestLocations(dropQuery))[0];
-          if (!cancelled && src && dst) {
-            setMapCenter([src.lat, src.lng]);
-            void handleSearch(src, dst, undefined, 'deep_link');
-          }
-        } catch {
-          // Ignore resolution failure
-        }
-      })();
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    if (!pendingQueryHydration) {
-      detectCurrentLocation();
-    }
-  }, [pendingQueryHydration, detectCurrentLocation, handleSearch]);
 
 
   useEffect(() => {
@@ -847,9 +644,7 @@ function App() {
           </div>
         )}
 
-        {currentPath === '/about' ? (
-          <About />
-        ) : currentPath === '/privacy-policy' ? (
+        {currentPath === '/privacy-policy' ? (
           <PrivacyPolicyPage onNavigate={navigateTo} />
         ) : currentPath === '/terms' ? (
           <TermsPage onNavigate={navigateTo} />
@@ -1014,52 +809,11 @@ function App() {
                       key={searchPanelKey}
                       selectedSource={sourceLoc}
                       selectedDest={destLoc}
-                      onSourceSelect={(loc) => {
-                        setSourceLoc(loc);
-                        if (loc) trackPickupSelected(selectedCity, loc.label);
-                      }}
-                      onDestSelect={(loc) => {
-                        setDestLoc(loc);
-                        if (loc) trackDropSelected(selectedCity, loc.label);
-                      }}
+                      onSourceSelect={setSourceLoc}
+                      onDestSelect={setDestLoc}
                       onSearch={handleSearch}
                       loading={loading}
                     />
-                  </div>
-
-                  {/* 1-tap Popular Route Chips */}
-                  <div className="max-w-[480px] space-y-2">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                      Popular {selectedCity === 'Near Me' ? 'Bengaluru' : selectedCity} routes
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {(POPULAR_CITY_ROUTES[selectedCity] || POPULAR_CITY_ROUTES.Bangalore).slice(0, 3).map((chip) => (
-                        <button
-                          key={chip.label}
-                          type="button"
-                          onClick={() => {
-                            setSelectedCity(chip.city);
-                            setMapCenter([chip.pickup.lat, chip.pickup.lng]);
-                            void handleSearch(chip.pickup, chip.drop, undefined, 'chip');
-                          }}
-                          className="rounded-full border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-color)] transition-colors cursor-pointer"
-                        >
-                          {chip.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="md:hidden">
-                    <button
-                      type="button"
-                      onClick={() => setShowMobileMap((v) => !v)}
-                      aria-expanded={showMobileMap}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
-                    >
-                      <MapIcon size={14} className="text-[var(--accent-color)]" />
-                      <span>{showMobileMap ? 'Hide Route Map' : 'View Route Map'}</span>
-                    </button>
                   </div>
 
                   {distanceError && (
@@ -1073,7 +827,7 @@ function App() {
                   )}
                 </div>
 
-                <div className={`${showMobileMap ? 'block' : 'hidden'} md:block md:col-span-6 h-[340px] sm:h-[420px] lg:h-[520px] relative md:sticky md:top-24`}>
+                <div className="md:col-span-6 h-[380px] sm:h-[440px] lg:h-[520px] relative md:sticky md:top-24">
                   <div className="absolute inset-0 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full filter blur-3xl -z-10 w-3/4 h-3/4 mx-auto my-auto" />
                   <MapView
                     sourceCoords={sourceLoc ? [sourceLoc.lat, sourceLoc.lng] : null}
@@ -1249,20 +1003,9 @@ function App() {
                       />
                     </div>
                   )}
-                  <div className="lg:hidden">
-                    <button
-                      type="button"
-                      onClick={() => setShowMobileMap((v) => !v)}
-                      aria-expanded={showMobileMap}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
-                    >
-                      <MapIcon size={14} className="text-[var(--accent-color)]" />
-                      <span>{showMobileMap ? 'Hide Route Map' : 'View Route Map'}</span>
-                    </button>
-                  </div>
                 </div>
 
-                <div className={`${showMobileMap ? 'block' : 'hidden'} lg:block lg:col-span-6 xl:col-span-6 h-[300px] sm:h-[400px] lg:h-[620px] sticky top-24 rounded-2xl overflow-hidden border border-[var(--border-color)] shadow-sm`}>
+                <div className="lg:col-span-6 xl:col-span-6 h-[300px] sm:h-[400px] lg:h-[620px] sticky top-24 rounded-2xl overflow-hidden border border-[var(--border-color)] shadow-sm">
                   <MapView
                     sourceCoords={sourceLoc ? [sourceLoc.lat, sourceLoc.lng] : null}
                     destCoords={destLoc ? [destLoc.lat, destLoc.lng] : null}
@@ -1400,9 +1143,6 @@ function App() {
             </a>
             <a href="/blog/how-surge-pricing-works" onClick={(e) => { e.preventDefault(); navigateTo('/blog/how-surge-pricing-works'); }} className="hover:text-[var(--accent-color)]">
               How Surge Pricing Works
-            </a>
-            <a href="/about" onClick={(e) => { e.preventDefault(); navigateTo('/about'); }} className="hover:text-[var(--accent-color)]">
-              About
             </a>
             <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); navigateTo('/privacy-policy'); }} className="hover:text-[var(--accent-color)]">
               Privacy Policy
