@@ -11,24 +11,19 @@ interface AppleCarBackdropProps {
 export function AppleCarBackdrop({ darkMode }: AppleCarBackdropProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [shouldPlayVideo] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    return !reducedMotion && !saveData;
-  });
   const [isLowEnd] = useState(() => {
     if (typeof navigator === 'undefined') return false;
     return (navigator.hardwareConcurrency || 8) <= 4;
   });
 
   useEffect(() => {
-    if (!shouldPlayVideo) return;
     const vid = videoRef.current;
     if (vid) {
+      vid.muted = true;
+      vid.defaultMuted = true;
       vid.play().catch(() => {});
     }
-  }, [shouldPlayVideo]);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
@@ -63,27 +58,25 @@ export function AppleCarBackdrop({ darkMode }: AppleCarBackdropProps) {
       />
 
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none" aria-hidden="true">
-        {shouldPlayVideo && (
-          <div
-            className="h-full w-full will-change-transform"
-            style={{
-              transform: isLowEnd
-                ? undefined
-                : `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
-            }}
-          >
-            <video
-              ref={videoRef}
-              src="/car-bg.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              className={`h-full w-full object-cover ${darkMode ? 'opacity-65' : 'opacity-40'}`}
-            />
-          </div>
-        )}
+        <div
+          className="h-full w-full will-change-transform"
+          style={{
+            transform: isLowEnd
+              ? undefined
+              : `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`,
+          }}
+        >
+          <video
+            ref={videoRef}
+            src="/car-bg.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className={`h-full w-full object-cover ${darkMode ? 'opacity-75' : 'opacity-50'}`}
+          />
+        </div>
 
         {/* Lightweight Ambient Glow Orbs */}
         {!isLowEnd && (
