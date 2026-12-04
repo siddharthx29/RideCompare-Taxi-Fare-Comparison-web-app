@@ -293,81 +293,6 @@ function App() {
       { enableHighAccuracy: true, timeout: 6000 }
     );
   }, [applyDetectedLocation]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const searchStr = pendingQueryHydration || window.location.search;
-    const params = new URLSearchParams(searchStr);
-
-    const flat = Number(params.get('flat'));
-    const flng = Number(params.get('flng'));
-    const from = params.get('from');
-    if (Number.isFinite(flat) && Number.isFinite(flng) && from) {
-      const src: LocationInfo = { label: from, lat: flat, lng: flng };
-      setSourceLoc(src);
-      setMapCenter([flat, flng]);
-      const tlat = Number(params.get('tlat'));
-      const tlng = Number(params.get('tlng'));
-      const to = params.get('to');
-      if (Number.isFinite(tlat) && Number.isFinite(tlng) && to) {
-        const dst: LocationInfo = { label: to, lat: tlat, lng: tlng };
-        setDestLoc(dst);
-        void handleSearch(src, dst, undefined, 'deep_link');
-      }
-      return;
-    }
-
-    const pickupQuery = params.get('pickup')?.trim();
-    const dropQuery = params.get('drop')?.trim();
-    const cityParam = params.get('city')?.trim();
-
-    if (cityParam) {
-      const normalizedCity = cityParam.toLowerCase() === 'bengaluru' || cityParam.toLowerCase() === 'karnataka'
-        ? 'Bangalore'
-        : cityParam.toLowerCase() === 'kerala'
-          ? 'Kochi'
-          : cityParam.toLowerCase() === 'maharashtra'
-            ? 'Mumbai'
-            : cityParam.toLowerCase() === 'west bengal'
-              ? 'Kolkata'
-              : cityParam;
-      const matched = SUPPORTED_CITIES.find(
-        (c) => c.name.toLowerCase() === normalizedCity.toLowerCase()
-      );
-      if (matched) {
-        setSelectedCity(matched.name);
-        setMapCenter(matched.coords);
-      }
-    }
-
-    if (pickupQuery && dropQuery) {
-      let cancelled = false;
-      (async () => {
-        try {
-          const cityBias = cityParam ? `, ${cityParam}` : '';
-          const [pList, dList] = await Promise.all([
-            suggestLocations(pickupQuery.includes(',') ? pickupQuery : `${pickupQuery}${cityBias}`),
-            suggestLocations(dropQuery.includes(',') ? dropQuery : `${dropQuery}${cityBias}`),
-          ]);
-          const src = pList[0] || (await suggestLocations(pickupQuery))[0];
-          const dst = dList[0] || (await suggestLocations(dropQuery))[0];
-          if (!cancelled && src && dst) {
-            setMapCenter([src.lat, src.lng]);
-            void handleSearch(src, dst, undefined, 'deep_link');
-          }
-        } catch {
-          // Ignore resolution failure
-        }
-      })();
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    if (!pendingQueryHydration) {
-      detectCurrentLocation();
-    }
-  }, [pendingQueryHydration, detectCurrentLocation, handleSearch]);
   const [routeGeometry, setRouteGeometry] = useState<RouteGeometry | null>(null);
   const [comparison, setComparison] = useState<ComparisonResult | null>(null);
   const [searchPanelKey, setSearchPanelKey] = useState(0);
@@ -753,6 +678,81 @@ function App() {
       setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const searchStr = pendingQueryHydration || window.location.search;
+    const params = new URLSearchParams(searchStr);
+
+    const flat = Number(params.get('flat'));
+    const flng = Number(params.get('flng'));
+    const from = params.get('from');
+    if (Number.isFinite(flat) && Number.isFinite(flng) && from) {
+      const src: LocationInfo = { label: from, lat: flat, lng: flng };
+      setSourceLoc(src);
+      setMapCenter([flat, flng]);
+      const tlat = Number(params.get('tlat'));
+      const tlng = Number(params.get('tlng'));
+      const to = params.get('to');
+      if (Number.isFinite(tlat) && Number.isFinite(tlng) && to) {
+        const dst: LocationInfo = { label: to, lat: tlat, lng: tlng };
+        setDestLoc(dst);
+        void handleSearch(src, dst, undefined, 'deep_link');
+      }
+      return;
+    }
+
+    const pickupQuery = params.get('pickup')?.trim();
+    const dropQuery = params.get('drop')?.trim();
+    const cityParam = params.get('city')?.trim();
+
+    if (cityParam) {
+      const normalizedCity = cityParam.toLowerCase() === 'bengaluru' || cityParam.toLowerCase() === 'karnataka'
+        ? 'Bangalore'
+        : cityParam.toLowerCase() === 'kerala'
+          ? 'Kochi'
+          : cityParam.toLowerCase() === 'maharashtra'
+            ? 'Mumbai'
+            : cityParam.toLowerCase() === 'west bengal'
+              ? 'Kolkata'
+              : cityParam;
+      const matched = SUPPORTED_CITIES.find(
+        (c) => c.name.toLowerCase() === normalizedCity.toLowerCase()
+      );
+      if (matched) {
+        setSelectedCity(matched.name);
+        setMapCenter(matched.coords);
+      }
+    }
+
+    if (pickupQuery && dropQuery) {
+      let cancelled = false;
+      (async () => {
+        try {
+          const cityBias = cityParam ? `, ${cityParam}` : '';
+          const [pList, dList] = await Promise.all([
+            suggestLocations(pickupQuery.includes(',') ? pickupQuery : `${pickupQuery}${cityBias}`),
+            suggestLocations(dropQuery.includes(',') ? dropQuery : `${dropQuery}${cityBias}`),
+          ]);
+          const src = pList[0] || (await suggestLocations(pickupQuery))[0];
+          const dst = dList[0] || (await suggestLocations(dropQuery))[0];
+          if (!cancelled && src && dst) {
+            setMapCenter([src.lat, src.lng]);
+            void handleSearch(src, dst, undefined, 'deep_link');
+          }
+        } catch {
+          // Ignore resolution failure
+        }
+      })();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (!pendingQueryHydration) {
+      detectCurrentLocation();
+    }
+  }, [pendingQueryHydration, detectCurrentLocation, handleSearch]);
 
 
   useEffect(() => {
