@@ -265,6 +265,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ridecompare.world/routes/delhi-airport-to-connaught-place-taxi-fare</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ridecompare.world/routes/london-kings-cross-to-soho-taxi-fare</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ridecompare.world/routes/singapore-orchard-to-marina-bay-taxi-fare</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ridecompare.world/routes/dubai-mall-to-dubai-marina-taxi-fare</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ridecompare.world/blog/uber-vs-ola-vs-rapido-in-kerala</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

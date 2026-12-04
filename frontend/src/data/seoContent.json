@@ -18,17 +18,58 @@
       "routeNotes": "Expect toll charges at Paliyekkara/Kumbalam depending on the bypass taken, and slower traffic through Edappally and Cherthala during evening peak hours (17:00–20:30). Always confirm whether tolls and airport parking fees (₹100–₹150 at CIAL) are included in the quoted fare.",
       "peakHours": "08:00–10:30 AM & 05:00–08:30 PM",
       "services": [
-        { "provider": "Kerala Savari", "category": "Hatchback / Sedan (Prepaid / App)", "minFare": 1850, "maxFare": 2200, "currency": "INR", "notes": "Government-backed zero-surge tariff; usually cheapest for CIAL to Alappuzha." },
-        { "provider": "Uber Intercity", "category": "Uber Go Intercity", "minFare": 2050, "maxFare": 2550, "currency": "INR", "notes": "Includes base outstation package; surge applies on late-night arrivals." },
-        { "provider": "Ola Outstation", "category": "Ola Mini / Prime Sedan", "minFare": 2150, "maxFare": 2700, "currency": "INR", "notes": "One-way or round-trip packages; tolls billed extra." },
-        { "provider": "CIAL Prepaid Taxi", "category": "Airport Counter Sedan", "minFare": 2300, "maxFare": 2850, "currency": "INR", "notes": "Fixed airport counter rate with luggage assistance and zero wait time." }
+        {
+          "provider": "Kerala Savari",
+          "category": "Hatchback / Sedan (Prepaid / App)",
+          "minFare": 1850,
+          "maxFare": 2200,
+          "currency": "INR",
+          "notes": "Government-backed zero-surge tariff; usually cheapest for CIAL to Alappuzha."
+        },
+        {
+          "provider": "Uber Intercity",
+          "category": "Uber Go Intercity",
+          "minFare": 2050,
+          "maxFare": 2550,
+          "currency": "INR",
+          "notes": "Includes base outstation package; surge applies on late-night arrivals."
+        },
+        {
+          "provider": "Ola Outstation",
+          "category": "Ola Mini / Prime Sedan",
+          "minFare": 2150,
+          "maxFare": 2700,
+          "currency": "INR",
+          "notes": "One-way or round-trip packages; tolls billed extra."
+        },
+        {
+          "provider": "CIAL Prepaid Taxi",
+          "category": "Airport Counter Sedan",
+          "minFare": 2300,
+          "maxFare": 2850,
+          "currency": "INR",
+          "notes": "Fixed airport counter rate with luggage assistance and zero wait time."
+        }
       ],
       "faqs": [
-        { "question": "Which taxi service is cheapest from Kochi Airport to Alappuzha?", "answer": "Kerala Savari and CIAL government-regulated hatchback rates are usually the cheapest at ₹1,850–₹2,200, while Uber Intercity typically ranges from ₹2,050–₹2,550 during normal demand." },
-        { "question": "How long does a cab take from Kochi Airport to Alappuzha?", "answer": "The ~83 km drive via NH 66 typically takes 2 hours to 2 hours 30 minutes, depending on traffic around Edappally and Aroor." },
-        { "question": "Are Rapido Autos available from Kochi Airport to Alappuzha?", "answer": "No. Auto-rickshaws are not practical or permitted for 83 km intercity highway trips from CIAL to Alappuzha." }
+        {
+          "question": "Which taxi service is cheapest from Kochi Airport to Alappuzha?",
+          "answer": "Kerala Savari and CIAL government-regulated hatchback rates are usually the cheapest at ₹1,850–₹2,200, while Uber Intercity typically ranges from ₹2,050–₹2,550 during normal demand."
+        },
+        {
+          "question": "How long does a cab take from Kochi Airport to Alappuzha?",
+          "answer": "The ~83 km drive via NH 66 typically takes 2 hours to 2 hours 30 minutes, depending on traffic around Edappally and Aroor."
+        },
+        {
+          "question": "Are Rapido Autos available from Kochi Airport to Alappuzha?",
+          "answer": "No. Auto-rickshaws are not practical or permitted for 83 km intercity highway trips from CIAL to Alappuzha."
+        }
       ],
-      "relatedRoutes": ["kochi-airport-to-fort-kochi-taxi-fare", "kochi-airport-to-munnar-taxi-fare", "ernakulam-to-kakkanad-infopark-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-fort-kochi-taxi-fare",
+        "kochi-airport-to-munnar-taxi-fare",
+        "ernakulam-to-kakkanad-infopark-taxi-fare"
+      ]
     },
     {
       "slug": "kochi-airport-to-fort-kochi-taxi-fare",
@@ -46,16 +87,54 @@
       "routeNotes": "App cabs pick up from the designated CIAL arrivals pickup zone. Airport entry/parking fees (~₹100) are added automatically by Uber and Ola.",
       "peakHours": "08:30–11:00 AM & 05:00–08:00 PM",
       "services": [
-        { "provider": "Kerala Savari", "category": "Sedan / Hatchback", "minFare": 950, "maxFare": 1180, "currency": "INR", "notes": "No dynamic surge; reliable fixed-formula pricing." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 1020, "maxFare": 1350, "currency": "INR", "notes": "Fastest pickup at CIAL app-cab bay; watch for late-night surge." },
-        { "provider": "Ola", "category": "Ola Mini", "minFare": 1080, "maxFare": 1420, "currency": "INR", "notes": "Comparable to Uber; check both apps before confirming." },
-        { "provider": "CIAL Prepaid Taxi", "category": "AC Sedan", "minFare": 1250, "maxFare": 1550, "currency": "INR", "notes": "Available 24/7 inside the arrivals terminal." }
+        {
+          "provider": "Kerala Savari",
+          "category": "Sedan / Hatchback",
+          "minFare": 950,
+          "maxFare": 1180,
+          "currency": "INR",
+          "notes": "No dynamic surge; reliable fixed-formula pricing."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 1020,
+          "maxFare": 1350,
+          "currency": "INR",
+          "notes": "Fastest pickup at CIAL app-cab bay; watch for late-night surge."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini",
+          "minFare": 1080,
+          "maxFare": 1420,
+          "currency": "INR",
+          "notes": "Comparable to Uber; check both apps before confirming."
+        },
+        {
+          "provider": "CIAL Prepaid Taxi",
+          "category": "AC Sedan",
+          "minFare": 1250,
+          "maxFare": 1550,
+          "currency": "INR",
+          "notes": "Available 24/7 inside the arrivals terminal."
+        }
       ],
       "faqs": [
-        { "question": "What is the cheapest cab from Kochi Airport to Fort Kochi?", "answer": "Kerala Savari (₹950–₹1,180) and off-peak Uber Go (₹1,020–₹1,350) are typically the cheapest options." },
-        { "question": "How far is Fort Kochi from Kochi Airport?", "answer": "Fort Kochi is approximately 44 km from Cochin International Airport (CIAL)." }
+        {
+          "question": "What is the cheapest cab from Kochi Airport to Fort Kochi?",
+          "answer": "Kerala Savari (₹950–₹1,180) and off-peak Uber Go (₹1,020–₹1,350) are typically the cheapest options."
+        },
+        {
+          "question": "How far is Fort Kochi from Kochi Airport?",
+          "answer": "Fort Kochi is approximately 44 km from Cochin International Airport (CIAL)."
+        }
       ],
-      "relatedRoutes": ["kochi-airport-to-alappuzha-taxi-fare", "kochi-airport-to-munnar-taxi-fare", "ernakulam-to-kakkanad-infopark-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-alappuzha-taxi-fare",
+        "kochi-airport-to-munnar-taxi-fare",
+        "ernakulam-to-kakkanad-infopark-taxi-fare"
+      ]
     },
     {
       "slug": "kochi-airport-to-munnar-taxi-fare",
@@ -73,15 +152,45 @@
       "routeNotes": "Hill-station routes have higher driver return-trip costs. Always check whether AC is included on uphill climbs and whether driver bata applies for overnight stays.",
       "peakHours": "07:00–10:00 AM (tourist departures) & weekend afternoons",
       "services": [
-        { "provider": "Kerala Tourism Taxi", "category": "Outstation Sedan (One-Way)", "minFare": 2800, "maxFare": 3350, "currency": "INR", "notes": "Experienced hill drivers; often cheapest when pre-booked." },
-        { "provider": "Uber Intercity", "category": "Uber Go / Premier Intercity", "minFare": 2950, "maxFare": 3700, "currency": "INR", "notes": "Transparent upfront estimate; driver may request return toll." },
-        { "provider": "Ola Outstation", "category": "Ola Prime Sedan / SUV", "minFare": 3100, "maxFare": 4200, "currency": "INR", "notes": "Best for larger groups needing Innova/Ertiga luggage space." }
+        {
+          "provider": "Kerala Tourism Taxi",
+          "category": "Outstation Sedan (One-Way)",
+          "minFare": 2800,
+          "maxFare": 3350,
+          "currency": "INR",
+          "notes": "Experienced hill drivers; often cheapest when pre-booked."
+        },
+        {
+          "provider": "Uber Intercity",
+          "category": "Uber Go / Premier Intercity",
+          "minFare": 2950,
+          "maxFare": 3700,
+          "currency": "INR",
+          "notes": "Transparent upfront estimate; driver may request return toll."
+        },
+        {
+          "provider": "Ola Outstation",
+          "category": "Ola Prime Sedan / SUV",
+          "minFare": 3100,
+          "maxFare": 4200,
+          "currency": "INR",
+          "notes": "Best for larger groups needing Innova/Ertiga luggage space."
+        }
       ],
       "faqs": [
-        { "question": "How much does a taxi cost from Kochi Airport to Munnar?", "answer": "A one-way sedan taxi from CIAL to Munnar typically costs ₹2,800–₹3,700, while SUVs cost ₹3,800–₹4,500." },
-        { "question": "Are Uber and Ola available from Kochi Airport to Munnar?", "answer": "Yes, both Uber Intercity and Ola Outstation operate one-way trips from Kochi Airport to Munnar, though availability drops late at night." }
+        {
+          "question": "How much does a taxi cost from Kochi Airport to Munnar?",
+          "answer": "A one-way sedan taxi from CIAL to Munnar typically costs ₹2,800–₹3,700, while SUVs cost ₹3,800–₹4,500."
+        },
+        {
+          "question": "Are Uber and Ola available from Kochi Airport to Munnar?",
+          "answer": "Yes, both Uber Intercity and Ola Outstation operate one-way trips from Kochi Airport to Munnar, though availability drops late at night."
+        }
       ],
-      "relatedRoutes": ["kochi-airport-to-alappuzha-taxi-fare", "kochi-airport-to-fort-kochi-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-alappuzha-taxi-fare",
+        "kochi-airport-to-fort-kochi-taxi-fare"
+      ]
     },
     {
       "slug": "ernakulam-to-kakkanad-infopark-taxi-fare",
@@ -99,15 +208,49 @@
       "routeNotes": "Traffic bottlenecks at Vyttila Mobility Hub and Seaport-Airport Road can push dynamic cab prices up 1.3x–1.6x during office hours.",
       "peakHours": "08:30–10:30 AM & 05:30–08:00 PM",
       "services": [
-        { "provider": "Rapido", "category": "Rapido Bike", "minFare": 95, "maxFare": 140, "currency": "INR", "notes": "Cheapest and fastest option for solo commuters in heavy traffic." },
-        { "provider": "Namma Yatri / Kerala Savari", "category": "Auto-Rickshaw", "minFare": 240, "maxFare": 310, "currency": "INR", "notes": "Zero-commission auto pricing; cheaper than cabs for 1–2 riders." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 310, "maxFare": 420, "currency": "INR", "notes": "AC hatchback; surge common at 6 PM." },
-        { "provider": "Ola", "category": "Ola Mini", "minFare": 320, "maxFare": 440, "currency": "INR", "notes": "Similar to Uber Go; check coupon discounts." }
+        {
+          "provider": "Rapido",
+          "category": "Rapido Bike",
+          "minFare": 95,
+          "maxFare": 140,
+          "currency": "INR",
+          "notes": "Cheapest and fastest option for solo commuters in heavy traffic."
+        },
+        {
+          "provider": "Namma Yatri / Kerala Savari",
+          "category": "Auto-Rickshaw",
+          "minFare": 240,
+          "maxFare": 310,
+          "currency": "INR",
+          "notes": "Zero-commission auto pricing; cheaper than cabs for 1–2 riders."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 310,
+          "maxFare": 420,
+          "currency": "INR",
+          "notes": "AC hatchback; surge common at 6 PM."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini",
+          "minFare": 320,
+          "maxFare": 440,
+          "currency": "INR",
+          "notes": "Similar to Uber Go; check coupon discounts."
+        }
       ],
       "faqs": [
-        { "question": "What is the cheapest ride from Ernakulam to Infopark Kakkanad?", "answer": "Rapido Bike is cheapest at ₹95–₹140 for solo riders. For autos, Namma Yatri and Kerala Savari average ₹240–₹310, while AC cabs cost ₹310–₹440." }
+        {
+          "question": "What is the cheapest ride from Ernakulam to Infopark Kakkanad?",
+          "answer": "Rapido Bike is cheapest at ₹95–₹140 for solo riders. For autos, Namma Yatri and Kerala Savari average ₹240–₹310, while AC cabs cost ₹310–₹440."
+        }
       ],
-      "relatedRoutes": ["kochi-airport-to-fort-kochi-taxi-fare", "kochi-airport-to-alappuzha-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-fort-kochi-taxi-fare",
+        "kochi-airport-to-alappuzha-taxi-fare"
+      ]
     },
     {
       "slug": "bangalore-airport-to-koramangala-taxi-fare",
@@ -125,15 +268,49 @@
       "routeNotes": "Airport toll (~₹115–₹165) is included in most app-cab estimates, but confirm whether the Devanahalli toll is added separately on local taxis.",
       "peakHours": "08:00–11:00 AM & 05:30–09:00 PM",
       "services": [
-        { "provider": "Namma Yatri", "category": "Non-AC / AC Cab", "minFare": 950, "maxFare": 1220, "currency": "INR", "notes": "Zero-commission model often beats Uber/Ola during moderate demand." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 1020, "maxFare": 1350, "currency": "INR", "notes": "Dedicated Uber pickup zone at BLR Terminal 1 & 2." },
-        { "provider": "Ola", "category": "Ola Mini / Prime", "minFare": 1050, "maxFare": 1420, "currency": "INR", "notes": "OTP-based boarding at the Ola airport lane." },
-        { "provider": "KSTDC Airport Taxi", "category": "Government Airport Sedan", "minFare": 1150, "maxFare": 1450, "currency": "INR", "notes": "Flat regulated airport tariff; no surge even in heavy rain." }
+        {
+          "provider": "Namma Yatri",
+          "category": "Non-AC / AC Cab",
+          "minFare": 950,
+          "maxFare": 1220,
+          "currency": "INR",
+          "notes": "Zero-commission model often beats Uber/Ola during moderate demand."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 1020,
+          "maxFare": 1350,
+          "currency": "INR",
+          "notes": "Dedicated Uber pickup zone at BLR Terminal 1 & 2."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini / Prime",
+          "minFare": 1050,
+          "maxFare": 1420,
+          "currency": "INR",
+          "notes": "OTP-based boarding at the Ola airport lane."
+        },
+        {
+          "provider": "KSTDC Airport Taxi",
+          "category": "Government Airport Sedan",
+          "minFare": 1150,
+          "maxFare": 1450,
+          "currency": "INR",
+          "notes": "Flat regulated airport tariff; no surge even in heavy rain."
+        }
       ],
       "faqs": [
-        { "question": "Which cab is cheapest from Bangalore Airport to Koramangala?", "answer": "Namma Yatri (₹950–₹1,220) is usually cheapest during normal hours, while KSTDC Airport Taxi (₹1,150–₹1,450) can be cheaper when Uber and Ola surge during rain or late-night arrivals." }
+        {
+          "question": "Which cab is cheapest from Bangalore Airport to Koramangala?",
+          "answer": "Namma Yatri (₹950–₹1,220) is usually cheapest during normal hours, while KSTDC Airport Taxi (₹1,150–₹1,450) can be cheaper when Uber and Ola surge during rain or late-night arrivals."
+        }
       ],
-      "relatedRoutes": ["bangalore-airport-to-whitefield-taxi-fare", "bangalore-to-mysore-taxi-fare"]
+      "relatedRoutes": [
+        "bangalore-airport-to-whitefield-taxi-fare",
+        "bangalore-to-mysore-taxi-fare"
+      ]
     },
     {
       "slug": "bangalore-airport-to-whitefield-taxi-fare",
@@ -151,15 +328,49 @@
       "routeNotes": "Ask your driver to use the Budigere Cross route rather than Hebbal–KR Puram during weekday peak hours.",
       "peakHours": "08:30–11:00 AM & 05:30–08:30 PM",
       "services": [
-        { "provider": "Namma Yatri", "category": "Cab", "minFare": 980, "maxFare": 1250, "currency": "INR", "notes": "Often the lowest non-surged fare to East Bangalore." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 1050, "maxFare": 1380, "currency": "INR", "notes": "High driver supply at BLR terminals." },
-        { "provider": "Ola", "category": "Ola Mini", "minFare": 1080, "maxFare": 1440, "currency": "INR", "notes": "Good backup when Uber wait times spike." },
-        { "provider": "KSTDC Airport Taxi", "category": "Airport Sedan", "minFare": 1180, "maxFare": 1480, "currency": "INR", "notes": "Zero-surge regulated rate." }
+        {
+          "provider": "Namma Yatri",
+          "category": "Cab",
+          "minFare": 980,
+          "maxFare": 1250,
+          "currency": "INR",
+          "notes": "Often the lowest non-surged fare to East Bangalore."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 1050,
+          "maxFare": 1380,
+          "currency": "INR",
+          "notes": "High driver supply at BLR terminals."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini",
+          "minFare": 1080,
+          "maxFare": 1440,
+          "currency": "INR",
+          "notes": "Good backup when Uber wait times spike."
+        },
+        {
+          "provider": "KSTDC Airport Taxi",
+          "category": "Airport Sedan",
+          "minFare": 1180,
+          "maxFare": 1480,
+          "currency": "INR",
+          "notes": "Zero-surge regulated rate."
+        }
       ],
       "faqs": [
-        { "question": "How much is a cab from Bangalore Airport to Whitefield?", "answer": "Expect ₹980–₹1,480 depending on demand and vehicle class for the ~39 km route." }
+        {
+          "question": "How much is a cab from Bangalore Airport to Whitefield?",
+          "answer": "Expect ₹980–₹1,480 depending on demand and vehicle class for the ~39 km route."
+        }
       ],
-      "relatedRoutes": ["bangalore-airport-to-koramangala-taxi-fare", "bangalore-to-mysore-taxi-fare"]
+      "relatedRoutes": [
+        "bangalore-airport-to-koramangala-taxi-fare",
+        "bangalore-to-mysore-taxi-fare"
+      ]
     },
     {
       "slug": "bangalore-to-mysore-taxi-fare",
@@ -177,14 +388,41 @@
       "routeNotes": "Expressway tolls (~₹320–₹340 one-way) are typically billed on top of base outstation fares.",
       "peakHours": "Friday evenings & Saturday mornings (06:30–10:30 AM)",
       "services": [
-        { "provider": "Uber Intercity", "category": "Uber Go Intercity", "minFare": 2350, "maxFare": 2850, "currency": "INR", "notes": "Usually the cheapest one-way app option." },
-        { "provider": "KSTDC Outstation Taxi", "category": "AC Sedan", "minFare": 2500, "maxFare": 3100, "currency": "INR", "notes": "Transparent per-km outstation tariff." },
-        { "provider": "Uber Intercity", "category": "Uber Premier / XL", "minFare": 2850, "maxFare": 3400, "currency": "INR", "notes": "Best for families with luggage." }
+        {
+          "provider": "Uber Intercity",
+          "category": "Uber Go Intercity",
+          "minFare": 2350,
+          "maxFare": 2850,
+          "currency": "INR",
+          "notes": "Usually the cheapest one-way app option."
+        },
+        {
+          "provider": "KSTDC Outstation Taxi",
+          "category": "AC Sedan",
+          "minFare": 2500,
+          "maxFare": 3100,
+          "currency": "INR",
+          "notes": "Transparent per-km outstation tariff."
+        },
+        {
+          "provider": "Uber Intercity",
+          "category": "Uber Premier / XL",
+          "minFare": 2850,
+          "maxFare": 3400,
+          "currency": "INR",
+          "notes": "Best for families with luggage."
+        }
       ],
       "faqs": [
-        { "question": "How much does a one-way cab from Bangalore to Mysore cost?", "answer": "A one-way hatchback or sedan typically costs ₹2,350–₹3,100 plus expressway tolls." }
+        {
+          "question": "How much does a one-way cab from Bangalore to Mysore cost?",
+          "answer": "A one-way hatchback or sedan typically costs ₹2,350–₹3,100 plus expressway tolls."
+        }
       ],
-      "relatedRoutes": ["bangalore-airport-to-koramangala-taxi-fare", "bangalore-airport-to-whitefield-taxi-fare"]
+      "relatedRoutes": [
+        "bangalore-airport-to-koramangala-taxi-fare",
+        "bangalore-airport-to-whitefield-taxi-fare"
+      ]
     },
     {
       "slug": "mumbai-airport-to-bkc-taxi-fare",
@@ -202,15 +440,48 @@
       "routeNotes": "Metered Kaali Peeli taxis at the airport prepaid/meter queue have zero surge pricing, whereas app cabs add airport pickup surcharges.",
       "peakHours": "09:00–11:30 AM & 05:30–08:30 PM",
       "services": [
-        { "provider": "Mumbai Kaali Peeli", "category": "Metered Non-AC Taxi", "minFare": 220, "maxFare": 280, "currency": "INR", "notes": "Cheapest option; regulated RTO meter with zero surge." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 260, "maxFare": 380, "currency": "INR", "notes": "AC hatchback from P4 multilevel parking." },
-        { "provider": "Ola", "category": "Ola Mini", "minFare": 270, "maxFare": 400, "currency": "INR", "notes": "Includes airport pickup fee." },
-        { "provider": "Mumbai Cool Cab", "category": "Metered AC Cab", "minFare": 290, "maxFare": 420, "currency": "INR", "notes": "Blue/silver AC metered airport taxi." }
+        {
+          "provider": "Mumbai Kaali Peeli",
+          "category": "Metered Non-AC Taxi",
+          "minFare": 220,
+          "maxFare": 280,
+          "currency": "INR",
+          "notes": "Cheapest option; regulated RTO meter with zero surge."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 260,
+          "maxFare": 380,
+          "currency": "INR",
+          "notes": "AC hatchback from P4 multilevel parking."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini",
+          "minFare": 270,
+          "maxFare": 400,
+          "currency": "INR",
+          "notes": "Includes airport pickup fee."
+        },
+        {
+          "provider": "Mumbai Cool Cab",
+          "category": "Metered AC Cab",
+          "minFare": 290,
+          "maxFare": 420,
+          "currency": "INR",
+          "notes": "Blue/silver AC metered airport taxi."
+        }
       ],
       "faqs": [
-        { "question": "Is Kaali Peeli cheaper than Uber from Mumbai Airport to BKC?", "answer": "Yes. A metered Kaali Peeli costs around ₹220–₹280, while Uber Go and Ola Mini average ₹260–₹400 due to airport pickup fees and peak surge." }
+        {
+          "question": "Is Kaali Peeli cheaper than Uber from Mumbai Airport to BKC?",
+          "answer": "Yes. A metered Kaali Peeli costs around ₹220–₹280, while Uber Go and Ola Mini average ₹260–₹400 due to airport pickup fees and peak surge."
+        }
       ],
-      "relatedRoutes": ["mumbai-to-pune-taxi-fare"]
+      "relatedRoutes": [
+        "mumbai-to-pune-taxi-fare"
+      ]
     },
     {
       "slug": "mumbai-to-pune-taxi-fare",
@@ -228,14 +499,40 @@
       "routeNotes": "Expressway tolls (~₹320 one-way) and state entry charges are usually billed in addition to the base fare unless explicitly marked all-inclusive.",
       "peakHours": "Friday 04:00–09:00 PM & Sunday 04:00–09:00 PM",
       "services": [
-        { "provider": "Mumbai Cool Cab", "category": "Intercity AC Sedan", "minFare": 2400, "maxFare": 2950, "currency": "INR", "notes": "Fixed-rate Dadar/Airport intercity taxis; often cheapest." },
-        { "provider": "Uber", "category": "Uber Premier Intercity", "minFare": 2650, "maxFare": 3400, "currency": "INR", "notes": "Door-to-door pickup with live tracking." },
-        { "provider": "Local Outstation SUV", "category": "Ertiga / Innova", "minFare": 3100, "maxFare": 3800, "currency": "INR", "notes": "Recommended for 4+ passengers with luggage." }
+        {
+          "provider": "Mumbai Cool Cab",
+          "category": "Intercity AC Sedan",
+          "minFare": 2400,
+          "maxFare": 2950,
+          "currency": "INR",
+          "notes": "Fixed-rate Dadar/Airport intercity taxis; often cheapest."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Premier Intercity",
+          "minFare": 2650,
+          "maxFare": 3400,
+          "currency": "INR",
+          "notes": "Door-to-door pickup with live tracking."
+        },
+        {
+          "provider": "Local Outstation SUV",
+          "category": "Ertiga / Innova",
+          "minFare": 3100,
+          "maxFare": 3800,
+          "currency": "INR",
+          "notes": "Recommended for 4+ passengers with luggage."
+        }
       ],
       "faqs": [
-        { "question": "What is the average taxi fare from Mumbai to Pune?", "answer": "One-way AC sedans cost ₹2,400–₹3,400 depending on pickup locality and weekend demand, plus expressway tolls." }
+        {
+          "question": "What is the average taxi fare from Mumbai to Pune?",
+          "answer": "One-way AC sedans cost ₹2,400–₹3,400 depending on pickup locality and weekend demand, plus expressway tolls."
+        }
       ],
-      "relatedRoutes": ["mumbai-airport-to-bkc-taxi-fare"]
+      "relatedRoutes": [
+        "mumbai-airport-to-bkc-taxi-fare"
+      ]
     },
     {
       "slug": "dabolim-airport-to-baga-beach-taxi-fare",
@@ -253,14 +550,40 @@
       "routeNotes": "Book GoaMiles inside the arrivals zone before exiting, as local taxi stands outside do not accept app bookings.",
       "peakHours": "11:00 AM–03:00 PM (flight bank) & 05:00–08:30 PM",
       "services": [
-        { "provider": "GoaMiles", "category": "GoaMiles Hatchback", "minFare": 1150, "maxFare": 1450, "currency": "INR", "notes": "Official Goa Tourism app; consistently cheapest option." },
-        { "provider": "GoaMiles", "category": "GoaMiles Sedan", "minFare": 1350, "maxFare": 1650, "currency": "INR", "notes": "Extra boot space for 2–3 large suitcases." },
-        { "provider": "GTDC Tourist Taxi", "category": "Airport Prepaid Counter", "minFare": 1450, "maxFare": 1850, "currency": "INR", "notes": "Immediate availability at the terminal counter." }
+        {
+          "provider": "GoaMiles",
+          "category": "GoaMiles Hatchback",
+          "minFare": 1150,
+          "maxFare": 1450,
+          "currency": "INR",
+          "notes": "Official Goa Tourism app; consistently cheapest option."
+        },
+        {
+          "provider": "GoaMiles",
+          "category": "GoaMiles Sedan",
+          "minFare": 1350,
+          "maxFare": 1650,
+          "currency": "INR",
+          "notes": "Extra boot space for 2–3 large suitcases."
+        },
+        {
+          "provider": "GTDC Tourist Taxi",
+          "category": "Airport Prepaid Counter",
+          "minFare": 1450,
+          "maxFare": 1850,
+          "currency": "INR",
+          "notes": "Immediate availability at the terminal counter."
+        }
       ],
       "faqs": [
-        { "question": "Do Uber or Ola work at Goa Dabolim Airport?", "answer": "No. Neither Uber nor Ola operates in Goa. Use the official GoaMiles app or the GTDC prepaid taxi counter." }
+        {
+          "question": "Do Uber or Ola work at Goa Dabolim Airport?",
+          "answer": "No. Neither Uber nor Ola operates in Goa. Use the official GoaMiles app or the GTDC prepaid taxi counter."
+        }
       ],
-      "relatedRoutes": ["mopa-airport-to-calangute-taxi-fare"]
+      "relatedRoutes": [
+        "mopa-airport-to-calangute-taxi-fare"
+      ]
     },
     {
       "slug": "mopa-airport-to-calangute-taxi-fare",
@@ -278,14 +601,40 @@
       "routeNotes": "GoaMiles has a dedicated pickup bay at Mopa arrivals. Night surcharges (11 PM–5 AM) add ~20–25% on prepaid counters.",
       "peakHours": "12:00–04:00 PM & late-night charter arrivals",
       "services": [
-        { "provider": "GoaMiles", "category": "GoaMiles Hatchback", "minFare": 950, "maxFare": 1250, "currency": "INR", "notes": "Cheapest regulated app rate from Mopa." },
-        { "provider": "GoaMiles", "category": "GoaMiles Sedan", "minFare": 1150, "maxFare": 1450, "currency": "INR", "notes": "Comfortable for 3–4 passengers with luggage." },
-        { "provider": "GTDC Tourist Taxi", "category": "Prepaid Counter", "minFare": 1250, "maxFare": 1600, "currency": "INR", "notes": "Fixed counter tariff with zero app wait." }
+        {
+          "provider": "GoaMiles",
+          "category": "GoaMiles Hatchback",
+          "minFare": 950,
+          "maxFare": 1250,
+          "currency": "INR",
+          "notes": "Cheapest regulated app rate from Mopa."
+        },
+        {
+          "provider": "GoaMiles",
+          "category": "GoaMiles Sedan",
+          "minFare": 1150,
+          "maxFare": 1450,
+          "currency": "INR",
+          "notes": "Comfortable for 3–4 passengers with luggage."
+        },
+        {
+          "provider": "GTDC Tourist Taxi",
+          "category": "Prepaid Counter",
+          "minFare": 1250,
+          "maxFare": 1600,
+          "currency": "INR",
+          "notes": "Fixed counter tariff with zero app wait."
+        }
       ],
       "faqs": [
-        { "question": "How much is a taxi from Mopa Airport to Calangute?", "answer": "GoaMiles Hatchbacks cost ₹950–₹1,250, while GTDC prepaid counter taxis cost ₹1,250–₹1,600." }
+        {
+          "question": "How much is a taxi from Mopa Airport to Calangute?",
+          "answer": "GoaMiles Hatchbacks cost ₹950–₹1,250, while GTDC prepaid counter taxis cost ₹1,250–₹1,600."
+        }
       ],
-      "relatedRoutes": ["dabolim-airport-to-baga-beach-taxi-fare"]
+      "relatedRoutes": [
+        "dabolim-airport-to-baga-beach-taxi-fare"
+      ]
     },
     {
       "slug": "kolkata-airport-to-park-street-taxi-fare",
@@ -303,15 +652,210 @@
       "routeNotes": "West Bengal's official Yatri Sathi app offers zero-commission metered yellow/AC taxis with no surge pricing.",
       "peakHours": "09:00–11:30 AM & 05:30–08:30 PM",
       "services": [
-        { "provider": "Yatri Sathi", "category": "Metered AC / Non-AC Taxi", "minFare": 420, "maxFare": 540, "currency": "INR", "notes": "Government-backed app; cheapest and surge-free." },
-        { "provider": "Kolkata Yellow Taxi", "category": "Prepaid / Meter Taxi", "minFare": 440, "maxFare": 560, "currency": "INR", "notes": "Classic Ambassador/sedan from the airport prepaid booth." },
-        { "provider": "Uber", "category": "Uber Go", "minFare": 480, "maxFare": 660, "currency": "INR", "notes": "AC hatchback with Maa Flyover toll included." },
-        { "provider": "Ola", "category": "Ola Mini", "minFare": 490, "maxFare": 680, "currency": "INR", "notes": "Pickup from CCU arrivals app-cab zone." }
+        {
+          "provider": "Yatri Sathi",
+          "category": "Metered AC / Non-AC Taxi",
+          "minFare": 420,
+          "maxFare": 540,
+          "currency": "INR",
+          "notes": "Government-backed app; cheapest and surge-free."
+        },
+        {
+          "provider": "Kolkata Yellow Taxi",
+          "category": "Prepaid / Meter Taxi",
+          "minFare": 440,
+          "maxFare": 560,
+          "currency": "INR",
+          "notes": "Classic Ambassador/sedan from the airport prepaid booth."
+        },
+        {
+          "provider": "Uber",
+          "category": "Uber Go",
+          "minFare": 480,
+          "maxFare": 660,
+          "currency": "INR",
+          "notes": "AC hatchback with Maa Flyover toll included."
+        },
+        {
+          "provider": "Ola",
+          "category": "Ola Mini",
+          "minFare": 490,
+          "maxFare": 680,
+          "currency": "INR",
+          "notes": "Pickup from CCU arrivals app-cab zone."
+        }
       ],
       "faqs": [
-        { "question": "Which taxi is cheapest from Kolkata Airport to Park Street?", "answer": "Yatri Sathi (₹420–₹540) is usually cheapest because it uses regulated meter rates without dynamic surge." }
+        {
+          "question": "Which taxi is cheapest from Kolkata Airport to Park Street?",
+          "answer": "Yatri Sathi (₹420–₹540) is usually cheapest because it uses regulated meter rates without dynamic surge."
+        }
       ],
-      "relatedRoutes": ["kochi-airport-to-alappuzha-taxi-fare", "mumbai-airport-to-bkc-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-alappuzha-taxi-fare",
+        "mumbai-airport-to-bkc-taxi-fare"
+      ]
+    },
+    {
+      "slug": "delhi-airport-to-connaught-place-taxi-fare",
+      "title": "Delhi Airport (IGI T3) to Connaught Place Taxi & Cab Fare | RideCompare",
+      "metaDescription": "Compare Uber, Ola, Rapido, and Delhi Metered Auto fares from IGI Airport Terminal 3 to Connaught Place.",
+      "h1": "Delhi Airport (IGI T3) to Connaught Place Taxi Fare",
+      "origin": "IGI Airport Terminal 3, Delhi",
+      "destination": "Connaught Place, New Delhi",
+      "region": "Delhi",
+      "currencySymbol": "₹",
+      "distanceKm": 16.5,
+      "durationMins": 32,
+      "cheapestService": "inDrive / Rapido Cab",
+      "cheapestRange": "₹320 – ₹430",
+      "summary": "Compare airport cab, sedan, and metered taxi estimates between Indira Gandhi International Airport (T3) and Connaught Place.",
+      "routeNotes": "Airport pickup surcharges apply inside Terminal 3 arrivals; Airport Express Metro is a fast alternative during peak hours.",
+      "peakHours": "8:30 AM – 11:00 AM & 5:30 PM – 9:00 PM",
+      "services": [
+        {
+          "provider": "inDrive Cab",
+          "category": "Cab",
+          "minFare": 320,
+          "maxFare": 410,
+          "notes": "Negotiable direct fare"
+        },
+        {
+          "provider": "Rapido Cab",
+          "category": "Cab",
+          "minFare": 340,
+          "maxFare": 440,
+          "notes": "Hatchback / Mini cab"
+        },
+        {
+          "provider": "Uber Go",
+          "category": "Cab",
+          "minFare": 365,
+          "maxFare": 480,
+          "notes": "Includes airport pickup zone fee"
+        },
+        {
+          "provider": "Ola Prime Sedan",
+          "category": "Sedan",
+          "minFare": 450,
+          "maxFare": 580,
+          "notes": "AC Sedan for luggage"
+        }
+      ],
+      "faqs": [],
+      "relatedRoutes": []
+    },
+    {
+      "slug": "london-kings-cross-to-soho-taxi-fare",
+      "title": "London King's Cross to Soho Taxi & Cab Fare | RideCompare",
+      "metaDescription": "Compare UberX and Bolt Standard fare estimates from King's Cross Station to Soho in Central London.",
+      "h1": "London King's Cross to Soho Taxi Fare",
+      "origin": "King's Cross Station, London",
+      "destination": "Soho, Central London",
+      "region": "London",
+      "currencySymbol": "£",
+      "distanceKm": 3.5,
+      "durationMins": 14,
+      "cheapestService": "Bolt Standard",
+      "cheapestRange": "£11 – £15",
+      "summary": "Estimated central London private hire cab fares between King's Cross St Pancras and Soho.",
+      "routeNotes": "Central London Congestion Zone and traffic signals along Euston Road & Tottenham Court Road can shift travel time.",
+      "peakHours": "8:00 AM – 10:00 AM & 5:00 PM – 8:00 PM",
+      "services": [
+        {
+          "provider": "Bolt Standard",
+          "category": "Cab",
+          "minFare": 11,
+          "maxFare": 15,
+          "notes": "Usually cheapest private hire"
+        },
+        {
+          "provider": "UberX",
+          "category": "Cab",
+          "minFare": 13,
+          "maxFare": 17,
+          "notes": "Standard 4-seat private hire"
+        }
+      ],
+      "faqs": [],
+      "relatedRoutes": []
+    },
+    {
+      "slug": "singapore-orchard-to-marina-bay-taxi-fare",
+      "title": "Singapore Orchard Road to Marina Bay Taxi Fare | RideCompare",
+      "metaDescription": "Compare GrabCar and Gojek GoCar fare estimates from Orchard Road to Marina Bay in Singapore.",
+      "h1": "Singapore Orchard Road to Marina Bay Taxi Fare",
+      "origin": "Orchard Road, Singapore",
+      "destination": "Marina Bay, Singapore",
+      "region": "Singapore",
+      "currencySymbol": "S$",
+      "distanceKm": 5.6,
+      "durationMins": 12,
+      "cheapestService": "Gojek GoCar",
+      "cheapestRange": "S – S",
+      "summary": "Compare Singapore ride-hailing fares across Gojek and GrabCar between Orchard Road and Marina Bay.",
+      "routeNotes": "ERP gantry charges may apply during weekday CBD peak hours.",
+      "peakHours": "8:00 AM – 9:30 AM & 6:00 PM – 8:00 PM",
+      "services": [
+        {
+          "provider": "Gojek GoCar",
+          "category": "Cab",
+          "minFare": 11,
+          "maxFare": 14,
+          "notes": "Competitive CBD rates"
+        },
+        {
+          "provider": "GrabCar",
+          "category": "Cab",
+          "minFare": 12,
+          "maxFare": 15,
+          "notes": "Fastest driver availability"
+        }
+      ],
+      "faqs": [],
+      "relatedRoutes": []
+    },
+    {
+      "slug": "dubai-mall-to-dubai-marina-taxi-fare",
+      "title": "Dubai Mall to Dubai Marina Taxi Fare | RideCompare",
+      "metaDescription": "Compare Hala Taxi, UberX, and Careem Comfort fare estimates from Downtown Dubai Mall to Dubai Marina.",
+      "h1": "Dubai Mall to Dubai Marina Taxi Fare",
+      "origin": "Dubai Mall, Downtown Dubai",
+      "destination": "Dubai Marina",
+      "region": "Dubai",
+      "currencySymbol": "AED ",
+      "distanceKm": 21.7,
+      "durationMins": 24,
+      "cheapestService": "Hala Taxi",
+      "cheapestRange": "AED 76 – AED 85",
+      "summary": "Compare RTA metered Hala Taxi against Careem Comfort and UberX along Sheikh Zayed Road.",
+      "routeNotes": "Salik toll gates along Sheikh Zayed Road add AED 4 per crossing.",
+      "peakHours": "5:30 PM – 9:00 PM",
+      "services": [
+        {
+          "provider": "Hala Taxi",
+          "category": "Cab",
+          "minFare": 76,
+          "maxFare": 85,
+          "notes": "Official RTA metered taxi"
+        },
+        {
+          "provider": "UberX",
+          "category": "Cab",
+          "minFare": 83,
+          "maxFare": 115,
+          "notes": "Private sedan"
+        },
+        {
+          "provider": "Careem Comfort",
+          "category": "Cab",
+          "minFare": 85,
+          "maxFare": 118,
+          "notes": "Comfort class sedan"
+        }
+      ],
+      "faqs": [],
+      "relatedRoutes": []
     }
   ],
   "posts": [
@@ -358,7 +902,11 @@
           ]
         }
       ],
-      "relatedRoutes": ["kochi-airport-to-alappuzha-taxi-fare", "kochi-airport-to-fort-kochi-taxi-fare", "ernakulam-to-kakkanad-infopark-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-alappuzha-taxi-fare",
+        "kochi-airport-to-fort-kochi-taxi-fare",
+        "ernakulam-to-kakkanad-infopark-taxi-fare"
+      ]
     },
     {
       "slug": "how-surge-pricing-works",
@@ -401,7 +949,10 @@
           ]
         }
       ],
-      "relatedRoutes": ["ernakulam-to-kakkanad-infopark-taxi-fare", "bangalore-airport-to-koramangala-taxi-fare"]
+      "relatedRoutes": [
+        "ernakulam-to-kakkanad-infopark-taxi-fare",
+        "bangalore-airport-to-koramangala-taxi-fare"
+      ]
     },
     {
       "slug": "kochi-airport-taxi-guide",
@@ -432,7 +983,11 @@
           ]
         }
       ],
-      "relatedRoutes": ["kochi-airport-to-alappuzha-taxi-fare", "kochi-airport-to-fort-kochi-taxi-fare", "kochi-airport-to-munnar-taxi-fare"]
+      "relatedRoutes": [
+        "kochi-airport-to-alappuzha-taxi-fare",
+        "kochi-airport-to-fort-kochi-taxi-fare",
+        "kochi-airport-to-munnar-taxi-fare"
+      ]
     },
     {
       "slug": "goa-taxi-fare-guide-goamiles",
@@ -457,7 +1012,10 @@
           ]
         }
       ],
-      "relatedRoutes": ["dabolim-airport-to-baga-beach-taxi-fare", "mopa-airport-to-calangute-taxi-fare"]
+      "relatedRoutes": [
+        "dabolim-airport-to-baga-beach-taxi-fare",
+        "mopa-airport-to-calangute-taxi-fare"
+      ]
     },
     {
       "slug": "namma-yatri-vs-uber-ola-bangalore",
@@ -482,7 +1040,11 @@
           ]
         }
       ],
-      "relatedRoutes": ["bangalore-airport-to-koramangala-taxi-fare", "bangalore-airport-to-whitefield-taxi-fare", "bangalore-to-mysore-taxi-fare"]
+      "relatedRoutes": [
+        "bangalore-airport-to-koramangala-taxi-fare",
+        "bangalore-airport-to-whitefield-taxi-fare",
+        "bangalore-to-mysore-taxi-fare"
+      ]
     },
     {
       "slug": "airport-taxi-vs-app-cab-india",
@@ -507,7 +1069,11 @@
           ]
         }
       ],
-      "relatedRoutes": ["mumbai-airport-to-bkc-taxi-fare", "kolkata-airport-to-park-street-taxi-fare", "kochi-airport-to-alappuzha-taxi-fare"]
+      "relatedRoutes": [
+        "mumbai-airport-to-bkc-taxi-fare",
+        "kolkata-airport-to-park-street-taxi-fare",
+        "kochi-airport-to-alappuzha-taxi-fare"
+      ]
     },
     {
       "slug": "best-time-to-book-cab-avoid-surge",
@@ -532,7 +1098,11 @@
           ]
         }
       ],
-      "relatedRoutes": ["bangalore-to-mysore-taxi-fare", "mumbai-to-pune-taxi-fare", "ernakulam-to-kakkanad-infopark-taxi-fare"]
+      "relatedRoutes": [
+        "bangalore-to-mysore-taxi-fare",
+        "mumbai-to-pune-taxi-fare",
+        "ernakulam-to-kakkanad-infopark-taxi-fare"
+      ]
     }
   ]
 }

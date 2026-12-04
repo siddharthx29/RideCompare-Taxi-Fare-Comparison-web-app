@@ -109,6 +109,10 @@ async def get_route_distance_and_duration(
                     if routes:
                         dist_km = round(routes[0]["distance"] / 1000.0, 2)
                         dur_min = round(routes[0]["duration"] / 60.0, 1)
+                        # OSRM uses free-flow speed limits; apply realistic urban traffic floor for intra-city trips
+                        if dist_km <= 25.0:
+                            urban_floor = round((dist_km / 26.0) * 60.0, 1)
+                            dur_min = max(dur_min, urban_floor)
                         _ROUTE_CACHE[cache_key] = (dist_km, dur_min, now)
                         return dist_km, dur_min
         except Exception as err:
@@ -143,27 +147,27 @@ def calculate_surge_window_with_realtime(
     if 8 <= hour <= 11:
         period = "Morning Peak"
         base_low = 1.0
-        base_high = 1.35 if not is_weekend else 1.2
-        # Dynamic curve peaking around 9:15–9:45 AM
-        peak_factor = 0.75 if hour in (9, 10) else 0.50
+        base_high = 1.30 if not is_weekend else 1.15
+        # Dynamic curve peaking around 9:15–10:15 AM
+        peak_factor = 0.70 if hour in (9, 10) else 0.45
         current = 1.0 + (base_high - 1.0) * peak_factor
     elif 17 <= hour <= 21:
         period = "Evening Peak"
         base_low = 1.0
-        base_high = 1.4 if not is_weekend else 1.25
-        # Dynamic curve peaking around 6:30–8:00 PM
-        peak_factor = 0.80 if hour in (18, 19) else 0.55
+        base_high = 1.35 if not is_weekend else 1.20
+        # Dynamic curve peaking around 6:00–8:00 PM
+        peak_factor = 0.75 if hour in (18, 19) else 0.45
         current = 1.0 + (base_high - 1.0) * peak_factor
     elif hour >= 23 or hour < 5:
         period = "Night"
         base_low = 1.0
-        base_high = 1.25
-        current = 1.12
+        base_high = 1.20
+        current = 1.10
     else:
         period = "Off-Peak"
         base_low = 1.0
-        base_high = 1.15
-        current = 1.04
+        base_high = 1.12
+        current = 1.03
 
     if has_rain_signal:
         base_high += 0.3
@@ -406,8 +410,8 @@ def get_service_estimates(
             "is_fastest": False
         })
 
-    # Sort cheapest first (by low estimate ascending)
-    results.sort(key=lambda x: (x["low"], x["high"]))
+    # Sort cheapest first by live estimated fare (realtime_rate), then low/high
+    results.sort(key=lambda x: (x["realtime_rate"], x["low"], x["high"]))
 
     if results:
         results[0]["is_cheapest"] = True
