@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { RideProviderDetails, ComparisonResult, LocationInfo } from '../types/ride';
 import { PriceHistoryGraph } from './PriceHistoryGraph';
+import { trackProviderRedirectClicked, trackMethodologyExpanded } from '../utils/analytics';
 import {
   buildRouteShareUrl,
   shareToWhatsApp,
@@ -57,10 +58,11 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
     : providers.filter(p => p.eligibility === 'PARTIAL');
 
   const [expandedProvider, setExpandedProvider] = useState<string | null>(null);
-  const [sortBy, setSortBy] = useState<'recommended' | 'category' | 'price' | 'eta'>('recommended');
+  const [sortBy, setSortBy] = useState<'recommended' | 'category' | 'price' | 'eta'>('price');
   const [vehicleFilter, setVehicleFilter] = useState<'ALL' | 'CAB' | 'AUTO' | 'BIKE' | 'ROBOTAXI'>('ALL');
   const [nowTimestamp, setNowTimestamp] = useState(0);
-  const [showAuditDrawer, setShowAuditDrawer] = useState(true);
+  const [showAuditDrawer, setShowAuditDrawer] = useState(false);
+  const [showMethodologyDrawer, setShowMethodologyDrawer] = useState(false);
   const [suggestKey, setSuggestKey] = useState<string | null>(null);
   const [suggestAmount, setSuggestAmount] = useState('');
   const [suggestSaving, setSuggestSaving] = useState(false);
@@ -500,6 +502,13 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
 
   const handleBook = (p: RideProviderDetails, e: React.MouseEvent) => {
     e.stopPropagation();
+    const estFare = p.realtime_rate ?? p.estimatedFare ?? p.low ?? p.fareMin ?? 0;
+    trackProviderRedirectClicked(
+      p.provider,
+      p.vehicleType || 'Cab',
+      estFare,
+      detectedCity || 'Unknown'
+    );
     onBooking(p.provider, p.low ?? p.fareMin ?? 0);
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const deep = p.deeplink || p.appDeepLink || '';
@@ -1599,23 +1608,57 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
         </div>
       )}
 
-      <PriceHistoryGraph providers={sortedProviders} />
+      <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl overflow-hidden shadow-xs">
+        <button
+          type="button"
+          onClick={() => {
+            const next = !showMethodologyDrawer;
+            setShowMethodologyDrawer(next);
+            if (next) trackMethodologyExpanded(detectedCity || 'Unknown');
+          }}
+          aria-expanded={showMethodologyDrawer}
+          className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-black/5 dark:hover:bg-white/[0.02] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
+            <div className="min-w-0">
+              <h5 className="text-xs font-bold text-[var(--text-primary)]">
+                Zero Scraping &amp; Transparent Methodology
+              </h5>
+              <p className="text-[11px] text-[var(--text-secondary)] truncate">
+                Tariff math, base fare slabs, surge caps &amp; historical price trends
+              </p>
+            </div>
+          </div>
+          {showMethodologyDrawer ? (
+            <ChevronUp size={16} className="text-[var(--text-secondary)] shrink-0" />
+          ) : (
+            <ChevronDown size={16} className="text-[var(--text-secondary)] shrink-0" />
+          )}
+        </button>
 
-      {insights && insights.length > 0 && (
-        <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl space-y-2 text-xs">
-          <h5 className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-            Route notes
-          </h5>
-          <ul className="space-y-1 text-[var(--text-secondary)] font-medium">
-            {insights.map((insight, idx) => (
-              <li key={idx} className="flex gap-2 items-start">
-                <span className="text-indigo-500 mt-0.5">•</span>
-                <span>{insight}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        {showMethodologyDrawer && (
+          <div className="p-4 pt-0 space-y-4 border-t border-[var(--border-color)]">
+            <p className="pt-3 text-xs text-[var(--text-secondary)] leading-relaxed">
+              RideCompare never scrapes private ride-hailing apps. Estimates are calculated from published RTO/state statutory rate cards (base fare, free-km slab, per-km &amp; per-minute rates, taxes, and legal surge caps) combined with OSRM road routing.
+            </p>
+            <PriceHistoryGraph providers={sortedProviders} />
+            {insights && insights.length > 0 && (
+              <div className="p-3.5 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl space-y-2 text-xs">
+                <h6 className="font-bold text-[var(--text-primary)]">Route &amp; Tariff Notes</h6>
+                <ul className="space-y-1 text-[var(--text-secondary)] font-medium">
+                  {insights.map((insight, idx) => (
+                    <li key={idx} className="flex gap-2 items-start">
+                      <span className="text-indigo-500 mt-0.5">•</span>
+                      <span>{insight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Mandatory Legal Disclaimer Footer */}
       <footer className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl text-center text-xs text-[var(--text-secondary)] font-medium">

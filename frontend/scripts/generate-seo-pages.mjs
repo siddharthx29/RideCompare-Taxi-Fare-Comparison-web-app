@@ -264,10 +264,25 @@ function renderShell({ title, description, canonicalPath, jsonLd, bodyHtml }) {
   <head>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ELP550YGK"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8ELP550YGK');
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('internal_dev') === 'true') {
+            window.localStorage.setItem('rc_internal_dev', '1');
+          }
+          var isProd = window.location.hostname === 'ridecompare.world';
+          var isDev = window.localStorage.getItem('rc_internal_dev') === '1' || window.navigator.webdriver === true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          if (!isProd || isDev) return;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ELP550YGK';
+          document.head.appendChild(s);
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-8ELP550YGK');
+        } catch (e) {}
+      })();
     </script>
     <meta name="google-adsense-account" content="ca-pub-3585674846945171">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3585674846945171"
@@ -336,6 +351,14 @@ function renderShell({ title, description, canonicalPath, jsonLd, bodyHtml }) {
       ${bodyHtml}
     </main>
     <footer>
+      <p style="margin-bottom:8px;">
+        <a href="/about">About</a> &middot;
+        <a href="/contact">Contact</a> &middot;
+        <a href="/privacy-policy">Privacy Policy</a> &middot;
+        <a href="/terms">Terms of Service</a> &middot;
+        <a href="/routes">Route Fares</a> &middot;
+        <a href="/blog">Fare Guides</a>
+      </p>
       <p>RideCompare — Prices shown are estimates based on statutory rate cards and historical demand. Actual fare is shown in the provider app.</p>
     </footer>
   </body>
@@ -407,7 +430,7 @@ for (const page of programmaticPages) {
       <span class="badge">${escapeHtml(page.location || page.pageType)}</span>
       <h1>${escapeHtml(page.h1)}</h1>
       <p>${escapeHtml(page.intro)}</p>
-      <a href="/" class="cta">Open Live Fare Calculator &rarr;</a>
+      <a href="${page.location ? `/?city=${encodeURIComponent(page.location)}` : '/'}" class="cta">Open Live Fare Calculator &rarr;</a>
       ${rateTableHtml}
       <div class="card" style="margin-top:18px;">
         ${page.sections.map((s) => `<section style="margin-bottom:16px;"><h2>${escapeHtml(s.heading)}</h2><p>${escapeHtml(s.body)}</p></section>`).join('')}
@@ -538,7 +561,7 @@ for (const route of routes) {
             `).join('')}
           </tbody>
         </table>
-        <a href="/" class="cta">Compare Live Estimates on RideCompare &rarr;</a>
+        <a href="/?pickup=${encodeURIComponent(route.origin)}&amp;drop=${encodeURIComponent(route.destination)}&amp;city=${encodeURIComponent(route.region)}" class="cta">Compare Live Estimates on RideCompare &rarr;</a>
       </div>
 
       <div class="card">
@@ -655,7 +678,7 @@ for (const post of posts) {
             ${s.bullets?.length ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
           </section>
         `).join('')}
-        <a href="/" class="cta">Compare Rides Now &rarr;</a>
+        <a href="${related[0] ? `/?pickup=${encodeURIComponent(related[0].origin)}&amp;drop=${encodeURIComponent(related[0].destination)}&amp;city=${encodeURIComponent(related[0].region)}` : '/'}" class="cta">Compare Rides Now &rarr;</a>
       </div>
       ${related.length ? `
         <div class="card">
@@ -674,21 +697,40 @@ for (const post of posts) {
 // 5. Generate AdSense-required static legal & contact pages
 const staticLegalPages = [
   {
+    slug: 'about',
+    title: 'About RideCompare — Transparent Taxi & Auto Fare Comparison',
+    description: 'Learn how RideCompare estimates Uber, Ola, Rapido, Namma Yatri, GoaMiles, and metered auto fares using statutory rate cards without scraping.',
+    bodyHtml: `
+      <span class="badge">About RideCompare</span>
+      <h1>Transparent Fare Comparison for Indian &amp; Global Commuters</h1>
+      <div class="card">
+        <h2>Our Mission</h2>
+        <p>RideCompare helps commuters compare transparent, tariff-verified taxi, cab, and auto-rickshaw fare estimates without scraping or dark patterns.</p>
+        <h2>How Fares Are Calculated</h2>
+        <p>We combine official RTO and state transport rate cards, OSRM road distance/time matrices, toll rules, and regional exclusions (such as GoaMiles in Goa and Namma Yatri in Bengaluru &amp; Kochi) with state-mandated surge caps.</p>
+        <h2>Independent Utility Notice</h2>
+        <p>Designed and built in Goa, India. RideCompare is an independent estimation tool and is not affiliated with Uber, Ola, Rapido, Namma Yatri, GoaMiles, Bolt, or Grab.</p>
+      </div>
+    `
+  },
+  {
     slug: 'privacy-policy',
     title: 'Privacy Policy — RideCompare.world',
-    description: 'How RideCompare.world handles location inputs, analytics, and advertising cookies.',
+    description: 'How RideCompare.world handles location lookups, Google Analytics (GA4), Google AdSense cookies, and DPDP Act data protection.',
     bodyHtml: `
       <span class="badge">Privacy Policy</span>
       <h1>RideCompare.world Privacy Policy</h1>
-      <p>Last updated: November 30, 2026</p>
+      <p>Last updated: December 4, 2026</p>
       <div class="card">
         <h2>1. Information We Process</h2>
-        <p>RideCompare.world processes pickup and destination addresses or coordinates solely to calculate route distances, durations, and estimated fares across supported mobility services.</p>
+        <p>RideCompare.world processes pickup and destination addresses or coordinates solely to calculate route distances, durations, and estimated fares across supported mobility services. We do not sell personal movement history.</p>
         <h2>2. Location &amp; Browser Storage</h2>
         <p>Browser GPS permissions are used only to pre-fill your pickup area. Recent searches, favourites, and theme preferences remain in your browser localStorage.</p>
-        <h2>3. Analytics &amp; Advertising Cookies</h2>
-        <p>We use Google Analytics (G-8ELP550YGK) to measure aggregate site usage. Third-party vendors, including Google, may use cookies to serve ads based on prior visits. You can manage ad personalization in Google Ads Settings.</p>
-        <h2>4. Contact</h2>
+        <h2>3. Google Analytics &amp; Advertising Cookies</h2>
+        <p>We use Google Analytics 4 (G-8ELP550YGK) to measure aggregate site usage in production. Third-party vendors, including Google AdSense, may use DoubleClick DART cookies to serve personalized or non-personalized ads based on prior visits. You can opt out in <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+        <h2>4. DPDP Act (India) Principles</h2>
+        <p>We process minimal, purpose-limited location inputs transiently and honor data access or deletion inquiries via email.</p>
+        <h2>5. Contact</h2>
         <p>Questions? Email <a href="mailto:support@ridecompare.world">support@ridecompare.world</a>.</p>
       </div>
     `
@@ -743,6 +785,7 @@ const urls = [
   { loc: `${siteUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
   { loc: `${siteUrl}/routes`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
   { loc: `${siteUrl}/blog`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  { loc: `${siteUrl}/about`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
   { loc: `${siteUrl}/privacy-policy`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: `${siteUrl}/terms`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: `${siteUrl}/contact`, lastmod: today, changefreq: 'monthly', priority: '0.6' },

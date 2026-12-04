@@ -40,7 +40,7 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
       <section className="space-y-1.5">
         <h2 className="text-base font-bold text-[var(--text-primary)]">3. Analytics &amp; Advertising Cookies</h2>
         <p>
-          We use Google Analytics (<code>G-8ELP550YGK</code>) to understand aggregate traffic and improve route coverage. Third-party vendors, including Google, may use cookies to serve ads based on a user&apos;s prior visits to this website or other websites. Users may opt out of personalized advertising by visiting{' '}
+          We use Google Analytics 4 (<code>G-8ELP550YGK</code>) in production to understand aggregate traffic and improve route coverage while excluding internal developer traffic. Third-party vendors, including Google AdSense, may use DoubleClick DART cookies to serve personalized or non-personalized ads based on a user&apos;s prior visits to this website or other websites. Users may opt out of personalized advertising by visiting{' '}
           <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-[var(--accent-color)] hover:underline">
             Google Ads Settings
           </a>
@@ -48,7 +48,13 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
         </p>
       </section>
       <section className="space-y-1.5">
-        <h2 className="text-base font-bold text-[var(--text-primary)]">4. Contact</h2>
+        <h2 className="text-base font-bold text-[var(--text-primary)]">4. Digital Personal Data Protection (DPDP) Act Principles</h2>
+        <p>
+          In alignment with India&apos;s Digital Personal Data Protection (DPDP) Act principles, RideCompare.world processes only the minimum location inputs needed for fare estimation transiently, never sells personal movement history, and responds to access or deletion inquiries promptly.
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">5. Contact</h2>
         <p>
           For privacy requests or data questions, email{' '}
           <a href="mailto:support@ridecompare.world" className="text-[var(--accent-color)] hover:underline">

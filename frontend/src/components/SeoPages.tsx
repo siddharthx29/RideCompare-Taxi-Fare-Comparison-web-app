@@ -14,6 +14,15 @@ interface SeoNavigationProps {
   onNavigate: (path: string) => void;
 }
 
+export function buildCalculatorUrl(opts: { pickup?: string; drop?: string; city?: string }): string {
+  const params = new URLSearchParams();
+  if (opts.pickup) params.set('pickup', opts.pickup);
+  if (opts.drop) params.set('drop', opts.drop);
+  if (opts.city) params.set('city', opts.city);
+  const qs = params.toString();
+  return qs ? `/?${qs}` : '/';
+}
+
 function useDocumentMeta(title: string, description: string) {
   useEffect(() => {
     document.title = title;
@@ -163,12 +172,16 @@ export function RouteDetailPage({ slug, onNavigate }: SeoNavigationProps & { slu
         </div>
 
         <div className="mt-6">
-          <button
-            onClick={() => onNavigate('/')}
+          <a
+            href={buildCalculatorUrl({ pickup: route.origin, drop: route.destination, city: route.region })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(buildCalculatorUrl({ pickup: route.origin, drop: route.destination, city: route.region }));
+            }}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-color)] px-5 py-3 text-xs font-bold text-white hover:opacity-90 cursor-pointer"
           >
             Compare Live Estimate for This Route <ArrowRight size={14} />
-          </button>
+          </a>
         </div>
       </section>
 
@@ -374,12 +387,16 @@ export function BlogPostPage({ slug, onNavigate }: SeoNavigationProps & { slug: 
           <p className="text-xs text-[var(--text-secondary)]">
             Want to check live estimates for your exact pickup and drop?
           </p>
-          <button
-            onClick={() => onNavigate('/')}
+          <a
+            href={related[0] ? buildCalculatorUrl({ pickup: related[0].origin, drop: related[0].destination, city: related[0].region }) : '/'}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(related[0] ? buildCalculatorUrl({ pickup: related[0].origin, drop: related[0].destination, city: related[0].region }) : '/');
+            }}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-color)] px-4 py-2.5 text-xs font-bold text-white hover:opacity-90 cursor-pointer"
           >
             Compare Rides Now <ArrowRight size={14} />
-          </button>
+          </a>
         </div>
       </div>
 
@@ -469,12 +486,16 @@ export function ProgrammaticLandingPage({ pathname, onNavigate }: SeoNavigationP
         </div>
 
         <div className="mt-6">
-          <button
-            onClick={() => onNavigate('/')}
+          <a
+            href={buildCalculatorUrl({ city: page.location })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(buildCalculatorUrl({ city: page.location }));
+            }}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-color)] px-5 py-3 text-xs font-bold text-white hover:opacity-90 cursor-pointer"
           >
             Open Live Fare Calculator <ArrowRight size={14} />
-          </button>
+          </a>
         </div>
       </section>
 
