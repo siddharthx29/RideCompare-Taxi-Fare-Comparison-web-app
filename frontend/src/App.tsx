@@ -485,6 +485,8 @@ function App() {
         source_url: s.source_url,
         confidence: s.confidence,
         pricing_type: s.pricing_type,
+        pricing_label: s.pricing_label,
+        model_version: s.model_version,
         breakdown: s.breakdown,
         eligibility: 'DIRECT'
       };

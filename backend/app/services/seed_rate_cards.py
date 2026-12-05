@@ -3,7 +3,7 @@ import logging
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 from sqlalchemy.orm import Session
-from backend.app.models.db_models import CoverageRegion, RateCard, ServiceStatus
+from backend.app.models.db_models import CoverageRegion, RateCard, ServiceStatus, PricingObservation
 
 logger = logging.getLogger(__name__)
 
@@ -261,6 +261,97 @@ REGIONS_DATA = [
             {"name": "Careem", "status": "active"},
             {"name": "Uber", "status": "active"}
         ]
+    },
+    {
+        "region_id": "thiruvananthapuram",
+        "name": "Thiruvananthapuram",
+        "state": "Kerala",
+        "country": "IN",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 30.0,
+            "free_km": 1.5,
+            "per_km": 15.0,
+            "night_multiplier": 1.25,
+            "currency": "INR",
+            "currency_symbol": "₹"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [76.80, 8.35], [77.15, 8.35], [77.15, 8.65], [76.80, 8.65], [76.80, 8.35]
+            ]]
+        },
+        "services": [
+            {"name": "Kerala Savari", "status": "active"},
+            {"name": "Uber", "status": "active"},
+            {"name": "Ola", "status": "active"},
+            {"name": "Rapido", "status": "active"},
+            {"name": "inDrive", "status": "active"}
+        ]
+    },
+    {
+        "region_id": "kozhikode",
+        "name": "Kozhikode",
+        "state": "Kerala",
+        "country": "IN",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 30.0,
+            "free_km": 1.5,
+            "per_km": 15.0,
+            "night_multiplier": 1.25,
+            "currency": "INR",
+            "currency_symbol": "₹"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [75.65, 11.10], [75.95, 11.10], [75.95, 11.40], [75.65, 11.40], [75.65, 11.10]
+            ]]
+        },
+        "services": [
+            {"name": "Kerala Savari", "status": "active"},
+            {"name": "Uber", "status": "active"},
+            {"name": "Ola", "status": "active"},
+            {"name": "Rapido", "status": "active"},
+            {"name": "inDrive", "status": "active"}
+        ]
+    },
+    {
+        "region_id": "chennai",
+        "name": "Chennai",
+        "state": "Tamil Nadu",
+        "country": "IN",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 25.0,
+            "free_km": 1.8,
+            "per_km": 12.0,
+            "night_multiplier": 1.50,
+            "currency": "INR",
+            "currency_symbol": "₹"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [80.05, 12.85], [80.35, 12.85], [80.35, 13.25], [80.05, 13.25], [80.05, 12.85]
+            ]]
+        },
+        "services": [
+            {"name": "Namma Yatri", "status": "active"},
+            {"name": "Uber", "status": "active"},
+            {"name": "Ola", "status": "active"},
+            {"name": "Rapido", "status": "active"},
+            {"name": "inDrive", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
+        ]
     }
 ]
 
@@ -402,18 +493,34 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 25.0, "per_km": 13.0, "per_min": 0.0, "booking_fee": 2.0, "min_fare": 30.0, "free_km": 1.5,
+        "base_fare": 35.0, "per_km": 23.5, "per_min": 1.2, "booking_fee": 10.0, "min_fare": 40.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
         "source_url": "https://www.rapido.bike",
-        "last_verified_date": "2026-01-20", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
-        "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
-        "base_fare": 42.0, "per_km": 12.0, "per_min": 0.8, "booking_fee": 5.0, "min_fare": 60.0, "free_km": 1.5,
+        "service": "Rapido", "ride_type": "Rapido Cab Economy", "vehicle_category": "Cab Economy",
+        "base_fare": 50.0, "per_km": 21.5, "per_min": 1.2, "booking_fee": 12.0, "min_fare": 70.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike/cabs",
-        "last_verified_date": "2026-02-01", "is_verified": True
+        "last_verified_date": "2026-04-01", "is_verified": True
+    },
+    {
+        "city": "Kochi", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Cab Premium", "vehicle_category": "Cab Premium",
+        "base_fare": 58.0, "per_km": 22.0, "per_min": 1.3, "booking_fee": 14.0, "min_fare": 85.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike/cabs",
+        "last_verified_date": "2026-04-01", "is_verified": True
+    },
+    {
+        "city": "Kochi", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Cab XL", "vehicle_category": "Cab XL",
+        "base_fare": 85.0, "per_km": 30.0, "per_min": 1.8, "booking_fee": 20.0, "min_fare": 120.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike/cabs",
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
@@ -426,10 +533,10 @@ RATE_CARDS_DATA = [
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
-        "base_fare": 15.0, "per_km": 5.5, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 25.0, "free_km": 2.0,
+        "base_fare": 20.0, "per_km": 10.0, "per_min": 0.5, "booking_fee": 5.0, "min_fare": 25.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
-        "last_verified_date": "2026-02-01", "is_verified": True
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
     {
         "city": "Kochi", "state": "Kerala", "country": "IN",
@@ -692,15 +799,307 @@ RATE_CARDS_DATA = [
         "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/ae/en/cities/dubai/",
         "last_verified_date": "2026-01-12", "is_verified": False
+    },
+
+    # --- Thiruvananthapuram ---
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Kerala Savari", "ride_type": "Kerala Savari Auto", "vehicle_category": "Auto",
+        "base_fare": 30.0, "per_km": 15.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 30.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://mvd.kerala.gov.in/en/fare-revision",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Kerala Savari", "ride_type": "Kerala Savari Cab", "vehicle_category": "Cab",
+        "base_fare": 75.0, "per_km": 13.5, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 75.0, "free_km": 3.0,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://mvd.kerala.gov.in/en/fare-revision",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 12.5, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/in/en/cities/thiruvananthapuram/",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
+        "base_fare": 18.0, "per_km": 8.0, "per_min": 0.4, "booking_fee": 4.0, "min_fare": 25.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
+        "base_fare": 32.0, "per_km": 18.0, "per_min": 0.8, "booking_fee": 6.0, "min_fare": 35.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Thiruvananthapuram", "state": "Kerala", "country": "IN",
+        "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 12.8, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.olacabs.com",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+
+    # --- Kozhikode ---
+    {
+        "city": "Kozhikode", "state": "Kerala", "country": "IN",
+        "service": "Kerala Savari", "ride_type": "Kerala Savari Auto", "vehicle_category": "Auto",
+        "base_fare": 30.0, "per_km": 15.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 30.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://mvd.kerala.gov.in/en/fare-revision",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+    {
+        "city": "Kozhikode", "state": "Kerala", "country": "IN",
+        "service": "Kerala Savari", "ride_type": "Kerala Savari Cab", "vehicle_category": "Cab",
+        "base_fare": 75.0, "per_km": 13.5, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 75.0, "free_km": 3.0,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://mvd.kerala.gov.in/en/fare-revision",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+    {
+        "city": "Kozhikode", "state": "Kerala", "country": "IN",
+        "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 12.2, "per_min": 0.9, "booking_fee": 6.0, "min_fare": 60.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/in/en/",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Kozhikode", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
+        "base_fare": 18.0, "per_km": 7.5, "per_min": 0.4, "booking_fee": 4.0, "min_fare": 25.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Kozhikode", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
+        "base_fare": 30.0, "per_km": 16.5, "per_min": 0.6, "booking_fee": 5.0, "min_fare": 35.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+
+    # --- Chennai ---
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "Namma Yatri", "ride_type": "Namma Yatri Auto", "vehicle_category": "Auto",
+        "base_fare": 30.0, "per_km": 15.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 30.0, "free_km": 1.8,
+        "night_multiplier": 1.50, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://nammayatri.in",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
+        "base_fare": 50.0, "per_km": 13.0, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 75.0, "free_km": 2.0,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/in/en/cities/chennai/",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
+        "base_fare": 50.0, "per_km": 13.5, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 75.0, "free_km": 2.0,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.olacabs.com",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
+        "base_fare": 20.0, "per_km": 8.5, "per_min": 0.5, "booking_fee": 4.0, "min_fare": 25.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
+        "base_fare": 35.0, "per_km": 17.5, "per_min": 0.8, "booking_fee": 6.0, "min_fare": 40.0, "free_km": 1.8,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Chennai", "state": "Tamil Nadu", "country": "IN",
+        "service": "LocalTaxi", "ride_type": "Chennai Metered Auto", "vehicle_category": "Auto",
+        "base_fare": 25.0, "per_km": 12.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 25.0, "free_km": 1.8,
+        "night_multiplier": 1.50, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://tnsta.gov.in",
+        "last_verified_date": "2026-02-01", "is_verified": True
     }
 ]
 
 
+# Immutable Real-World Provider Quote Observations (Web vs Mobile App strictly separated)
+OBSERVATIONS_DATA: List[Dict[str, Any]] = [
+    {
+        "observation_uid": "obs-kochi-rapido-web-bike-001",
+        "provider": "Rapido",
+        "vehicle_category": "Bike",
+        "city": "Kochi",
+        "pickup_label": "Kalamassery, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South Railway Station, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 142.0,
+        "observed_max_fare": 173.0,
+        "exact_quoted_fare": None,
+        "completed_fare": None,
+        "additional_charges": "Standard mobile web range quote",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided Rapido mobile web booking-screen observation",
+        "model_version": "v3.0.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-web-auto-001",
+        "provider": "Rapido",
+        "vehicle_category": "Auto",
+        "city": "Kochi",
+        "pickup_label": "Kalamassery, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South Railway Station, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 307.0,
+        "observed_max_fare": 376.0,
+        "exact_quoted_fare": None,
+        "completed_fare": None,
+        "additional_charges": "Standard mobile web range quote",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided Rapido mobile web booking-screen observation",
+        "model_version": "v3.0.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-web-cab-eco-001",
+        "provider": "Rapido",
+        "vehicle_category": "Cab Economy",
+        "city": "Kochi",
+        "pickup_label": "Kalamassery, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South Railway Station, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 315.0,
+        "observed_max_fare": 384.0,
+        "exact_quoted_fare": None,
+        "completed_fare": None,
+        "additional_charges": "Standard mobile web range quote",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided Rapido mobile web booking-screen observation",
+        "model_version": "v3.0.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-web-cab-prem-001",
+        "provider": "Rapido",
+        "vehicle_category": "Cab Premium",
+        "city": "Kochi",
+        "pickup_label": "Kalamassery, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South Railway Station, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 328.0,
+        "observed_max_fare": 401.0,
+        "exact_quoted_fare": None,
+        "completed_fare": None,
+        "additional_charges": "Standard mobile web range quote",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided Rapido mobile web booking-screen observation",
+        "model_version": "v3.0.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-web-cab-xl-001",
+        "provider": "Rapido",
+        "vehicle_category": "Cab XL",
+        "city": "Kochi",
+        "pickup_label": "Kalamassery, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South Railway Station, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 462.0,
+        "observed_max_fare": 565.0,
+        "exact_quoted_fare": None,
+        "completed_fare": None,
+        "additional_charges": "Standard mobile web range quote",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided Rapido mobile web booking-screen observation",
+        "model_version": "v3.0.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-app-unverified-001",
+        "provider": "Rapido",
+        "vehicle_category": "Unconfirmed",
+        "city": "Kochi",
+        "pickup_label": "Ernakulam South, Kochi, Kerala, India",
+        "drop_label": "Kalamassery, Kochi, Kerala, India",
+        "pickup_lat": 9.9685,
+        "pickup_lng": 76.2907,
+        "drop_lat": 10.0531,
+        "drop_lng": 76.3266,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_android",
+        "observed_min_fare": None,
+        "observed_max_fare": None,
+        "exact_quoted_fare": 226.0,
+        "completed_fare": None,
+        "additional_charges": "Unconfirmed vehicle category, timestamp, and exact coordinates; isolated from rapido_mobile_web benchmarks",
+        "traffic_info": "unknown",
+        "verification_status": "unverified_category_pending",
+        "source_reference": "User-reported Rapido Android app observation (pending category verification)",
+        "model_version": "v3.0.0",
+    },
+]
+
+
 def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
-    """Populates coverage regions, service statuses, and rate cards if empty."""
+    """Populates coverage regions, service statuses, rate cards, and immutable observations."""
     regions_added = 0
     statuses_added = 0
     cards_added = 0
+    observations_added = 0
 
     for reg_data in REGIONS_DATA:
         existing = db.query(CoverageRegion).filter(CoverageRegion.region_id == reg_data["region_id"]).first()
@@ -754,6 +1153,22 @@ def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
                 if field in card and getattr(existing, field) != card[field]:
                     setattr(existing, field, card[field])
 
+    for obs in OBSERVATIONS_DATA:
+        existing_obs = db.query(PricingObservation).filter(
+            PricingObservation.observation_uid == obs["observation_uid"]
+        ).first()
+        if not existing_obs:
+            db.add(PricingObservation(**obs))
+            observations_added += 1
+
     db.commit()
-    logger.info("Seeding complete: %d regions, %d service statuses, %d rate cards.", regions_added, statuses_added, cards_added)
-    return {"regions": regions_added, "statuses": statuses_added, "rate_cards": cards_added}
+    logger.info(
+        "Seeding complete: %d regions, %d service statuses, %d rate cards, %d observations.",
+        regions_added, statuses_added, cards_added, observations_added,
+    )
+    return {
+        "regions": regions_added,
+        "statuses": statuses_added,
+        "rate_cards": cards_added,
+        "observations": observations_added,
+    }

@@ -1075,7 +1075,7 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                     <div className="text-left sm:text-right space-y-0.5">
                       <div className="flex items-center sm:justify-end gap-1.5 flex-wrap">
                         <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                          {p.isGovernmentBacked ? 'Govt Tariff Estimate' : 'Modeled Estimate'}
+                          {p.pricing_label || (p.isGovernmentBacked ? 'VERIFIED RATE-CARD ESTIMATE' : 'MARKET-BASED ESTIMATE')}
                         </span>
                         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                           Est. Typical: ~{sym}{realtimeRate}

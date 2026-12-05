@@ -41,6 +41,8 @@ export interface RideProviderDetails {
   source_url?: string;
   confidence?: 'HIGH' | 'MEDIUM' | 'LOW';
   pricing_type?: 'LIVE_API' | 'METERED' | 'ESTIMATED';
+  pricing_label?: string;
+  model_version?: string;
   breakdown?: {
     base_fare: number;
     distance_charge: number;

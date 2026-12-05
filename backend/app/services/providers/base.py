@@ -1,6 +1,12 @@
 from dataclasses import dataclass, asdict
 from typing import Any, Dict, Tuple
 
+from backend.app.services.providers.calibration import (
+    MODEL_VERSION,
+    apply_statistical_range,
+    resolve_pricing_label,
+)
+
 
 @dataclass
 class FareBreakdown:
@@ -28,6 +34,8 @@ class ProviderEstimateResult:
     confidence: str       # 'HIGH' | 'MEDIUM' | 'LOW'
     pricing_type: str     # 'LIVE_API' | 'METERED' | 'ESTIMATED'
     breakdown: FareBreakdown
+    pricing_label: str = "MARKET-BASED ESTIMATE"
+    model_version: str = MODEL_VERSION
 
 
 class BaseProviderCalculator:
@@ -126,15 +134,34 @@ class BaseProviderCalculator:
             fare_high = fare_low
         fare_current = max(fare_low, min(fare_high, fare_current))
 
-        return ProviderEstimateResult(
+        pricing_type = self.get_pricing_type(card)
+        confidence = self.get_confidence(card, has_live_quote=False)
+        cal_low, cal_high = apply_statistical_range(
+            service=str(getattr(card, "service", "")),
+            vehicle_category=str(getattr(card, "vehicle_category", "")),
+            pricing_type=pricing_type,
             fare_low=fare_low,
             fare_high=fare_high,
+            fare_current=fare_current,
+            is_verified=bool(getattr(card, "is_verified", False)),
+        )
+        pricing_label = resolve_pricing_label(
+            pricing_type=pricing_type,
+            confidence=confidence,
+            has_live_quote=False,
+        )
+
+        return ProviderEstimateResult(
+            fare_low=cal_low,
+            fare_high=cal_high,
             fare_current=fare_current,
             surge_low=eff_low,
             surge_high=eff_high,
             surge_current=eff_current,
             surge_period=eff_period,
-            confidence=self.get_confidence(card, has_live_quote=False),
-            pricing_type=self.get_pricing_type(card),
+            confidence=confidence,
+            pricing_type=pricing_type,
             breakdown=breakdown,
+            pricing_label=pricing_label,
+            model_version=MODEL_VERSION,
         )

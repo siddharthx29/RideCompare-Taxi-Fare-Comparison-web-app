@@ -381,4 +381,40 @@ class SeoAuditLog(Base):
     created_at = Column(DateTime, default=datetime.utcnow, index=True)
 
 
+class PricingObservation(Base):
+    """Immutable real-world provider quote / observation record (web vs mobile app separated)."""
+    __tablename__ = 'pricing_observations'
+    __table_args__ = (
+        Index('ix_obs_provider_city_cat', 'provider', 'city', 'vehicle_category'),
+        Index('ix_obs_interface', 'booking_interface', 'verification_status'),
+    )
+
+    id = Column(Integer, primary_key=True, index=True)
+    observation_uid = Column(String(120), unique=True, nullable=False, index=True)
+    provider = Column(String(60), nullable=False, index=True)
+    vehicle_category = Column(String(60), nullable=False, index=True)
+    city = Column(String(80), nullable=False, index=True)
+    pickup_label = Column(String(255), nullable=False)
+    drop_label = Column(String(255), nullable=False)
+    pickup_lat = Column(Float, nullable=False)
+    pickup_lng = Column(Float, nullable=False)
+    drop_lat = Column(Float, nullable=False)
+    drop_lng = Column(Float, nullable=False)
+    road_distance_km = Column(Float, nullable=False)
+    estimated_duration_min = Column(Float, nullable=False)
+    booking_timestamp = Column(DateTime, nullable=False, default=datetime.utcnow)
+    booking_interface = Column(String(40), nullable=False, index=True)  # rapido_mobile_web, rapido_android, rapido_ios, uber_app, ola_app
+    observed_min_fare = Column(Float, nullable=True)
+    observed_max_fare = Column(Float, nullable=True)
+    exact_quoted_fare = Column(Float, nullable=True)
+    completed_fare = Column(Float, nullable=True)
+    additional_charges = Column(Text, nullable=True)
+    traffic_info = Column(String(80), nullable=True)
+    verification_status = Column(String(40), nullable=False, default='unverified')  # verified_benchmark, user_reported, unverified
+    source_reference = Column(String(255), nullable=False)
+    model_version = Column(String(30), nullable=False, default='v3.0.0')
+    created_at = Column(DateTime, default=datetime.utcnow, index=True)
+
+
+
 
