@@ -290,6 +290,87 @@ class TestV3PricingValidation(unittest.TestCase):
         for label in PRICING_LABELS:
             self.assertIsInstance(label, str)
 
+    def test_international_uk_us_sg_ae_benchmarks(self):
+        """Validates London (TfL + UberX), NYC (TLC + UberX/Lyft), Singapore, and Dubai tariffs."""
+        # 1. London Black Cab (TfL published 1 mi, 4 mi, 6 mi cost ranges)
+        tfl_card = _card(
+            service="LocalTaxi",
+            ride_type="London Black Cab (TfL)",
+            vehicle_category="Cab",
+            base_fare=4.40,
+            per_km=2.57,
+            per_min=0.25,
+            booking_fee=0.0,
+            min_fare=4.40,
+            free_km=0.4,
+            night_multiplier=1.25,
+            tax_pct=0.0,
+            is_verified=True,
+        )
+        for dist_km, dur_min, low_b, high_b in [
+            (1.61, 10.0, 8.40, 13.20),
+            (6.44, 22.0, 21.00, 35.00),
+            (9.66, 32.0, 33.00, 45.00),
+        ]:
+            est = provider_pricing_engine.estimate_card(tfl_card, dist_km, dur_min, 1.0, 1.2, 1.0, "Off-Peak", False)
+            self.assertGreaterEqual(est.fare_current, low_b)
+            self.assertLessEqual(est.fare_current, high_b)
+            self.assertEqual(est.pricing_type, "METERED")
+            self.assertEqual(est.pricing_label, "VERIFIED RATE-CARD ESTIMATE")
+
+        # London UberX (5 km, 15 min) should be realistically lower than Black Cab
+        uk_uber = _card(
+            service="Uber",
+            ride_type="UberX",
+            vehicle_category="Cab",
+            base_fare=2.50,
+            per_km=0.95,
+            per_min=0.18,
+            booking_fee=1.50,
+            min_fare=5.00,
+            free_km=0.0,
+            tax_pct=0.0,
+            is_verified=False,
+        )
+        uk_est = provider_pricing_engine.estimate_card(uk_uber, 5.0, 15.0, 1.0, 1.15, 1.05, "Off-Peak", False)
+        self.assertGreaterEqual(uk_est.fare_current, 9.0)
+        self.assertLessEqual(uk_est.fare_current, 15.0)
+
+        # 2. NYC UberX (2.0 km, 4 min Manhattan trip matches $13-$18 band)
+        nyc_uber = _card(
+            service="Uber",
+            ride_type="UberX",
+            vehicle_category="Cab",
+            base_fare=2.75,
+            per_km=1.35,
+            per_min=0.75,
+            booking_fee=4.25,
+            min_fare=10.50,
+            free_km=0.0,
+            tax_pct=0.08875,
+            is_verified=False,
+        )
+        nyc_short = provider_pricing_engine.estimate_card(nyc_uber, 2.0, 4.0, 1.0, 1.15, 1.05, "Off-Peak", False)
+        self.assertGreaterEqual(nyc_short.fare_current, 13.0)
+        self.assertLessEqual(nyc_short.fare_current, 18.0)
+
+        # 3. Singapore Metered Taxi (10 km, 20 min) & Dubai RTA Taxi (12 km, 18 min)
+        sg_taxi = _card(
+            service="LocalTaxi", ride_type="Singapore Metered Taxi", vehicle_category="Cab",
+            base_fare=4.60, per_km=0.675, per_min=0.18, booking_fee=0.0, min_fare=4.60, free_km=1.0, tax_pct=0.0, is_verified=True,
+        )
+        sg_est = provider_pricing_engine.estimate_card(sg_taxi, 10.0, 20.0, 1.0, 1.2, 1.0, "Off-Peak", False)
+        self.assertGreaterEqual(sg_est.fare_current, 12.0)
+        self.assertLessEqual(sg_est.fare_current, 18.0)
+
+        ae_taxi = _card(
+            service="LocalTaxi", ride_type="Dubai RTA Taxi", vehicle_category="Cab",
+            base_fare=5.00, per_km=2.19, per_min=0.25, booking_fee=0.0, min_fare=12.00, free_km=0.0, tax_pct=0.0, is_verified=True,
+        )
+        ae_est = provider_pricing_engine.estimate_card(ae_taxi, 12.0, 18.0, 1.0, 1.2, 1.0, "Off-Peak", False)
+        self.assertGreaterEqual(ae_est.fare_current, 30.0)
+        self.assertLessEqual(ae_est.fare_current, 40.0)
+
 
 if __name__ == "__main__":
     unittest.main()

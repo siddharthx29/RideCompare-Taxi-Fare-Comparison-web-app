@@ -178,7 +178,8 @@ REGIONS_DATA = [
         "services": [
             {"name": "Uber", "status": "active"},
             {"name": "Bolt", "status": "active"},
-            {"name": "FreeNow", "status": "active"}
+            {"name": "FreeNow", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
         ]
     },
     {
@@ -191,9 +192,9 @@ REGIONS_DATA = [
         "intercity_enabled": True,
         "metered_auto_fare": {
             "base_fare": 3.00,
-            "free_km": 0.5,
-            "per_km": 1.75,
-            "night_multiplier": 1.25,
+            "free_km": 0.32,
+            "per_km": 2.17,
+            "night_multiplier": 1.15,
             "currency": "USD",
             "currency_symbol": "$"
         },
@@ -205,7 +206,36 @@ REGIONS_DATA = [
         },
         "services": [
             {"name": "Uber", "status": "active"},
-            {"name": "Lyft", "status": "active"}
+            {"name": "Lyft", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
+        ]
+    },
+    {
+        "region_id": "san_francisco",
+        "name": "San Francisco",
+        "state": "California",
+        "country": "US",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 4.15,
+            "free_km": 0.32,
+            "per_km": 2.05,
+            "night_multiplier": 1.15,
+            "currency": "USD",
+            "currency_symbol": "$"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [-122.52, 37.70], [-122.35, 37.70], [-122.35, 37.82], [-122.52, 37.82], [-122.52, 37.70]
+            ]]
+        },
+        "services": [
+            {"name": "Uber", "status": "active"},
+            {"name": "Lyft", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
         ]
     },
     {
@@ -217,9 +247,9 @@ REGIONS_DATA = [
         "auto_rickshaw_metered_available": True,
         "intercity_enabled": False,
         "metered_auto_fare": {
-            "base_fare": 4.10,
+            "base_fare": 4.60,
             "free_km": 1.0,
-            "per_km": 0.60,
+            "per_km": 0.675,
             "night_multiplier": 1.25,
             "currency": "SGD",
             "currency_symbol": "S$"
@@ -232,7 +262,8 @@ REGIONS_DATA = [
         },
         "services": [
             {"name": "Grab", "status": "active"},
-            {"name": "Gojek", "status": "active"}
+            {"name": "Gojek", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
         ]
     },
     {
@@ -244,10 +275,10 @@ REGIONS_DATA = [
         "auto_rickshaw_metered_available": True,
         "intercity_enabled": True,
         "metered_auto_fare": {
-            "base_fare": 12.0,
+            "base_fare": 5.0,
             "free_km": 0.0,
-            "per_km": 2.21,
-            "night_multiplier": 1.20,
+            "per_km": 2.19,
+            "night_multiplier": 1.15,
             "currency": "AED",
             "currency_symbol": "AED "
         },
@@ -259,7 +290,8 @@ REGIONS_DATA = [
         },
         "services": [
             {"name": "Careem", "status": "active"},
-            {"name": "Uber", "status": "active"}
+            {"name": "Uber", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
         ]
     },
     {
@@ -725,80 +757,162 @@ RATE_CARDS_DATA = [
     {
         "city": "London", "state": "Greater London", "country": "GB",
         "service": "Uber", "ride_type": "UberX", "vehicle_category": "Cab",
-        "base_fare": 2.75, "per_km": 1.45, "per_min": 0.20, "booking_fee": 1.50, "min_fare": 5.50, "free_km": 0.0,
-        "night_multiplier": 1.25, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.20,
+        "base_fare": 2.50, "per_km": 0.95, "per_min": 0.18, "booking_fee": 1.50, "min_fare": 5.00, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.0,
         "source_url": "https://www.uber.com/gb/en/cities/london/",
-        "last_verified_date": "2026-01-08", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "London", "state": "Greater London", "country": "GB",
+        "service": "Uber", "ride_type": "Uber Comfort", "vehicle_category": "Cab Premium",
+        "base_fare": 3.50, "per_km": 1.25, "per_min": 0.24, "booking_fee": 1.75, "min_fare": 7.50, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.0,
+        "source_url": "https://www.uber.com/gb/en/cities/london/",
+        "last_verified_date": "2026-04-01", "is_verified": False
     },
     {
         "city": "London", "state": "Greater London", "country": "GB",
         "service": "Bolt", "ride_type": "Bolt Standard", "vehicle_category": "Cab",
-        "base_fare": 2.60, "per_km": 1.40, "per_min": 0.18, "booking_fee": 1.20, "min_fare": 5.20, "free_km": 0.0,
-        "night_multiplier": 1.25, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.20,
+        "base_fare": 2.30, "per_km": 0.90, "per_min": 0.17, "booking_fee": 1.20, "min_fare": 4.80, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.0,
         "source_url": "https://bolt.eu/en-gb/cities/london/",
-        "last_verified_date": "2026-01-08", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "London", "state": "Greater London", "country": "GB",
+        "service": "FreeNow", "ride_type": "FreeNow Ride", "vehicle_category": "Cab",
+        "base_fare": 2.60, "per_km": 1.00, "per_min": 0.19, "booking_fee": 1.50, "min_fare": 5.20, "free_km": 0.0,
+        "night_multiplier": 1.20, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.0,
+        "source_url": "https://www.free-now.com/uk/",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "London", "state": "Greater London", "country": "GB",
+        "service": "LocalTaxi", "ride_type": "London Black Cab (TfL)", "vehicle_category": "Cab",
+        "base_fare": 4.40, "per_km": 2.57, "per_min": 0.25, "booking_fee": 0.0, "min_fare": 4.40, "free_km": 0.4,
+        "night_multiplier": 1.25, "currency": "GBP", "currency_symbol": "£", "tax_pct": 0.0,
+        "source_url": "https://tfl.gov.uk/modes/taxis-and-minicabs/taxi-fares",
+        "last_verified_date": "2026-04-25", "is_verified": True
     },
 
     # --- New York ---
     {
         "city": "New York", "state": "New York", "country": "US",
         "service": "Uber", "ride_type": "UberX", "vehicle_category": "Cab",
-        "base_fare": 2.55, "per_km": 1.75, "per_min": 0.35, "booking_fee": 2.75, "min_fare": 8.00, "free_km": 0.0,
-        "night_multiplier": 1.25, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08875,
+        "base_fare": 2.75, "per_km": 1.35, "per_min": 0.75, "booking_fee": 4.25, "min_fare": 10.50, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08875,
         "source_url": "https://www.uber.com/us/en/cities/new-york/",
-        "last_verified_date": "2026-01-08", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "New York", "state": "New York", "country": "US",
+        "service": "Uber", "ride_type": "Uber Comfort", "vehicle_category": "Cab Premium",
+        "base_fare": 4.00, "per_km": 1.65, "per_min": 0.90, "booking_fee": 4.25, "min_fare": 14.00, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08875,
+        "source_url": "https://www.uber.com/us/en/cities/new-york/",
+        "last_verified_date": "2026-04-01", "is_verified": False
     },
     {
         "city": "New York", "state": "New York", "country": "US",
         "service": "Lyft", "ride_type": "Lyft Standard", "vehicle_category": "Cab",
-        "base_fare": 2.50, "per_km": 1.70, "per_min": 0.38, "booking_fee": 2.75, "min_fare": 8.00, "free_km": 0.0,
-        "night_multiplier": 1.25, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08875,
+        "base_fare": 2.70, "per_km": 1.32, "per_min": 0.74, "booking_fee": 4.25, "min_fare": 10.25, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08875,
         "source_url": "https://www.lyft.com/rider/cities/new-york-ny",
-        "last_verified_date": "2026-01-08", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "New York", "state": "New York", "country": "US",
+        "service": "LocalTaxi", "ride_type": "NYC Yellow Cab (TLC)", "vehicle_category": "Cab",
+        "base_fare": 3.00, "per_km": 2.17, "per_min": 0.30, "booking_fee": 4.00, "min_fare": 7.00, "free_km": 0.32,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.0,
+        "source_url": "https://www.nyc.gov/site/tlc/passengers/taxi-fare.page",
+        "last_verified_date": "2026-04-01", "is_verified": True
+    },
+
+    # --- San Francisco ---
+    {
+        "city": "San Francisco", "state": "California", "country": "US",
+        "service": "Uber", "ride_type": "UberX", "vehicle_category": "Cab",
+        "base_fare": 2.50, "per_km": 1.25, "per_min": 0.45, "booking_fee": 3.50, "min_fare": 9.50, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08625,
+        "source_url": "https://www.uber.com/us/en/cities/san-francisco/",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "San Francisco", "state": "California", "country": "US",
+        "service": "Lyft", "ride_type": "Lyft Standard", "vehicle_category": "Cab",
+        "base_fare": 2.45, "per_km": 1.22, "per_min": 0.45, "booking_fee": 3.50, "min_fare": 9.25, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.08625,
+        "source_url": "https://www.lyft.com/rider/cities/san-francisco-ca",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "San Francisco", "state": "California", "country": "US",
+        "service": "LocalTaxi", "ride_type": "SF Yellow Cab (SFMTA)", "vehicle_category": "Cab",
+        "base_fare": 4.15, "per_km": 2.05, "per_min": 0.30, "booking_fee": 0.0, "min_fare": 4.15, "free_km": 0.32,
+        "night_multiplier": 1.15, "currency": "USD", "currency_symbol": "$", "tax_pct": 0.0,
+        "source_url": "https://www.sfmta.com/getting-around/taxi/taxi-rates",
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
 
     # --- Singapore ---
     {
         "city": "Singapore", "state": "Singapore", "country": "SG",
         "service": "Grab", "ride_type": "GrabCar", "vehicle_category": "Cab",
-        "base_fare": 3.60, "per_km": 0.55, "per_min": 0.18, "booking_fee": 0.70, "min_fare": 6.00, "free_km": 0.0,
+        "base_fare": 3.80, "per_km": 0.65, "per_min": 0.20, "booking_fee": 0.80, "min_fare": 6.50, "free_km": 0.0,
         "night_multiplier": 1.25, "currency": "SGD", "currency_symbol": "S$", "tax_pct": 0.09,
         "source_url": "https://www.grab.com/sg/transport/grabcar/",
-        "last_verified_date": "2026-01-10", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
     },
     {
         "city": "Singapore", "state": "Singapore", "country": "SG",
         "service": "Gojek", "ride_type": "GoCar", "vehicle_category": "Cab",
-        "base_fare": 3.40, "per_km": 0.55, "per_min": 0.16, "booking_fee": 0.60, "min_fare": 5.50, "free_km": 0.0,
+        "base_fare": 3.60, "per_km": 0.65, "per_min": 0.18, "booking_fee": 0.70, "min_fare": 6.00, "free_km": 0.0,
         "night_multiplier": 1.25, "currency": "SGD", "currency_symbol": "S$", "tax_pct": 0.09,
         "source_url": "https://www.gojek.com/sg",
-        "last_verified_date": "2026-01-10", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Singapore", "state": "Singapore", "country": "SG",
+        "service": "LocalTaxi", "ride_type": "Singapore Metered Taxi", "vehicle_category": "Cab",
+        "base_fare": 4.60, "per_km": 0.675, "per_min": 0.18, "booking_fee": 0.0, "min_fare": 4.60, "free_km": 1.0,
+        "night_multiplier": 1.25, "currency": "SGD", "currency_symbol": "S$", "tax_pct": 0.0,
+        "source_url": "https://www.lta.gov.sg/content/ltagov/en/getting_around/taxis_private_hire_cars.html",
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
 
     # --- Dubai ---
     {
         "city": "Dubai", "state": "Dubai", "country": "AE",
         "service": "Careem", "ride_type": "Hala Taxi", "vehicle_category": "Cab",
-        "base_fare": 12.0, "per_km": 2.21, "per_min": 0.50, "booking_fee": 2.50, "min_fare": 14.50, "free_km": 0.0,
-        "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
+        "base_fare": 5.00, "per_km": 2.45, "per_min": 0.35, "booking_fee": 4.00, "min_fare": 13.00, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.0,
         "source_url": "https://www.careem.com/en-ae/hala-taxi/",
-        "last_verified_date": "2026-01-12", "is_verified": True
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
     {
         "city": "Dubai", "state": "Dubai", "country": "AE",
-        "service": "Careem", "ride_type": "Careem Comfort", "vehicle_category": "Cab",
-        "base_fare": 13.5, "per_km": 2.45, "per_min": 0.55, "booking_fee": 3.00, "min_fare": 16.00, "free_km": 0.0,
+        "service": "Careem", "ride_type": "Careem Comfort", "vehicle_category": "Cab Premium",
+        "base_fare": 8.00, "per_km": 2.55, "per_min": 0.45, "booking_fee": 3.50, "min_fare": 15.00, "free_km": 0.0,
         "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
         "source_url": "https://www.careem.com/en-ae/",
-        "last_verified_date": "2026-01-12", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
     },
     {
         "city": "Dubai", "state": "Dubai", "country": "AE",
         "service": "Uber", "ride_type": "UberX", "vehicle_category": "Cab",
-        "base_fare": 13.0, "per_km": 2.40, "per_min": 0.55, "booking_fee": 3.00, "min_fare": 16.00, "free_km": 0.0,
+        "base_fare": 7.50, "per_km": 2.15, "per_min": 0.40, "booking_fee": 3.00, "min_fare": 14.00, "free_km": 0.0,
         "night_multiplier": 1.20, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/ae/en/cities/dubai/",
-        "last_verified_date": "2026-01-12", "is_verified": False
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Dubai", "state": "Dubai", "country": "AE",
+        "service": "LocalTaxi", "ride_type": "Dubai RTA Taxi", "vehicle_category": "Cab",
+        "base_fare": 5.00, "per_km": 2.19, "per_min": 0.25, "booking_fee": 0.0, "min_fare": 12.00, "free_km": 0.0,
+        "night_multiplier": 1.15, "currency": "AED", "currency_symbol": "AED ", "tax_pct": 0.0,
+        "source_url": "https://www.rta.ae/wps/portal/rta/ae/public-transport/taxi",
+        "last_verified_date": "2026-04-01", "is_verified": True
     },
 
     # --- Thiruvananthapuram ---
