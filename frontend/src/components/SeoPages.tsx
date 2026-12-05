@@ -9,6 +9,7 @@ import {
   type SeoPost,
   type SeoRoute,
 } from '../data/seoData';
+import { AdSlot } from './AdSlot';
 
 interface SeoNavigationProps {
   onNavigate: (path: string) => void;
@@ -210,6 +211,8 @@ export function RouteDetailPage({ slug, onNavigate }: SeoNavigationProps & { slu
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{route.routeNotes}</p>
       </section>
 
+      <AdSlot slot={import.meta.env.VITE_ADSENSE_SLOT_CONTENT} format="auto" />
+
       {route.faqs.length > 0 && (
         <section className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6 space-y-4">
           <h2 className="text-base font-bold text-[var(--text-primary)]">Frequently Asked Questions</h2>
@@ -382,6 +385,8 @@ export function BlogPostPage({ slug, onNavigate }: SeoNavigationProps & { slug: 
           </button>
         </div>
       </div>
+
+      <AdSlot slot={import.meta.env.VITE_ADSENSE_SLOT_CONTENT} format="auto" />
 
       {related.length > 0 && (
         <section className="space-y-3">

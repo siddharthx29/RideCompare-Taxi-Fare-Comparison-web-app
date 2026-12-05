@@ -6,6 +6,7 @@ import { RideComparison } from './components/RideComparison';
 import { About } from './components/About';
 import { AppleCarBackdrop } from './components/AppleCarBackdrop';
 import { PrivacyPolicyPage, TermsPage, ContactPage, MethodologyPage, DataSourcesPage } from './components/LegalPages';
+import { AdSlot } from './components/AdSlot';
 import { RoutesIndexPage, RouteDetailPage, BlogIndexPage, BlogPostPage, ProgrammaticLandingPage } from './components/SeoPages';
 import { findProgrammaticPage, findRouteBySlug, findPostBySlug, SEO_ROUTES, SEO_POSTS } from './data/seoData';
 import type { MapSelectionMode } from './components/MapView';
@@ -218,8 +219,8 @@ function App() {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const siteUrl = 'https://ridecompare.world';
-    let title = 'RideCompare — Compare Uber, Ola, Rapido, Namma Yatri & Local Taxi Fares';
-    let description = 'Compare real-time cab, auto, and bike fare estimates, ETAs, and surge caps across Uber, Ola, Rapido, Namma Yatri, inDrive, Bolt, and Grab in India and worldwide.';
+    let title = 'RideCompare — Compare Cheapest Cab, Taxi & Auto Fares (Uber, Ola, Rapido)';
+    let description = 'RideCompare helps you find the cheapest cab, auto, and bike taxi fares in seconds. Compare estimated prices across Uber, Ola, Rapido, Namma Yatri, inDrive, Kerala Savari, and metered taxis.';
     let canonicalPath = currentPath === '/' ? '/' : currentPath;
 
     if (currentPath === '/about') {
@@ -1036,6 +1037,10 @@ function App() {
               </div>
             )}
           </div>
+        )}
+
+        {currentPath === '/' && !showAbout && !showFareIntelligence && !showSurgeTracker && !showAdmin && (
+          <AdSlot slot={import.meta.env.VITE_ADSENSE_SLOT_MAIN} format="auto" />
         )}
 
         {currentPath === '/' && !showAbout && !showFareIntelligence && !showSurgeTracker && !showAdmin && (
