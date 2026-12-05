@@ -994,14 +994,29 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                             <CheckCircle2 size={10} className="text-emerald-400" /> Verified Direct
                           </span>
                         )}
-                        {p.rate_card_verified_at && (
-                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border flex items-center gap-0.5 ${
+                        {p.rate_card_verified_at ? (
+                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border flex items-center gap-1 ${
                             p.is_verified
                               ? 'bg-emerald-950 text-emerald-400 border-emerald-500/40'
-                              : 'bg-zinc-800 text-zinc-400 border-zinc-700'
+                              : 'bg-zinc-800 text-zinc-300 border-zinc-700'
                           }`}>
-                            {p.is_verified ? '✓ Verified' : '⚠ Unverified'} Rate Card ({p.rate_card_verified_at})
+                            {p.is_verified ? '✓ Verified Tariff' : '⚠ Unverified Model'} (Updated {p.rate_card_verified_at})
                           </span>
+                        ) : (
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold border bg-zinc-800 text-zinc-300 border-zinc-700">
+                            ⚠ Unverified Model Estimate
+                          </span>
+                        )}
+                        {p.source_url && (
+                          <a
+                            href={p.source_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="px-1.5 py-0.5 rounded text-[9px] font-semibold border border-[var(--border-color)] text-[var(--accent-color)] hover:underline"
+                          >
+                            Tariff Source ↗
+                          </a>
                         )}
                         {p.suitabilityLevel && (
                           <span className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold flex items-center gap-0.5 ${
@@ -1049,18 +1064,17 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                     <div className="text-left sm:text-right space-y-0.5">
                       <div className="flex items-center sm:justify-end gap-1.5 flex-wrap">
                         <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                          Estimate
+                          {p.isGovernmentBacked ? 'Govt Tariff Estimate' : 'Modeled Estimate'}
                         </span>
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                          Live: ~{sym}{realtimeRate}
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                          Est. Typical: ~{sym}{realtimeRate}
                         </span>
                       </div>
                       <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight whitespace-nowrap">
                         {sym}{liveMin} – {sym}{liveMax}
                       </div>
                       <span className="text-[10px] text-[var(--text-secondary)] font-medium block">
-                        {p.surgeMultiplier > 1.0 ? `Surge ${p.surgeMultiplier}x applied` : 'Standard rate card band'}
+                        {p.surgeMultiplier > 1.0 ? `Est. ${p.surgeMultiplier}x demand · Excl. tolls & wait fees` : 'Rate card band · Excl. tolls & wait fees'}
                       </span>
                     </div>
 
@@ -1240,7 +1254,7 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                   <div className="flex justify-between items-center text-[9px] font-bold text-[var(--text-secondary)] px-0.5">
                     <span>Low: {sym}{liveMin}</span>
                     <span className="text-[10px] font-medium text-[var(--text-secondary)]/90">
-                      Real-time live rate: <strong className="text-emerald-400">{sym}{realtimeRate}</strong> ({p.surgeMultiplier}x surge demand)
+                      Modeled midpoint: <strong className="text-indigo-400">{sym}{realtimeRate}</strong> ({p.surgeMultiplier}x demand factor)
                     </span>
                     <span>High: {sym}{liveMax}</span>
                   </div>

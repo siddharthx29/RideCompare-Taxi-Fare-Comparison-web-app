@@ -48,7 +48,13 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
         </p>
       </section>
       <section className="space-y-1.5">
-        <h2 className="text-base font-bold text-[var(--text-primary)]">4. Contact</h2>
+        <h2 className="text-base font-bold text-[var(--text-primary)]">4. Digital Personal Data Protection (DPDP) Act Principles</h2>
+        <p>
+          In line with India&apos;s Digital Personal Data Protection (DPDP) Act principles, RideCompare.world processes only the minimum location inputs needed for fare estimation transiently, never sells personal movement history, and honors data access or deletion requests via email.
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">5. Contact</h2>
         <p>
           For privacy requests or data questions, email{' '}
           <a href="mailto:support@ridecompare.world" className="text-[var(--accent-color)] hover:underline">
@@ -189,3 +195,106 @@ export const ContactPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
     </article>
   );
 };
+
+export const MethodologyPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
+  <article className="glass-panel rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto space-y-5 animate-fade-in">
+    <button
+      type="button"
+      onClick={() => onNavigate('/')}
+      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-color)] hover:underline cursor-pointer"
+    >
+      <ArrowLeft size={14} /> Back to Fare Comparison
+    </button>
+    <div className="space-y-1">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-color)]">
+        <FileText size={13} /> Fare Estimation Methodology
+      </span>
+      <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+        How RideCompare Calculates Fare Estimates
+      </h1>
+      <p className="text-xs text-[var(--text-secondary)]">Last updated: December 5, 2026</p>
+    </div>
+
+    <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">1. Road Distance &amp; Urban Travel Time</h2>
+        <p>
+          When you select pickup and destination coordinates, RideCompare queries Project OSRM for road driving distance and baseline duration. For intra-city trips under 25 km, an urban traffic speed floor (26 km/h) is applied so time-based fare components reflect realistic city congestion rather than empty highway speeds.
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">2. Statutory Rate Card Formula</h2>
+        <p>
+          Each ride tier is modeled using published base fares, free-kilometer slabs, per-kilometer and per-minute rates, booking fees, minimum fares, night-hour multipliers (11 PM – 5 AM), and applicable GST/taxes:
+        </p>
+        <p className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-3 font-mono text-xs text-[var(--text-primary)]">
+          Estimated Fare = max(Min Fare, Base + PerKm × BillableKm + PerMin × Minutes + BookingFee) × DemandMultiplier × (1 + Tax)
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">3. Metered Tariffs vs. Dynamic App Models</h2>
+        <p>
+          Official government-regulated meters and zero-commission open-network tariffs (such as Mumbai Kaali Peeli, Delhi Metered Auto, Kerala Savari, and GoaMiles) are modeled without aggregator surge multipliers. Private app-based rides (Uber, Ola, Rapido, inDrive) include time-of-day demand bands capped at regional legal limits (e.g. 1.5x in Maharashtra, 2.0x in Karnataka).
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">4. What Is Excluded</h2>
+        <p>
+          Unless stated otherwise, estimates exclude highway/FASTag tolls, airport entry or parking surcharges, waiting-time penalties, and sudden weather or event-driven surge spikes. Always verify the final price inside the booking app before confirming your ride.
+        </p>
+      </section>
+    </div>
+  </article>
+);
+
+export const DataSourcesPage: React.FC<LegalPageProps> = ({ onNavigate }) => (
+  <article className="glass-panel rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto space-y-5 animate-fade-in">
+    <button
+      type="button"
+      onClick={() => onNavigate('/')}
+      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-color)] hover:underline cursor-pointer"
+    >
+      <ArrowLeft size={14} /> Back to Fare Comparison
+    </button>
+    <div className="space-y-1">
+      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--accent-color)]">
+        <ShieldCheck size={13} /> Data Sources &amp; Disclaimer
+      </span>
+      <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+        Data Sources, Verification &amp; Disclaimer
+      </h1>
+      <p className="text-xs text-[var(--text-secondary)]">Last updated: December 5, 2026</p>
+    </div>
+
+    <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">1. Official &amp; Public Data Sources</h2>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>Government &amp; Statutory Tariffs:</strong> Published auto and taxi fare notifications from Karnataka Transport Department, Kerala Motor Vehicles Department (MVD / Kerala Savari), Maharashtra Transport (Mumbai Auto &amp; Kaali Peeli), Delhi Transport Department, and GoaMiles / GTDC tariff schedules.</li>
+          <li><strong>Mapping &amp; Routing:</strong> OpenStreetMap contributors (geocoding via Nominatim/Photon) and Project OSRM (road distance and routing geometry).</li>
+          <li><strong>Private Aggregator Models:</strong> Publicly referenced city fare structures for Uber, Ola, Rapido, inDrive, Bolt, Lyft, Grab, and Careem. Where official live API quotes are unavailable, cards are explicitly labeled <strong>Unverified Model</strong> with their last review date.</li>
+        </ul>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">2. Zero Scraping &amp; Non-Affiliation</h2>
+        <p>
+          RideCompare does not scrape private ride-hailing apps or use unauthorized APIs. RideCompare is an independent fare estimation tool and is not affiliated with, endorsed by, or partnered with Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, Bolt, Lyft, Grab, or Careem.
+        </p>
+      </section>
+      <section className="space-y-1.5">
+        <h2 className="text-base font-bold text-[var(--text-primary)]">3. Update Frequency &amp; Reporting Errors</h2>
+        <p>
+          Rate cards are reviewed periodically when state governments revise meter tariffs or aggregator base slabs change. Every result card displays its last verification date. Spot an outdated fare? Use the inline edit button on any fare card or contact us at{' '}
+          <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }} className="text-[var(--accent-color)] hover:underline">
+            /contact
+          </a>{' '}
+          or{' '}
+          <a href="mailto:support@ridecompare.world" className="text-[var(--accent-color)] hover:underline">
+            support@ridecompare.world
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+);

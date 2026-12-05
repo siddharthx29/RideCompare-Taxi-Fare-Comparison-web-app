@@ -5,7 +5,7 @@ import { MapView } from './components/MapView';
 import { RideComparison } from './components/RideComparison';
 import { About } from './components/About';
 import { AppleCarBackdrop } from './components/AppleCarBackdrop';
-import { PrivacyPolicyPage, TermsPage, ContactPage } from './components/LegalPages';
+import { PrivacyPolicyPage, TermsPage, ContactPage, MethodologyPage, DataSourcesPage } from './components/LegalPages';
 import { RoutesIndexPage, RouteDetailPage, BlogIndexPage, BlogPostPage, ProgrammaticLandingPage } from './components/SeoPages';
 import { findProgrammaticPage, findRouteBySlug, findPostBySlug, SEO_ROUTES, SEO_POSTS } from './data/seoData';
 import type { MapSelectionMode } from './components/MapView';
@@ -222,7 +222,16 @@ function App() {
     let description = 'Compare real-time cab, auto, and bike fare estimates, ETAs, and surge caps across Uber, Ola, Rapido, Namma Yatri, inDrive, Bolt, and Grab in India and worldwide.';
     let canonicalPath = currentPath === '/' ? '/' : currentPath;
 
-    if (currentPath === '/privacy-policy') {
+    if (currentPath === '/about') {
+      title = 'About RideCompare — Independent Taxi & Auto Fare Estimator';
+      description = 'Learn how RideCompare estimates Uber, Ola, Rapido, Namma Yatri, GoaMiles, and metered auto fares using statutory rate cards without scraping.';
+    } else if (currentPath === '/methodology') {
+      title = 'Fare Estimation Methodology | RideCompare';
+      description = 'Understand how RideCompare models road distance, urban traffic time, statutory rate cards, surge caps, and exclusions.';
+    } else if (currentPath === '/data-sources') {
+      title = 'Data Sources & Fare Disclaimer | RideCompare';
+      description = 'Official RTO tariff sources, OpenStreetMap & OSRM routing attribution, verification badges, and non-affiliation disclaimer.';
+    } else if (currentPath === '/privacy-policy') {
       title = 'Privacy Policy | RideCompare';
       description = 'Learn how RideCompare handles location lookups, analytics, and advertising cookies.';
     } else if (currentPath === '/terms') {
@@ -472,6 +481,7 @@ function App() {
         isBestValue: s.is_cheapest,
         rate_card_verified_at: s.rate_card_verified_at,
         is_verified: s.is_verified,
+        source_url: s.source_url,
         eligibility: 'DIRECT'
       };
       });
@@ -644,7 +654,13 @@ function App() {
           </div>
         )}
 
-        {currentPath === '/privacy-policy' ? (
+        {currentPath === '/about' ? (
+          <About />
+        ) : currentPath === '/methodology' ? (
+          <MethodologyPage onNavigate={navigateTo} />
+        ) : currentPath === '/data-sources' ? (
+          <DataSourcesPage onNavigate={navigateTo} />
+        ) : currentPath === '/privacy-policy' ? (
           <PrivacyPolicyPage onNavigate={navigateTo} />
         ) : currentPath === '/terms' ? (
           <TermsPage onNavigate={navigateTo} />
@@ -793,12 +809,12 @@ function App() {
                   <div className="space-y-4">
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-color)]">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      {selectedCity === 'Near Me' ? 'Live Fare Check' : `${selectedCity} · Live Fare Check`}
+                      {selectedCity === 'Near Me' ? 'Estimated Fare Check' : `${selectedCity} · Estimated Fare Check`}
                     </span>
-                    <h2 className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.04]">
-                      See the real fare<br />
+                    <h1 className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.04]">
+                      Compare estimated fares<br />
                       <span className="text-[var(--accent-color)]">before you book.</span>
-                    </h2>
+                    </h1>
                     <p className="text-sm font-medium text-[var(--text-secondary)] leading-relaxed max-w-[460px]">
                       Check Uber, Ola, Rapido, Namma Yatri, and local metered autos side by side—tuned to your city’s actual tariff rules.
                     </p>
@@ -1143,6 +1159,15 @@ function App() {
             </a>
             <a href="/blog/how-surge-pricing-works" onClick={(e) => { e.preventDefault(); navigateTo('/blog/how-surge-pricing-works'); }} className="hover:text-[var(--accent-color)]">
               How Surge Pricing Works
+            </a>
+            <a href="/about" onClick={(e) => { e.preventDefault(); navigateTo('/about'); }} className="hover:text-[var(--accent-color)]">
+              About
+            </a>
+            <a href="/methodology" onClick={(e) => { e.preventDefault(); navigateTo('/methodology'); }} className="hover:text-[var(--accent-color)]">
+              Methodology
+            </a>
+            <a href="/data-sources" onClick={(e) => { e.preventDefault(); navigateTo('/data-sources'); }} className="hover:text-[var(--accent-color)]">
+              Data Sources
             </a>
             <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); navigateTo('/privacy-policy'); }} className="hover:text-[var(--accent-color)]">
               Privacy Policy

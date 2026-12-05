@@ -40,6 +40,7 @@ export interface SeoRoute {
   origin: string;
   destination: string;
   region: string;
+  currencySymbol?: string;
   distanceKm: number;
   durationMins: number;
   cheapestService: string;

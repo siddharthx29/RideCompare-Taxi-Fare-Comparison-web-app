@@ -193,7 +193,7 @@ export function RouteDetailPage({ slug, onNavigate }: SeoNavigationProps & { slu
                   <td className="py-3 pr-4 font-bold text-[var(--text-primary)]">{svc.provider}</td>
                   <td className="py-3 pr-4 text-[var(--text-secondary)]">{svc.category}</td>
                   <td className="py-3 pr-4 font-bold text-[var(--accent-color)]">
-                    ₹{svc.minFare.toLocaleString('en-IN')} – ₹{svc.maxFare.toLocaleString('en-IN')}
+                    {route.currencySymbol || '₹'}{svc.minFare.toLocaleString('en-IN')} – {route.currencySymbol || '₹'}{svc.maxFare.toLocaleString('en-IN')}
                   </td>
                   <td className="py-3 text-[var(--text-secondary)]">{svc.notes}</td>
                 </tr>
@@ -345,7 +345,7 @@ export function BlogPostPage({ slug, onNavigate }: SeoNavigationProps & { slug: 
         >
           <ArrowLeft size={14} /> All Guides
         </button>
-        <span>{post.category} · {post.readTimeMins} min read · Updated {post.updatedAt}</span>
+        <span>{post.category} · By RideCompare Editorial Team · {post.readTimeMins} min read · Updated {post.updatedAt}</span>
       </div>
 
       <header className="glass-panel rounded-2xl p-6 md:p-8">

@@ -39,13 +39,12 @@ export function About() {
       </div>
 
       <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 md:p-6">
-        <h2 className="text-base font-bold">Designed and developed in Goa</h2>
+        <h2 className="text-base font-bold">Designed and developed in Goa, India</h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-          RideCompare is made by a developer from Goa, India, with the goal of making taxi fare comparisons easier,
-          more transparent, and accessible around the world.
+          RideCompare is an independent web utility built in Goa, India, to make taxi and auto-rickshaw fare comparisons easier and more transparent. Prices are estimated using published RTO/state tariff cards and modeled aggregator rate structures—not scraped live quotes—and are reviewed whenever local tariffs change.
         </p>
         <p className="mt-3 text-xs text-[var(--text-secondary)]">
-          Provider availability and prices vary by city and region. Always confirm the final fare in the relevant provider app.
+          Disclaimer: RideCompare is not affiliated with Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, Bolt, or Grab. Provider availability and final trip fares vary by city, live demand, tolls, and waiting time. Always confirm the final price in the provider app before booking.
         </p>
       </section>
     </div>

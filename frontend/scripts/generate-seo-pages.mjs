@@ -336,6 +336,14 @@ function renderShell({ title, description, canonicalPath, jsonLd, bodyHtml }) {
       ${bodyHtml}
     </main>
     <footer>
+      <p style="margin-bottom:8px;">
+        <a href="/about">About</a> &middot;
+        <a href="/methodology">Methodology</a> &middot;
+        <a href="/data-sources">Data Sources</a> &middot;
+        <a href="/privacy-policy">Privacy Policy</a> &middot;
+        <a href="/terms">Terms of Service</a> &middot;
+        <a href="/contact">Contact</a>
+      </p>
       <p>RideCompare — Prices shown are estimates based on statutory rate cards and historical demand. Actual fare is shown in the provider app.</p>
     </footer>
   </body>
@@ -532,7 +540,7 @@ for (const route of routes) {
               <tr>
                 <td><strong>${escapeHtml(s.provider)}</strong></td>
                 <td>${escapeHtml(s.category)}</td>
-                <td class="price">&#8377;${s.minFare.toLocaleString('en-IN')} &ndash; &#8377;${s.maxFare.toLocaleString('en-IN')}</td>
+                <td class="price">${escapeHtml(route.currencySymbol || '₹')}${s.minFare.toLocaleString('en-IN')} &ndash; ${escapeHtml(route.currencySymbol || '₹')}${s.maxFare.toLocaleString('en-IN')}</td>
                 <td>${escapeHtml(s.notes)}</td>
               </tr>
             `).join('')}
@@ -644,7 +652,7 @@ for (const post of posts) {
       }
     ],
     bodyHtml: `
-      <span class="badge">${escapeHtml(post.category)} · ${post.readTimeMins} min read · Updated ${escapeHtml(post.updatedAt)}</span>
+      <span class="badge">${escapeHtml(post.category)} · By RideCompare Editorial Team · ${post.readTimeMins} min read · Updated ${escapeHtml(post.updatedAt)}</span>
       <h1>${escapeHtml(post.title)}</h1>
       <p>${escapeHtml(post.excerpt)}</p>
       <div class="card">
@@ -673,6 +681,58 @@ for (const post of posts) {
 
 // 5. Generate AdSense-required static legal & contact pages
 const staticLegalPages = [
+  {
+    slug: 'about',
+    title: 'About RideCompare — Independent Taxi & Auto Fare Estimator',
+    description: 'Learn how RideCompare estimates Uber, Ola, Rapido, Namma Yatri, GoaMiles, and metered auto fares using statutory rate cards without scraping.',
+    bodyHtml: `
+      <span class="badge">About RideCompare</span>
+      <h1>Transparent Fare Comparison for Indian &amp; Global Commuters</h1>
+      <div class="card">
+        <h2>Our Mission</h2>
+        <p>RideCompare is an independent fare estimation utility built in Goa, India, to help commuters compare transparent, tariff-verified taxi, cab, and auto-rickshaw fare estimates without scraping or dark patterns.</p>
+        <h2>Non-Affiliation Disclaimer</h2>
+        <p>RideCompare is not affiliated with, endorsed by, or partnered with Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, Bolt, Lyft, Grab, or Careem.</p>
+        <p><a class="cta" href="/methodology">Read Our Estimation Methodology &rarr;</a></p>
+      </div>
+    `
+  },
+  {
+    slug: 'methodology',
+    title: 'Fare Estimation Methodology — RideCompare.world',
+    description: 'How RideCompare calculates taxi and auto fare estimates using OSRM road routing, statutory RTO rate cards, urban traffic speeds, and legal surge caps.',
+    bodyHtml: `
+      <span class="badge">Methodology</span>
+      <h1>How RideCompare Calculates Fare Estimates</h1>
+      <p>Last updated: December 5, 2026</p>
+      <div class="card">
+        <h2>1. Road Distance &amp; Urban Traffic Time</h2>
+        <p>We query Project OSRM for road driving distance and baseline duration, applying a 26 km/h urban traffic floor on intra-city trips under 25 km so time charges reflect real congestion.</p>
+        <h2>2. Statutory Rate Card Formula</h2>
+        <p>Estimates combine published base fares, free-km slabs, per-km and per-minute rates, booking fees, night multipliers (11 PM – 5 AM), taxes, and regional surge caps. Government-regulated meters and open-network tariffs (Mumbai Kaali Peeli, Delhi Metered Auto, Kerala Savari, GoaMiles) are modeled without aggregator surge multipliers.</p>
+        <h2>3. Exclusions</h2>
+        <p>Unless noted, estimates exclude highway/FASTag tolls, airport entry/parking fees, waiting charges, and live weather surge spikes. Always verify the final fare inside the booking app.</p>
+      </div>
+    `
+  },
+  {
+    slug: 'data-sources',
+    title: 'Data Sources & Disclaimer — RideCompare.world',
+    description: 'Official RTO tariff references, OpenStreetMap & OSRM attribution, verification badges, and how to report outdated fares.',
+    bodyHtml: `
+      <span class="badge">Data Sources &amp; Disclaimer</span>
+      <h1>Data Sources, Verification &amp; Disclaimer</h1>
+      <p>Last updated: December 5, 2026</p>
+      <div class="card">
+        <h2>1. Tariff &amp; Mapping Sources</h2>
+        <p>Official auto and taxi tariff notifications from Karnataka Transport Department, Kerala MVD (Kerala Savari), Maharashtra Transport (Mumbai Auto &amp; Kaali Peeli), Delhi Transport Department, and GoaMiles / GTDC, alongside OpenStreetMap geocoding and Project OSRM routing.</p>
+        <h2>2. Verified vs. Unverified Labels</h2>
+        <p>Tariffs backed by published government gazettes or official rate schedules are marked <strong>Verified Tariff</strong> with their review date. Modeled private aggregator estimates are marked <strong>Unverified Model</strong> and are never labeled as live quotes.</p>
+        <h2>3. Report Inaccurate Fares</h2>
+        <p>Spot an outdated tariff? Report it via <a href="/contact">Contact Us</a> or email <a href="mailto:support@ridecompare.world">support@ridecompare.world</a>.</p>
+      </div>
+    `
+  },
   {
     slug: 'privacy-policy',
     title: 'Privacy Policy — RideCompare.world',
@@ -743,6 +803,9 @@ const urls = [
   { loc: `${siteUrl}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
   { loc: `${siteUrl}/routes`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
   { loc: `${siteUrl}/blog`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+  { loc: `${siteUrl}/about`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
+  { loc: `${siteUrl}/methodology`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
+  { loc: `${siteUrl}/data-sources`, lastmod: today, changefreq: 'monthly', priority: '0.7' },
   { loc: `${siteUrl}/privacy-policy`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: `${siteUrl}/terms`, lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: `${siteUrl}/contact`, lastmod: today, changefreq: 'monthly', priority: '0.6' },

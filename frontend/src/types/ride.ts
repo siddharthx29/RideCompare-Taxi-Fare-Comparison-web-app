@@ -38,6 +38,7 @@ export interface RideProviderDetails {
   current_surge?: number;
   rate_card_verified_at?: string;
   is_verified?: boolean;
+  source_url?: string;
   deeplink?: string;
   legal_surge_cap?: number;
 
