@@ -114,6 +114,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/ridecompare.world/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow RideCompare on Instagram"
+            title="@ridecompare.world on Instagram"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-border)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-pink-500/50 hover:text-pink-400 transition-colors"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 text-pink-400">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span className="hidden sm:inline">@ridecompare.world</span>
+          </a>
+
           {/* Toggle View button for mobile/tablet */}
           <button
             onClick={() => {

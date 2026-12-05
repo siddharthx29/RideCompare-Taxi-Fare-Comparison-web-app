@@ -1188,7 +1188,17 @@ function App() {
             <a href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('/contact'); }} className="hover:text-[var(--accent-color)]">
               Contact Us
             </a>
-            <a href="https://www.instagram.com/ridecompare.world/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-color)]">
+            <a
+              href="https://www.instagram.com/ridecompare.world/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--glass-border)] bg-[var(--bg-secondary)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-primary)] hover:border-pink-500/50 hover:text-pink-400 transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 text-pink-400">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
               Instagram (@ridecompare.world)
             </a>
           </div>
