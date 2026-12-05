@@ -468,10 +468,10 @@ function App() {
         legal_surge_cap: s.legal_surge_cap,
         costPerKm: Math.round(s.low / Math.max(1, data.distance_km)),
         costPerMin: Math.round(s.low / Math.max(1, data.duration_min)),
-        baseFare: 0,
-        distanceFare: 0,
-        durationFare: 0,
-        platformFee: 0,
+        baseFare: s.breakdown?.base_fare ?? 0,
+        distanceFare: s.breakdown?.distance_charge ?? 0,
+        durationFare: s.breakdown?.time_charge ?? 0,
+        platformFee: s.breakdown?.platform_fee ?? 0,
         tollEstimate: 0,
         appDeepLink: s.deeplink,
         deeplink: s.deeplink,
@@ -483,6 +483,9 @@ function App() {
         rate_card_verified_at: s.rate_card_verified_at,
         is_verified: s.is_verified,
         source_url: s.source_url,
+        confidence: s.confidence,
+        pricing_type: s.pricing_type,
+        breakdown: s.breakdown,
         eligibility: 'DIRECT'
       };
       });

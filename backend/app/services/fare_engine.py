@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 import httpx
 
 from backend.app.models.db_models import RateCard, CoverageRegion
+from backend.app.services.providers import provider_pricing_engine
 
 logger = logging.getLogger(__name__)
 
@@ -109,10 +110,6 @@ async def get_route_distance_and_duration(
                     if routes:
                         dist_km = round(routes[0]["distance"] / 1000.0, 2)
                         dur_min = round(routes[0]["duration"] / 60.0, 1)
-                        # OSRM uses free-flow speed limits; apply realistic urban traffic floor for intra-city trips
-                        if dist_km <= 25.0:
-                            urban_floor = round((dist_km / 32.0) * 60.0, 1)
-                            dur_min = max(dur_min, urban_floor)
                         _ROUTE_CACHE[cache_key] = (dist_km, dur_min, now)
                         return dist_km, dur_min
         except Exception as err:
@@ -351,33 +348,16 @@ def get_service_estimates(
     results: List[Dict[str, Any]] = []
 
     for card in cards:
-        svc_lower = (card.service or "").lower()
-        rt_lower = (card.ride_type or "").lower()
-        # Metered / government-tariff services do not surge like dynamic aggregators
-        if svc_lower in ("localtaxi", "kerala savari", "goamiles") or "hala taxi" in rt_lower:
-            eff_low = 1.0
-            eff_high = 1.08
-            eff_current = 1.0
-            eff_period = "Metered Tariff"
-        elif "namma yatri" in svc_lower:
-            eff_low = surge_low
-            eff_high = round(min(surge_high, 1.2), 2)
-            eff_current = round(min(surge_current, 1.12), 2)
-            eff_period = period_name
-        else:
-            eff_low = surge_low
-            eff_high = surge_high
-            eff_current = surge_current
-            eff_period = period_name
-
-        fare_low = compute_fare_from_rate_card(card, distance_km, duration_min, eff_low, is_night)
-        fare_high = compute_fare_from_rate_card(card, distance_km, duration_min, eff_high, is_night)
-        fare_current = compute_fare_from_rate_card(card, distance_km, duration_min, eff_current, is_night)
-
-        # Guarantee high is at least equal to low and current sits within [low, high]
-        if fare_high < fare_low:
-            fare_high = fare_low
-        fare_current = max(fare_low, min(fare_high, fare_current))
+        est = provider_pricing_engine.estimate_card(
+            card=card,
+            distance_km=distance_km,
+            duration_min=duration_min,
+            surge_low=surge_low,
+            surge_high=surge_high,
+            surge_current=surge_current,
+            period_name=period_name,
+            is_night=is_night,
+        )
 
         deep_link, web_link = generate_deep_link(
             card.service, pickup_lat, pickup_lng, drop_lat, drop_lng, pickup_name, drop_name
@@ -390,10 +370,10 @@ def get_service_estimates(
             "service": card.service,
             "ride_type": card.ride_type,
             "vehicle_category": card.vehicle_category,
-            "low": round(fare_low),
-            "high": round(fare_high),
-            "realtime_rate": round(fare_current),
-            "current_surge": eff_current,
+            "low": round(est.fare_low),
+            "high": round(est.fare_high),
+            "realtime_rate": round(est.fare_current),
+            "current_surge": est.surge_current,
             "currency": card.currency,
             "currency_symbol": card.currency_symbol or "₹",
             "deeplink": deep_link,
@@ -401,9 +381,12 @@ def get_service_estimates(
             "rate_card_verified_at": card.last_verified_date or "2026-01-01",
             "is_verified": bool(card.is_verified),
             "source_url": card.source_url or "",
-            "surge_period": eff_period,
-            "surge_low": eff_low,
-            "surge_high": eff_high,
+            "confidence": est.confidence,
+            "pricing_type": est.pricing_type,
+            "breakdown": est.breakdown.to_dict(),
+            "surge_period": est.surge_period,
+            "surge_low": est.surge_low,
+            "surge_high": est.surge_high,
             "legal_surge_cap": legal_cap,
             "eta_minutes": eta,
             "is_cheapest": False,

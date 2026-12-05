@@ -1007,6 +1007,17 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                             ⚠ Unverified Model Estimate
                           </span>
                         )}
+                        {p.confidence && (
+                          <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${
+                            p.confidence === 'HIGH'
+                              ? 'bg-emerald-950 text-emerald-300 border-emerald-500/40'
+                              : p.confidence === 'MEDIUM'
+                                ? 'bg-indigo-950 text-indigo-300 border-indigo-500/40'
+                                : 'bg-amber-950/70 text-amber-300 border-amber-500/40'
+                          }`}>
+                            {p.confidence} Confidence
+                          </span>
+                        )}
                         {p.source_url && (
                           <a
                             href={p.source_url}
@@ -1258,6 +1269,21 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                     </span>
                     <span>High: {sym}{liveMax}</span>
                   </div>
+                  {p.breakdown && (
+                    <div className="mt-2 pt-2 border-t border-[var(--border-color)] flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-[var(--text-secondary)]">
+                      <span>Base: <strong className="text-[var(--text-primary)]">{sym}{p.breakdown.base_fare}</strong></span>
+                      <span>Distance: <strong className="text-[var(--text-primary)]">{sym}{p.breakdown.distance_charge}</strong></span>
+                      {p.breakdown.time_charge > 0 && (
+                        <span>Time: <strong className="text-[var(--text-primary)]">{sym}{p.breakdown.time_charge}</strong></span>
+                      )}
+                      {p.breakdown.platform_fee > 0 && (
+                        <span>Platform fee: <strong className="text-[var(--text-primary)]">{sym}{p.breakdown.platform_fee}</strong></span>
+                      )}
+                      {p.breakdown.tax > 0 && (
+                        <span>Tax: <strong className="text-[var(--text-primary)]">{sym}{p.breakdown.tax}</strong></span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Price context */}

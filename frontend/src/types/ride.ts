@@ -39,6 +39,17 @@ export interface RideProviderDetails {
   rate_card_verified_at?: string;
   is_verified?: boolean;
   source_url?: string;
+  confidence?: 'HIGH' | 'MEDIUM' | 'LOW';
+  pricing_type?: 'LIVE_API' | 'METERED' | 'ESTIMATED';
+  breakdown?: {
+    base_fare: number;
+    distance_charge: number;
+    time_charge: number;
+    platform_fee: number;
+    tax: number;
+    surge_multiplier: number;
+    min_fare_applied: boolean;
+  };
   deeplink?: string;
   legal_surge_cap?: number;
 
