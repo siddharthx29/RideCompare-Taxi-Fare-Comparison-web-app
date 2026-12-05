@@ -405,11 +405,26 @@ def get_service_estimates(
             "is_fastest": False
         })
 
-    # Sort cheapest first by live estimated fare (realtime_rate), then low/high
-    results.sort(key=lambda x: (x["realtime_rate"], x["low"], x["high"]))
+    # Sort from smallest vehicle to largest, and ascending by price within each tier
+    def _vehicle_size_rank(item: Dict[str, Any]) -> int:
+        cat = f"{item.get('vehicle_category', '')} {item.get('ride_type', '')}".lower()
+        if "bike" in cat or "moto" in cat or "scooter" in cat:
+            return 0
+        if "auto" in cat:
+            return 1
+        if "xl" in cat or "suv" in cat:
+            return 4
+        if "premium" in cat or "sedan" in cat or "premier" in cat or "comfort" in cat:
+            return 3
+        if "robotaxi" in cat:
+            return 5
+        return 2  # Economy / Mini / Go / standard Cab
+
+    results.sort(key=lambda x: (_vehicle_size_rank(x), x["realtime_rate"], x["low"], x["high"]))
 
     if results:
-        results[0]["is_cheapest"] = True
+        cheapest_item = min(results, key=lambda x: (x["realtime_rate"], x["low"], x["high"]))
+        cheapest_item["is_cheapest"] = True
         fastest_item = min(results, key=lambda x: x["eta_minutes"])
         fastest_item["is_fastest"] = True
 

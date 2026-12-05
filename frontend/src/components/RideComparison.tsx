@@ -57,7 +57,7 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
     : providers.filter(p => p.eligibility === 'PARTIAL');
 
   const [expandedProvider, setExpandedProvider] = useState<string | null>(null);
-  const [sortBy, setSortBy] = useState<'recommended' | 'category' | 'price' | 'eta'>('recommended');
+  const [sortBy, setSortBy] = useState<'recommended' | 'category' | 'price' | 'eta'>('category');
   const [vehicleFilter, setVehicleFilter] = useState<'ALL' | 'CAB' | 'AUTO' | 'BIKE' | 'ROBOTAXI'>('ALL');
   const [nowTimestamp, setNowTimestamp] = useState(0);
   const [showAuditDrawer, setShowAuditDrawer] = useState(true);
@@ -147,8 +147,16 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
         ? Number(provider.estimatedFare)
         : Number(provider.predictedFare || Number.POSITIVE_INFINITY);
     if (sortBy === 'category') {
-      const rank: Record<string, number> = { BIKE: 0, AUTO: 1, CAB: 2, ROBOTAXI: 3 };
-      const diff = (rank[getVehicleCategory(a)] ?? 9) - (rank[getVehicleCategory(b)] ?? 9);
+      const sizeRank = (p: RideProviderDetails) => {
+        const text = `${p.vehicleType} ${p.provider}`.toLowerCase();
+        if (text.includes('bike') || text.includes('moto') || text.includes('scooter')) return 0;
+        if (text.includes('auto')) return 1;
+        if (text.includes('xl') || text.includes('suv')) return 4;
+        if (text.includes('premium') || text.includes('sedan') || text.includes('premier') || text.includes('comfort')) return 3;
+        if (text.includes('robotaxi')) return 5;
+        return 2;
+      };
+      const diff = sizeRank(a) - sizeRank(b);
       return diff !== 0 ? diff : fareForSort(a) - fareForSort(b);
     }
     if (sortBy === 'recommended') {
