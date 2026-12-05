@@ -111,7 +111,7 @@ async def get_route_distance_and_duration(
                         dur_min = round(routes[0]["duration"] / 60.0, 1)
                         # OSRM uses free-flow speed limits; apply realistic urban traffic floor for intra-city trips
                         if dist_km <= 25.0:
-                            urban_floor = round((dist_km / 26.0) * 60.0, 1)
+                            urban_floor = round((dist_km / 32.0) * 60.0, 1)
                             dur_min = max(dur_min, urban_floor)
                         _ROUTE_CACHE[cache_key] = (dist_km, dur_min, now)
                         return dist_km, dur_min
