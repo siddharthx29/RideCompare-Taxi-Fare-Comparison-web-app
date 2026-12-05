@@ -279,7 +279,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Namma Yatri", "ride_type": "Namma Yatri Cab", "vehicle_category": "Cab",
-        "base_fare": 50.0, "per_km": 14.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 50.0, "free_km": 2.0,
+        "base_fare": 55.0, "per_km": 15.0, "per_min": 0.5, "booking_fee": 0.0, "min_fare": 55.0, "free_km": 2.0,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://nammayatri.in/open-tariffs",
         "last_verified_date": "2026-02-15", "is_verified": True
@@ -304,7 +304,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Uber", "ride_type": "Uber Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
+        "base_fare": 28.0, "per_km": 13.0, "per_min": 0.5, "booking_fee": 3.0, "min_fare": 32.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.uber.com/in/en/ride/",
         "last_verified_date": "2026-01-10", "is_verified": False
@@ -320,7 +320,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Bengaluru", "state": "Karnataka", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 28.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 4.0, "min_fare": 32.0, "free_km": 1.5,
+        "base_fare": 28.0, "per_km": 13.0, "per_min": 0.5, "booking_fee": 3.0, "min_fare": 32.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
@@ -508,7 +508,7 @@ RATE_CARDS_DATA = [
     {
         "city": "Mumbai", "state": "Maharashtra", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
-        "base_fare": 23.0, "per_km": 15.0, "per_min": 1.0, "booking_fee": 3.0, "min_fare": 28.0, "free_km": 1.5,
+        "base_fare": 23.0, "per_km": 15.0, "per_min": 0.3, "booking_fee": 3.0, "min_fare": 28.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-01-15", "is_verified": False
