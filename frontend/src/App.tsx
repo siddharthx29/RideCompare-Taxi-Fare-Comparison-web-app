@@ -1188,6 +1188,9 @@ function App() {
             <a href="/contact" onClick={(e) => { e.preventDefault(); navigateTo('/contact'); }} className="hover:text-[var(--accent-color)]">
               Contact Us
             </a>
+            <a href="https://www.instagram.com/ridecompare.world/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-color)]">
+              Instagram (@ridecompare.world)
+            </a>
           </div>
           <p className="text-[11px] font-semibold text-[var(--text-primary)] flex items-center justify-center gap-1.5">
             <span>ℹ️</span> Real-time Fare Comparison Notice

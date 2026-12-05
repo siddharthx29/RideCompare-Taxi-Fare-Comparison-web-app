@@ -144,6 +144,17 @@ export const ContactPage: React.FC<LegalPageProps> = ({ onNavigate }) => {
             support@ridecompare.world
           </a>
         </p>
+        <p className="text-[var(--text-secondary)]">
+          Instagram:{' '}
+          <a
+            href="https://www.instagram.com/ridecompare.world/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent-color)] hover:underline"
+          >
+            @ridecompare.world
+          </a>
+        </p>
       </div>
 
       <form
