@@ -227,6 +227,45 @@ class TestV3PricingValidation(unittest.TestCase):
             self.assertLessEqual(est.fare_low, est.fare_current, msg=name)
             self.assertLessEqual(est.fare_current, est.fare_high, msg=name)
 
+    def test_kochi_rapido_android_morning_peak_screenshot(self):
+        """Validates 10:19 AM morning peak Rapido Android screenshot (Bike 226, Auto 399, Cab Eco 403, Cab Prem 418)."""
+        targets = {
+            "Rapido Bike": 226.0,
+            "Rapido Auto": 399.0,
+            "Rapido Cab Economy": 403.0,
+            "Rapido Cab Premium": 418.0,
+        }
+        # 12.3 km at 19 km/h morning peak urban speed -> 38.8 min
+        peak_dur = round((12.3 / 19.0) * 60.0, 1)
+        for item in self.KOCHI_RAPIDO_CARDS:
+            rt = item["ride_type"]
+            if rt not in targets:
+                continue
+            card = _card(
+                service="Rapido",
+                ride_type=rt,
+                vehicle_category=item["vehicle_category"],
+                base_fare=item["base_fare"],
+                per_km=item["per_km"],
+                per_min=item["per_min"],
+                booking_fee=item["booking_fee"],
+                min_fare=item["min_fare"],
+                free_km=item["free_km"],
+                tax_pct=item["tax_pct"],
+            )
+            est = provider_pricing_engine.estimate_card(
+                card=card,
+                distance_km=12.3,
+                duration_min=peak_dur,
+                surge_low=1.0,
+                surge_high=1.32,
+                surge_current=1.23,
+                period_name="Morning Peak",
+                is_night=False,
+            )
+            ape = abs(est.fare_current - targets[rt]) / targets[rt] * 100.0
+            self.assertLess(ape, 6.0, msg=f"{rt}: got {est.fare_current} vs {targets[rt]}")
+
     def test_standardized_pricing_labels(self):
         self.assertEqual(
             resolve_pricing_label("LIVE_API", "HIGH", has_live_quote=True),

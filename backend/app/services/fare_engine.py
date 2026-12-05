@@ -141,20 +141,20 @@ def calculate_surge_window_with_realtime(
     hour = dt.hour
     minute = dt.minute
     weekday = dt.weekday()
-    is_weekend = weekday >= 5
+    is_sunday = weekday == 6
 
-    # Period classifications with real-time surge curve
+    # Period classifications with real-time surge curve (Saturday is a full commute day in India)
     if 8 <= hour <= 11:
         period = "Morning Peak"
         base_low = 1.0
-        base_high = 1.30 if not is_weekend else 1.15
-        # Dynamic curve peaking around 9:15–10:15 AM
-        peak_factor = 0.70 if hour in (9, 10) else 0.45
+        base_high = 1.32 if not is_sunday else 1.18
+        # Dynamic curve peaking around 9:00–10:59 AM
+        peak_factor = 0.72 if hour in (9, 10) else 0.45
         current = 1.0 + (base_high - 1.0) * peak_factor
     elif 17 <= hour <= 21:
         period = "Evening Peak"
         base_low = 1.0
-        base_high = 1.35 if not is_weekend else 1.20
+        base_high = 1.38 if not is_sunday else 1.22
         # Dynamic curve peaking around 6:00–8:00 PM
         peak_factor = 0.75 if hour in (18, 19) else 0.45
         current = 1.0 + (base_high - 1.0) * peak_factor
@@ -336,6 +336,13 @@ def get_service_estimates(
     legal_cap = region.legal_surge_cap or 2.0
     surge_low, surge_high, surge_current, period_name = calculate_surge_window_with_realtime(dt, legal_cap=legal_cap)
 
+    # Real-time traffic-aware duration for time_charge (OSRM returns free-flow duration)
+    if distance_km <= 30.0:
+        urban_speed_kmh = 19.0 if period_name in ("Morning Peak", "Evening Peak") else 28.0
+        pricing_duration_min = max(duration_min, round((distance_km / urban_speed_kmh) * 60.0, 1))
+    else:
+        pricing_duration_min = duration_min
+
     cards = db.query(RateCard).filter(
         RateCard.city == region.name,
         RateCard.service.in_(active_service_names)
@@ -354,7 +361,7 @@ def get_service_estimates(
         est = provider_pricing_engine.estimate_card(
             card=card,
             distance_km=distance_km,
-            duration_min=duration_min,
+            duration_min=pricing_duration_min,
             surge_low=surge_low,
             surge_high=surge_high,
             surge_current=surge_current,

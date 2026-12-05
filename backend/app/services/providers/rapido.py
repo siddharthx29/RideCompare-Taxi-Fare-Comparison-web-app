@@ -16,7 +16,15 @@ class RapidoPricingCalculator(BaseProviderCalculator):
         period_name: str,
     ) -> Tuple[float, float, float, str]:
         cat = (getattr(card, "vehicle_category", "") or "").lower()
+        is_peak = period_name in ("Morning Peak", "Evening Peak")
         if cat == "bike":
-            # Bike taxis have lower peak variance than 4-wheeler cabs
+            if is_peak:
+                # Two-wheelers experience stronger solo-commuter demand surge during peak rush
+                bike_current = round(min(max(surge_current * 1.12, 1.32), 1.42), 2)
+                bike_high = round(min(max(surge_high * 1.12, bike_current), 1.48), 2)
+                return surge_low, bike_high, bike_current, period_name
             return surge_low, round(min(surge_high, 1.25), 2), round(min(surge_current, 1.15), 2), period_name
+        if is_peak:
+            capped_current = round(min(surge_current, 1.16), 2)
+            return surge_low, surge_high, capped_current, period_name
         return surge_low, surge_high, surge_current, period_name
