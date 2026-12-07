@@ -813,10 +813,6 @@ function App() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start py-2 md:py-8 animate-fade-in">
                 <div className="md:col-span-6 space-y-6">
                   <div className="space-y-4">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-color)]">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      {selectedCity === 'Near Me' ? 'Estimated Fare Check' : `${selectedCity} · Estimated Fare Check`}
-                    </span>
                     <h1 className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.04]">
                       Compare estimated fares<br />
                       <span className="text-[var(--accent-color)]">before you book.</span>
