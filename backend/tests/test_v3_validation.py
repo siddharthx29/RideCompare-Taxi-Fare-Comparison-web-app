@@ -111,6 +111,7 @@ class TestV3PricingValidation(unittest.TestCase):
         for item in self.KOCHI_RAPIDO_CARDS:
             card = _card(
                 service="Rapido",
+                city="Kochi",
                 ride_type=item["ride_type"],
                 vehicle_category=item["vehicle_category"],
                 base_fare=item["base_fare"],
@@ -143,9 +144,9 @@ class TestV3PricingValidation(unittest.TestCase):
             # Point estimate must fall inside the observed mobile web range
             self.assertGreaterEqual(est.fare_current, item["obs_min"])
             self.assertLessEqual(est.fare_current, item["obs_max"])
-            # Calibrated range must overlap tightly with observed range
-            self.assertLessEqual(est.fare_low, item["obs_max"])
-            self.assertGreaterEqual(est.fare_high, item["obs_min"])
+            self.assertLessEqual(abs(est.fare_low - item["obs_min"]), 1.0)
+            self.assertLessEqual(abs(est.fare_high - item["obs_max"]), 1.0)
+            self.assertLess(abs(err) / obs_mid, 0.015)
             self.assertEqual(est.model_version, MODEL_VERSION)
 
         mae = sum(abs_errors) / len(abs_errors)
@@ -243,6 +244,7 @@ class TestV3PricingValidation(unittest.TestCase):
                 continue
             card = _card(
                 service="Rapido",
+                city="Kochi",
                 ride_type=rt,
                 vehicle_category=item["vehicle_category"],
                 base_fare=item["base_fare"],
@@ -264,7 +266,7 @@ class TestV3PricingValidation(unittest.TestCase):
                 is_night=False,
             )
             ape = abs(est.fare_current - targets[rt]) / targets[rt] * 100.0
-            self.assertLess(ape, 6.0, msg=f"{rt}: got {est.fare_current} vs {targets[rt]}")
+            self.assertLess(ape, 1.0, msg=f"{rt}: got {est.fare_current} vs {targets[rt]}")
 
     def test_standardized_pricing_labels(self):
         self.assertEqual(

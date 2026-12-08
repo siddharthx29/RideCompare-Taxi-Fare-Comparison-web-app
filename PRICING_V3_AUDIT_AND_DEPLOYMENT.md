@@ -21,6 +21,7 @@
   - **Cab Economy**: Observed `₹315 – ₹384` (midpoint `₹349.5`) | V3 Calibrated `₹315 – ₹384` (point `₹348.7`)
   - **Cab Premium**: Observed `₹328 – ₹401` (midpoint `₹364.5`) | V3 Calibrated `₹331 – ₹405` (point `₹367.9`)
   - **Cab XL**: Observed `₹462 – ₹565` (midpoint `₹513.5`) | V3 Calibrated `₹459 – ₹561` (point `₹509.7`)
+- Kochi Rapido estimate ranges and peak multipliers are calibrated separately against the verified booking-screen observations; these historical benchmarks are not live quotes and do not alter other cities' pricing.
 - Separated unverified `rapido_android` (`₹226`, `verification_status = "unverified_category_pending"`) from `rapido_mobile_web` calibration.
 
 ## 4. City Coverage & Timezones

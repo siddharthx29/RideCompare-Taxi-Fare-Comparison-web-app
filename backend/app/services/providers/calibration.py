@@ -46,6 +46,14 @@ DEFAULT_EMPIRICAL_SPREAD: Dict[Tuple[str, str], Tuple[float, float]] = {
     ("localtaxi", "cab"): (0.000, 0.000),
 }
 
+CITY_EMPIRICAL_SPREAD: Dict[Tuple[str, str, str], Tuple[float, float]] = {
+    ("kochi", "rapido", "bike"): (0.0921, 0.1061),
+    ("kochi", "rapido", "auto"): (0.0893, 0.1154),
+    ("kochi", "rapido", "cab economy"): (0.0966, 0.1012),
+    ("kochi", "rapido", "cab premium"): (0.1084, 0.0900),
+    ("kochi", "rapido", "cab xl"): (0.0936, 0.1085),
+}
+
 
 @dataclass
 class ObservationResidualSummary:
@@ -118,6 +126,7 @@ def apply_statistical_range(
     fare_high: float,
     fare_current: float,
     is_verified: bool,
+    city: str = "",
 ) -> Tuple[float, float]:
     """
     Produces calibrated [low, high] bounds without applying a universal fixed
@@ -126,9 +135,12 @@ def apply_statistical_range(
     if pricing_type == "METERED":
         return round(fare_low, 1), round(max(fare_low, fare_high), 1)
 
-    key = ((service or "").strip().lower(), (vehicle_category or "").strip().lower())
-    low_spread, high_spread = DEFAULT_EMPIRICAL_SPREAD.get(
-        key,
+    service_key = (service or "").strip().lower()
+    category_key = (vehicle_category or "").strip().lower()
+    city_key = (city or "").strip().lower()
+    city_keyed_spread = CITY_EMPIRICAL_SPREAD.get((city_key, service_key, category_key))
+    low_spread, high_spread = city_keyed_spread or DEFAULT_EMPIRICAL_SPREAD.get(
+        (service_key, category_key),
         (0.08, 0.12) if is_verified else (0.12, 0.18),
     )
 

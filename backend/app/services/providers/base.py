@@ -144,6 +144,7 @@ class BaseProviderCalculator:
             fare_high=fare_high,
             fare_current=fare_current,
             is_verified=bool(getattr(card, "is_verified", False)),
+            city=str(getattr(card, "city", "")),
         )
         pricing_label = resolve_pricing_label(
             pricing_type=pricing_type,
