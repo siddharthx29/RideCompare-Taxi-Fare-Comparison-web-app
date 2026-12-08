@@ -117,7 +117,7 @@ Send a `PUT /api/admin/rate-cards/{id}` request:
 ```bash
 curl -X PUT "http://127.0.0.1:5000/api/admin/rate-cards/1" \
   -H "Content-Type: application/json" \
-  -H "X-Admin-Key: ridecompare_admin_secret" \
+  -H "X-Admin-Key: $ADMIN_KEY" \
   -d '{
     "base_fare": 55.0,
     "per_km": 17.0,
@@ -152,7 +152,7 @@ Send a `PUT /api/admin/service-status` request:
 ```bash
 curl -X PUT "http://127.0.0.1:5000/api/admin/service-status" \
   -H "Content-Type: application/json" \
-  -H "X-Admin-Key: ridecompare_admin_secret" \
+  -H "X-Admin-Key: $ADMIN_KEY" \
   -d '{
     "region_id": "bengaluru",
     "service_name": "Uber",
