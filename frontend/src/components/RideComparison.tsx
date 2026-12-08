@@ -1086,7 +1086,7 @@ export const RideComparison: React.FC<RideComparisonProps> = ({
                           {p.pricing_label || (p.isGovernmentBacked ? 'VERIFIED RATE-CARD ESTIMATE' : 'MARKET-BASED ESTIMATE')}
                         </span>
                         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                          Est. Typical: ~{sym}{realtimeRate}
+                          {p.isLive ? `Live quote: ${sym}${realtimeRate}` : `Est. typical: ~${sym}${realtimeRate}`}
                         </span>
                       </div>
                       <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight whitespace-nowrap">

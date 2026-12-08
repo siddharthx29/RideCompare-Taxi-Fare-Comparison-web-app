@@ -1,0 +1,32 @@
+=== APTOIDE CONNECT SUBMISSION DETAILS ===
+
+Package Name: world.ridecompare.app
+App Title: RideCompare
+Version Name: 1.0.0
+Version Code: 1
+
+Category: Maps & Navigation (or Travel & Local)
+Age Rating: Everyone / 3+
+
+Support Email Address: support@ridecompare.world (or siddharthmv123@gmail.com)
+Website: https://ridecompare.world
+Privacy Policy URL: https://ridecompare.world/privacy-policy
+Social Network URL: https://www.instagram.com/ridecompare.world/
+
+Short Description (80 chars max):
+Compare Uber, Ola, Rapido, Namma Yatri & metered taxi fares before you book.
+
+Full Description:
+RideCompare helps you compare estimated bike, auto-rickshaw, and cab fares across Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, and official metered taxi tariffs side by side.
+
+Key Features:
+- Compare Bike, Auto, Economy Cab, Premium Cab, and XL fares sorted from smallest to largest vehicle.
+- Real-time peak-hour traffic and surge modeling with transparent fare ranges and rate-card confidence labels.
+- Official OSRM road distance and route map preview.
+- Direct deep-links to open your selected ride provider.
+- Covers major Indian cities (Kochi, Bengaluru, Mumbai, Delhi, Chennai, Thiruvananthapuram, Kozhikode, Goa) and global hubs.
+
+Assets in this folder:
+1. RideCompare-Android.apk (APK binary)
+2. icon_512x512.png (512x512 App Icon)
+3. feature_graphic_1024x500.png (1024x500 Feature Graphic)

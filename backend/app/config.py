@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     RAPIDO_API_KEY: str = os.getenv("RAPIDO_API_KEY", "")
     BOLT_API_KEY: str = os.getenv("BOLT_API_KEY", "")
     GRAB_API_KEY: str = os.getenv("GRAB_API_KEY", "")
+    # Optional deployer-owned gateway backed by a written provider agreement.
+    # Without it the service remains estimate-only.
+    AUTHORIZED_QUOTE_GATEWAY_URL: str = os.getenv("AUTHORIZED_QUOTE_GATEWAY_URL", "").rstrip("/")
+    AUTHORIZED_QUOTE_GATEWAY_TOKEN: str = os.getenv("AUTHORIZED_QUOTE_GATEWAY_TOKEN", "")
+    AUTHORIZED_QUOTE_TIMEOUT_SECONDS: float = float(os.getenv("AUTHORIZED_QUOTE_TIMEOUT_SECONDS", "3.0"))
     PHOTON_BASE_URL: str = os.getenv("PHOTON_BASE_URL", "https://photon.komoot.io").rstrip("/")
     NOMINATIM_BASE_URL: str = os.getenv("NOMINATIM_BASE_URL", os.getenv("GEOCODING_BASE_URL", "https://nominatim.openstreetmap.org")).rstrip("/")
     GEOCODING_USER_AGENT: str = os.getenv(

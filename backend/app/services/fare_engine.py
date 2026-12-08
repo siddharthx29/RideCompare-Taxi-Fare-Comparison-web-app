@@ -9,6 +9,7 @@ import httpx
 
 from backend.app.models.db_models import RateCard, CoverageRegion
 from backend.app.services.providers import provider_pricing_engine
+from backend.app.services.live_quotes import fetch_authorized_quotes
 
 logger = logging.getLogger(__name__)
 
@@ -355,6 +356,13 @@ def get_service_estimates(
             RateCard.service.in_(active_service_names)
         ).all()
 
+    # An absent or invalid partner response is never treated as a live quote.
+    live_by_key = {
+        (str(q.get("service", "")).casefold(), str(q.get("ride_type", "")).casefold()): q
+        for q in fetch_authorized_quotes(
+            pickup_lat, pickup_lng, drop_lat, drop_lng, active_service_names
+        )
+    }
     results: List[Dict[str, Any]] = []
 
     for card in cards:
@@ -376,13 +384,21 @@ def get_service_estimates(
         # Baseline ETA estimate (4 to 8 mins depending on vehicle category)
         eta = 4 if card.vehicle_category == "Bike" else 5 if card.vehicle_category == "Auto" else 6
 
+        live = live_by_key.get((card.service.casefold(), card.ride_type.casefold()))
+        low = round(live["low"]) if live else round(est.fare_low)
+        high = round(live["high"]) if live else round(est.fare_high)
+        current = round(live["current"]) if live else round(est.fare_current)
         results.append({
             "service": card.service,
             "ride_type": card.ride_type,
             "vehicle_category": card.vehicle_category,
-            "low": round(est.fare_low),
-            "high": round(est.fare_high),
-            "realtime_rate": round(est.fare_current),
+            "low": low,
+            "high": high,
+            # Legacy name retained for existing mobile/web clients.
+            "realtime_rate": current,
+            "estimated_rate": None if live else current,
+            "is_live": bool(live),
+            "live_quote_expires_at": live.get("expires_at") if live else None,
             "current_surge": est.surge_current,
             "currency": card.currency,
             "currency_symbol": card.currency_symbol or "₹",
@@ -391,9 +407,9 @@ def get_service_estimates(
             "rate_card_verified_at": card.last_verified_date or "2026-01-01",
             "is_verified": bool(card.is_verified),
             "source_url": card.source_url or "",
-            "confidence": est.confidence,
-            "pricing_type": est.pricing_type,
-            "pricing_label": est.pricing_label,
+            "confidence": "HIGH" if live else est.confidence,
+            "pricing_type": "LIVE_API" if live else est.pricing_type,
+            "pricing_label": "LIVE VERIFIED QUOTE" if live else est.pricing_label,
             "model_version": est.model_version,
             "breakdown": est.breakdown.to_dict(),
             "surge_period": est.surge_period,

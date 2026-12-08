@@ -35,6 +35,9 @@ export interface RideProviderDetails {
   low?: number;
   high?: number;
   realtime_rate?: number;
+  estimated_rate?: number | null;
+  is_live?: boolean;
+  live_quote_expires_at?: string | null;
   current_surge?: number;
   rate_card_verified_at?: string;
   is_verified?: boolean;
@@ -63,6 +66,7 @@ export interface RideProviderDetails {
   fare_min?: number;
   fare_max?: number;
   isLive?: boolean;
+  live_quote_expires_at?: string | null;
   liveAvailable?: boolean;
   referenceSnapshot?: {
     observation?: string;

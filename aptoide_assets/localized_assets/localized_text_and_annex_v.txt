@@ -1,0 +1,37 @@
+=== LOCALIZED ASSETS (English - en-US / en-GB) ===
+
+Title:
+RideCompare
+
+Description:
+RideCompare helps you compare estimated bike, auto-rickshaw, and cab fares across Uber, Ola, Rapido, Namma Yatri, Kerala Savari, GoaMiles, and official metered taxi tariffs side by side.
+
+Key Features:
+- Compare Bike, Auto, Economy Cab, Premium Cab, and XL fares sorted from smallest to largest vehicle.
+- Real-time peak-hour traffic and surge modeling with transparent fare ranges and rate-card confidence labels.
+- OSRM road distance and route map preview.
+- Direct deep-links to open your selected ride provider.
+- Covers Kochi, Bengaluru, Mumbai, Delhi, Chennai, Thiruvananthapuram, Kozhikode, Goa, and global hubs.
+
+Release Notes:
+Initial v1.0.0 release with V3 provider-specific pricing engine, real-time peak traffic & surge calibration, transparent rate-card confidence labels, and small-to-large vehicle sorting.
+
+Screenshots in this folder:
+- screenshot_1_compare.png (1080x1920)
+- screenshot_2_peak_surge.png (1080x1920)
+- screenshot_3_cities.png (1080x1920)
+
+
+=== DATA FOR CERTIFIED DEVELOPER DISTRIBUTION POLICY ANNEX V ===
+
+Contact Person Name:
+Siddharth MV
+
+Contact Person Email Address:
+siddharthmv123@gmail.com (or support@ridecompare.world)
+
+Annex II (Technical and organisational measures):
+RideCompare processes pickup/drop coordinates ephemerally over HTTPS (TLS 1.2+) solely to compute route distances and fare estimates. No personal account credentials, payment card details, or background location histories are stored on device or sold to third parties. Privacy policy is published at https://ridecompare.world/privacy-policy.
+
+Transfer Risk Assessment (Clause 14(b) EU SCCs):
+Country of incorporation/operation: India. RideCompare only transmits anonymized route coordinates to routing/estimate APIs over encrypted HTTPS channels, with minimal data retention and full user control.
