@@ -17,3 +17,14 @@ tests
 uploads
 *.db
 backend/app/ridecompare.db
+
+# Mobile release artifacts and Android project files are distributed separately
+# and are not required by the Vercel web frontend or Python API.
+mobile_app
+aptoide_assets
+frontend/android
+*.apk
+
+# Source-only documentation and backend tests are not deployment runtime files.
+docs
+backend/tests

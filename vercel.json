@@ -4,7 +4,7 @@
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/**/*.py": {
-      "excludeFiles": "{frontend/**,report_assets/**,*.pdf,build_full_*.py,generate_*.py,ml/data/**,ml/training/**,ml/models/saved/*.joblib}"
+      "excludeFiles": "{frontend/**,report_assets/**,mobile_app/**,aptoide_assets/**,*.apk,*.pdf,build_full_*.py,generate_*.py,ml/data/**,ml/training/**,ml/models/saved/*.joblib}"
     }
   },
   "rewrites": [
