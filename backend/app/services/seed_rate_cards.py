@@ -384,6 +384,65 @@ REGIONS_DATA = [
             {"name": "inDrive", "status": "active"},
             {"name": "LocalTaxi", "status": "active"}
         ]
+    },
+    {
+        "region_id": "hyderabad",
+        "name": "Hyderabad",
+        "state": "Telangana",
+        "country": "IN",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 20.0,
+            "free_km": 1.5,
+            "per_km": 12.0,
+            "night_multiplier": 1.50,
+            "currency": "INR",
+            "currency_symbol": "₹"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [78.20, 17.20], [78.65, 17.20], [78.65, 17.60], [78.20, 17.60], [78.20, 17.20]
+            ]]
+        },
+        "services": [
+            {"name": "Uber", "status": "active"},
+            {"name": "Ola", "status": "active"},
+            {"name": "Rapido", "status": "active"},
+            {"name": "inDrive", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
+        ]
+    },
+    {
+        "region_id": "pune",
+        "name": "Pune",
+        "state": "Maharashtra",
+        "country": "IN",
+        "legal_surge_cap": 1.5,
+        "auto_rickshaw_metered_available": True,
+        "intercity_enabled": True,
+        "metered_auto_fare": {
+            "base_fare": 25.0,
+            "free_km": 1.5,
+            "per_km": 15.0,
+            "night_multiplier": 1.25,
+            "currency": "INR",
+            "currency_symbol": "₹"
+        },
+        "geofence": {
+            "type": "Polygon",
+            "coordinates": [[
+                [73.70, 18.40], [74.02, 18.40], [74.02, 18.66], [73.70, 18.66], [73.70, 18.40]
+            ]]
+        },
+        "services": [
+            {"name": "Uber", "status": "active"},
+            {"name": "Ola", "status": "active"},
+            {"name": "Rapido", "status": "active"},
+            {"name": "LocalTaxi", "status": "active"}
+        ]
     }
 ]
 
@@ -526,6 +585,14 @@ RATE_CARDS_DATA = [
         "city": "Kochi", "state": "Kerala", "country": "IN",
         "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
         "base_fare": 35.0, "per_km": 23.5, "per_min": 1.2, "booking_fee": 10.0, "min_fare": 40.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": True
+    },
+    {
+        "city": "Kochi", "state": "Kerala", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto Priority", "vehicle_category": "Auto Priority",
+        "base_fare": 45.0, "per_km": 26.5, "per_min": 1.4, "booking_fee": 15.0, "min_fare": 55.0, "free_km": 1.5,
         "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
         "source_url": "https://www.rapido.bike",
         "last_verified_date": "2026-04-01", "is_verified": True
@@ -1055,6 +1122,98 @@ RATE_CARDS_DATA = [
         "night_multiplier": 1.50, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
         "source_url": "https://tnsta.gov.in",
         "last_verified_date": "2026-02-01", "is_verified": True
+    },
+
+    # --- Hyderabad ---
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Bike", "vehicle_category": "Bike",
+        "base_fare": 12.0, "per_km": 6.0, "per_min": 0.6, "booking_fee": 4.0, "min_fare": 25.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
+        "base_fare": 22.0, "per_km": 13.0, "per_min": 1.0, "booking_fee": 8.0, "min_fare": 30.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 14.0, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 60.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike/cabs",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 12.5, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/in/en/cities/hyderabad/",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 12.8, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 65.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.olacabs.com",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Hyderabad", "state": "Telangana", "country": "IN",
+        "service": "LocalTaxi", "ride_type": "Hyderabad Metered Auto", "vehicle_category": "Auto",
+        "base_fare": 20.0, "per_km": 12.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 20.0, "free_km": 1.5,
+        "night_multiplier": 1.50, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://transport.telangana.gov.in",
+        "last_verified_date": "2026-02-01", "is_verified": True
+    },
+
+    # --- Pune ---
+    {
+        "city": "Pune", "state": "Maharashtra", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Auto", "vehicle_category": "Auto",
+        "base_fare": 25.0, "per_km": 15.0, "per_min": 1.0, "booking_fee": 8.0, "min_fare": 30.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://www.rapido.bike",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Pune", "state": "Maharashtra", "country": "IN",
+        "service": "Rapido", "ride_type": "Rapido Cab", "vehicle_category": "Cab",
+        "base_fare": 45.0, "per_km": 16.0, "per_min": 1.2, "booking_fee": 8.0, "min_fare": 60.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.rapido.bike/cabs",
+        "last_verified_date": "2026-04-01", "is_verified": False
+    },
+    {
+        "city": "Pune", "state": "Maharashtra", "country": "IN",
+        "service": "Uber", "ride_type": "Uber Go", "vehicle_category": "Cab",
+        "base_fare": 48.0, "per_km": 13.5, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 68.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.uber.com/in/en/cities/pune/",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Pune", "state": "Maharashtra", "country": "IN",
+        "service": "Ola", "ride_type": "Ola Mini", "vehicle_category": "Cab",
+        "base_fare": 48.0, "per_km": 13.8, "per_min": 1.0, "booking_fee": 6.0, "min_fare": 68.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.05,
+        "source_url": "https://www.olacabs.com",
+        "last_verified_date": "2026-02-01", "is_verified": False
+    },
+    {
+        "city": "Pune", "state": "Maharashtra", "country": "IN",
+        "service": "LocalTaxi", "ride_type": "Pune Metered Auto", "vehicle_category": "Auto",
+        "base_fare": 25.0, "per_km": 15.0, "per_min": 0.0, "booking_fee": 0.0, "min_fare": 25.0, "free_km": 1.5,
+        "night_multiplier": 1.25, "currency": "INR", "currency_symbol": "₹", "tax_pct": 0.0,
+        "source_url": "https://transport.maharashtra.gov.in",
+        "last_verified_date": "2026-02-01", "is_verified": True
     }
 ]
 
@@ -1206,6 +1365,78 @@ OBSERVATIONS_DATA: List[Dict[str, Any]] = [
         "model_version": "v3.0.0",
     },
     {
+        "observation_uid": "obs-kochi-rapido-live-bike-003",
+        "provider": "Rapido",
+        "vehicle_category": "Bike",
+        "city": "Kochi",
+        "pickup_label": "My Location, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 148.0,
+        "observed_max_fare": 162.0,
+        "exact_quoted_fare": 155.0,
+        "completed_fare": None,
+        "additional_charges": "Live Rapido Bike quote, standard demand",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided live Rapido Bike quote (My Location -> Ernakulam South)",
+        "model_version": "v3.1.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-live-auto-003",
+        "provider": "Rapido",
+        "vehicle_category": "Auto",
+        "city": "Kochi",
+        "pickup_label": "My Location, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 278.0,
+        "observed_max_fare": 300.0,
+        "exact_quoted_fare": 289.0,
+        "completed_fare": None,
+        "additional_charges": "Live Rapido Auto quote, standard demand",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided live Rapido Auto quote (My Location -> Ernakulam South)",
+        "model_version": "v3.1.0",
+    },
+    {
+        "observation_uid": "obs-kochi-rapido-live-auto-priority-003",
+        "provider": "Rapido",
+        "vehicle_category": "Auto Priority",
+        "city": "Kochi",
+        "pickup_label": "My Location, Kochi, Kerala, India",
+        "drop_label": "Ernakulam South, Kochi, Kerala, India",
+        "pickup_lat": 10.0531,
+        "pickup_lng": 76.3266,
+        "drop_lat": 9.9685,
+        "drop_lng": 76.2907,
+        "road_distance_km": 12.5,
+        "estimated_duration_min": 28.0,
+        "booking_interface": "rapido_mobile_web",
+        "observed_min_fare": 318.0,
+        "observed_max_fare": 342.0,
+        "exact_quoted_fare": 329.0,
+        "completed_fare": None,
+        "additional_charges": "Live Rapido Auto Priority quote, priced above standard Auto",
+        "traffic_info": "normal",
+        "verification_status": "verified_benchmark",
+        "source_reference": "User-provided live Rapido Auto Priority quote (My Location -> Ernakulam South)",
+        "model_version": "v3.1.0",
+    },
+    {
         "observation_uid": "obs-kochi-rapido-app-bike-002",
         "provider": "Rapido",
         "vehicle_category": "Bike",
@@ -1309,6 +1540,7 @@ def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
     regions_added = 0
     statuses_added = 0
     cards_added = 0
+    cards_removed = 0
     observations_added = 0
 
     for reg_data in REGIONS_DATA:
@@ -1359,9 +1591,22 @@ def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
             db.add(rc)
             cards_added += 1
         else:
-            for field in ("base_fare", "per_km", "per_min", "booking_fee", "min_fare", "free_km", "night_multiplier", "tax_pct"):
-                if field in card and getattr(existing, field) != card[field]:
-                    setattr(existing, field, card[field])
+            # Refresh every curated field so verification metadata and tariffs
+            # never drift from the audited source of truth.
+            for field, value in card.items():
+                if getattr(existing, field) != value:
+                    setattr(existing, field, value)
+
+    # Retire superseded cards (e.g. the legacy generic "Rapido Cab" tier that
+    # undercut the verified Economy/Premium/XL tiers) so stale rows can never
+    # be quoted again.
+    curated_keys = {(card["city"], card["service"], card["ride_type"]) for card in RATE_CARDS_DATA}
+    curated_cities = {card["city"] for card in RATE_CARDS_DATA}
+    cards_removed = 0
+    for row in db.query(RateCard).filter(RateCard.city.in_(curated_cities)).all():
+        if (row.city, row.service, row.ride_type) not in curated_keys:
+            db.delete(row)
+            cards_removed += 1
 
     for obs in OBSERVATIONS_DATA:
         existing_obs = db.query(PricingObservation).filter(
@@ -1373,12 +1618,13 @@ def seed_coverage_and_rate_cards(db: Session) -> Dict[str, int]:
 
     db.commit()
     logger.info(
-        "Seeding complete: %d regions, %d service statuses, %d rate cards, %d observations.",
-        regions_added, statuses_added, cards_added, observations_added,
+        "Seeding complete: %d regions, %d service statuses, %d rate cards, %d observations, %d retired cards.",
+        regions_added, statuses_added, cards_added, observations_added, cards_removed,
     )
     return {
         "regions": regions_added,
         "statuses": statuses_added,
         "rate_cards": cards_added,
         "observations": observations_added,
+        "retired_rate_cards": cards_removed,
     }
