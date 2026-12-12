@@ -417,6 +417,51 @@ class TestV3PricingValidation(unittest.TestCase):
         self.assertGreaterEqual(matched.low, 25.0)
         self.assertLessEqual(matched.high, 35.0)
 
+    def test_exact_fare_anchor_never_collapses_to_single_price_range(self):
+        """An exact_fare anchor (no min/max) must still produce a realistic [low, high] range."""
+        from datetime import datetime, timezone
+        from backend.app.services.providers.observation_matcher import PriceAnchor, match_quote
+
+        bike_card = _card(
+            service="Rapido",
+            ride_type="Rapido Bike",
+            vehicle_category="Bike",
+            base_fare=20.0,
+            per_km=10.0,
+            per_min=0.5,
+            booking_fee=5.0,
+            min_fare=25.0,
+            free_km=1.5,
+            tax_pct=0.05,
+        )
+        anchor = PriceAnchor(
+            observation_uid="obs-kochi-rapido-app-bike-002",
+            provider="Rapido",
+            city="Kochi",
+            vehicle_category="Bike",
+            distance_km=12.3,
+            duration_min=41.0,
+            observed_min=None,
+            observed_max=None,
+            exact_fare=226.0,
+            booking_interface="rapido_android",
+            verification_status="verified_benchmark",
+            observed_at=datetime.now(timezone.utc),
+        )
+        matched = match_quote(
+            card=bike_card,
+            distance_km=8.33,
+            duration_min=18.0,
+            anchors=[anchor],
+            tick_index=0,
+            seed_key="test:kochi",
+            demand_position=0.5,
+        )
+        self.assertIsNotNone(matched)
+        self.assertLess(matched.low, matched.current)
+        self.assertGreater(matched.high, matched.current)
+        self.assertGreater(matched.high - matched.low, 10.0)
+
 
 if __name__ == "__main__":
     unittest.main()

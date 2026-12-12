@@ -29,6 +29,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from backend.app.models.db_models import PricingObservation
+from backend.app.services.providers.calibration import apply_statistical_range
 
 MATCH_MODEL_VERSION = "v3.1.0"
 
@@ -313,11 +314,28 @@ def match_quote(
 
     # An exact booking-screen quote is the price the rider actually sees, so it
     # wins over any modelled position inside the band.
+    card_min = float(getattr(card, "min_fare", 0.0) or 0.0)
     if anchor.exact_fare is not None:
-        current = max(float(getattr(card, "min_fare", 0.0) or 0.0), float(anchor.exact_fare) * ratio)
+        current = max(card_min, float(anchor.exact_fare) * ratio)
     else:
         position = max(0.0, min(1.0, demand_position))
         current = low + (high - low) * position
+
+    # Single-point exact quotes (observed_min == observed_max) or scaled quotes
+    # must still expose a realistic statistical [low, high] range rather than
+    # collapsing to an identical "₹145 - ₹145" figure.
+    if round(low) >= round(high) or mode == "scaled":
+        stat_low, stat_high = apply_statistical_range(
+            service=str(getattr(card, "service", anchor.provider)),
+            vehicle_category=str(getattr(card, "vehicle_category", anchor.vehicle_category)),
+            pricing_type="ESTIMATED",
+            fare_low=low,
+            fare_high=high,
+            fare_current=current,
+            is_verified=(anchor.verification_status == "verified_benchmark"),
+        )
+        low = max(card_min, min(low, stat_low))
+        high = max(low, high, stat_high)
 
     noise = _tick_noise(
         f"{seed_key}:{anchor.observation_uid}:{round(distance_km, 1)}", tick_index
