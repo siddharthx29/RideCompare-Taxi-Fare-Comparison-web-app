@@ -373,6 +373,50 @@ class TestV3PricingValidation(unittest.TestCase):
         self.assertGreaterEqual(ae_est.fare_current, 30.0)
         self.assertLessEqual(ae_est.fare_current, 40.0)
 
+    def test_short_trip_never_inflated_by_long_anchor(self):
+        """A 0.74 km trip scaled from a 12.5 km anchor must stay near min_fare, not 0.35x of 12.5 km."""
+        from datetime import datetime, timezone
+        from backend.app.services.providers.observation_matcher import PriceAnchor, match_quote
+
+        bike_card = _card(
+            service="Rapido",
+            ride_type="Rapido Bike",
+            vehicle_category="Bike",
+            base_fare=20.0,
+            per_km=10.0,
+            per_min=0.5,
+            booking_fee=5.0,
+            min_fare=25.0,
+            free_km=1.5,
+            tax_pct=0.05,
+        )
+        anchor = PriceAnchor(
+            observation_uid="obs-kochi-rapido-web-bike-001",
+            provider="Rapido",
+            city="Kochi",
+            vehicle_category="Bike",
+            distance_km=12.5,
+            duration_min=28.0,
+            observed_min=142.0,
+            observed_max=173.0,
+            exact_fare=None,
+            booking_interface="rapido_mobile_web",
+            verification_status="verified_benchmark",
+            observed_at=datetime.now(timezone.utc),
+        )
+        matched = match_quote(
+            card=bike_card,
+            distance_km=0.74,
+            duration_min=1.6,
+            anchors=[anchor],
+            tick_index=0,
+            seed_key="test:kochi",
+            demand_position=0.5,
+        )
+        self.assertIsNotNone(matched)
+        self.assertGreaterEqual(matched.low, 25.0)
+        self.assertLessEqual(matched.high, 35.0)
+
 
 if __name__ == "__main__":
     unittest.main()
